@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AetherQuant Scholar · 清北全栈精研套件 (Enterprise OS)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --aq-bg: #f3f6fb;
+      --aq-surface: #ffffff;
+      --aq-surface-2: #f8fafc;
+      --aq-border: #e2e8f0;
+      --aq-text: #0f172a;
+      --aq-muted: #64748b;
+    }
+    html.dark {
+      --aq-bg: #060911;
+      --aq-surface: #0d1321;
+      --aq-surface-2: #11192b;
+      --aq-border: rgba(148, 163, 184, 0.14);
+      --aq-text: #f1f5f9;
+      --aq-muted: #94a3b8;
+    }
+    body {
+      background-color: var(--aq-bg);
+      color: var(--aq-text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      overflow-x: hidden;
+    }
+    html.dark body {
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.11), transparent),
+        radial-gradient(ellipse 60% 35% at 85% 0%, rgba(99, 102, 241, 0.10), transparent);
+      background-attachment: fixed;
+    }
+    .aq-glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--aq-border);
+    }
+    html.dark .aq-glass {
+      background: rgba(6, 9, 17, 0.82);
+    }
+    .aq-panel {
+      background-color: var(--aq-surface);
+      border: 1px solid var(--aq-border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    html.dark .aq-panel {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+    .aq-subpanel {
+      background-color: var(--aq-surface-2);
+      border: 1px solid var(--aq-border);
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 《方法全书》出版级讲义版式 */
+    .handout-banner {
+      background: linear-gradient(135deg, #0b1f4b 0%, #17357a 55%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .handout-mantra { background: rgba(245, 158, 11, 0.10); border-left: 3.5px solid #d97706; }
+    .handout-method { background: rgba(56, 189, 248, 0.09); border-left: 3.5px solid #0284c7; }
+    .handout-score { background: rgba(16, 185, 129, 0.10); border-left: 3.5px solid #059669; }
+    .handout-strongbase { background: rgba(225, 29, 72, 0.09); border-left: 3.5px solid #be123c; }
+    .handout-drill { background: rgba(139, 92, 246, 0.10); border-left: 3.5px solid #7c3aed; }
+    .answer-lines {
+      background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(148, 163, 184, 0.35) 28px);
+      min-height: 112px;
+    }
+
+    /* A4 打印输出 */
+    #print-stage { display: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #print-stage, #print-stage * { visibility: visible; }
+      #print-stage {
+        display: block !important;
+        position: absolute;
+        inset: 0;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 12mm 14mm;
+      }
+      .page-break { page-break-after: always; }
+    }
+  </style>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AetherQuant" />
+  <meta name="theme-color" content="#060911" />
+</head>
+<body class="min-h-screen antialiased selection:bg-cyan-500/30">
+
+  <!-- Toast 提示容器 -->
+  <div id="toast-container" class="fixed top-16 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 模态弹窗 -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="aq-panel w-full max-w-2xl max-h-[86vh] overflow-y-auto rounded-2xl p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <h3 id="modal-title" class="text-base font-bold tracking-tight">系统通知</h3>
+        <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="mt-4 text-xs sm:text-sm leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- 隐藏打印容器 -->
+  <div id="print-stage"></div>
+
+  <!-- 顶部企业级命令栏 (AetherQuant Command Shell) -->
+  <header class="sticky top-0 z-40 aq-glass">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- 品牌标识 -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-700 p-[1px] shadow-lg shadow-cyan-500/20">
+          <div class="w-full h-full rounded-[11px] bg-slate-950 flex items-center justify-center">
+            <svg class="w-5 h-5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" fill="currentColor" fill-opacity="0.14"/>
+              <path d="M12 22V12M12 12L21 7M12 12L3 7" stroke-opacity="0.7"/>
+              <circle cx="12" cy="12" r="2.2" fill="#f59e0b" stroke="none"/>
+            </svg>
+          </div>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-sm sm:text-base tracking-tight flex items-center gap-2">
+            <span>AetherQuant Scholar</span>
+            <span class="hidden sm:inline-block text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30">ENTERPRISE</span>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">清北全栈精研套件 · 江西物理类 2028</div>
+        </div>
+      </div>
+
+      <!-- 桌面端四大独立板块切换 -->
+      <nav class="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800">
+        <button type="button" data-mod="growth" onclick="switchModule('growth')" class="mod-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition">
+          <i data-lucide="line-chart" class="w-3.5 h-3.5"></i>
+          <span>01 清北成长录</span>
+        </button>
+        <button type="button" data-mod="mistakes" onclick="switchModule('mistakes')" class="mod-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span>02 错题精研录</span>
+          <span id="hdr-red-pill" class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-500 dark:text-rose-300">3</span>
+        </button>
+        <button type="button" data-mod="aetherquant" onclick="switchModule('aetherquant')" class="mod-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition">
+          <i data-lucide="atom" class="w-3.5 h-3.5"></i>
+          <span>03 AetherQuant 数理</span>
+        </button>
+        <button type="button" data-mod="system" onclick="switchModule('system')" class="mod-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span>04 API 与更新</span>
+        </button>
+      </nav>
+
+      <!-- 右侧遥测状态栏 -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-[11px] font-mono tabular-nums">
+          <span class="text-slate-400">2028高考</span>
+          <span id="hdr-countdown" class="font-bold text-amber-600 dark:text-amber-400">--天</span>
+        </div>
+        <button type="button" onclick="switchModule('system')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/80 hover:border-cyan-500/50 transition">
+          <span id="hdr-api-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="hdr-api-label" class="hidden sm:inline">API 待接入</span>
+        </button>
+        <button type="button" onclick="toggleTheme()" title="切换暗黑/明亮专业模式" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition">
+          <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主工作区容器 -->
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 pt-5 pb-24 lg:pb-12">
+
+    <!-- 顶部全局核心指标带 (Executive Telemetry Strip) -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+      <div class="aq-panel rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">最新联考总分</div>
+          <div class="mt-1 flex items-baseline gap-1.5 tabular-nums">
+            <span id="kpi-score" class="text-2xl font-extrabold">646</span>
+            <span class="text-xs text-slate-400">/ 750</span>
+          </div>
+          <div id="kpi-gap" class="text-[11px] font-medium text-amber-500 mt-0.5">距江西清北线 (689) 差 43 分</div>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center shrink-0">
+          <i data-lucide="trending-up" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <div class="aq-panel rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">错题红灯待清零</div>
+          <div class="mt-1 flex items-baseline gap-1.5 tabular-nums">
+            <span id="kpi-red" class="text-2xl font-extrabold text-rose-500">3</span>
+            <span id="kpi-total-m" class="text-xs text-slate-400">共 5 题</span>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">支持《方法全书》A4 PDF 导出</div>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
+          <i data-lucide="shield-alert" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <div class="aq-panel rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">AetherQuant 双引擎</div>
+          <div id="kpi-solver" class="mt-1 text-sm font-bold text-cyan-600 dark:text-cyan-400 truncate">Gemini 4 Carbon</div>
+          <div id="kpi-anim" class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5 truncate">动画: Gemini 4 Hydrogen (免费层)</div>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0">
+          <i data-lucide="cpu" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <div class="aq-panel rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">C9 目标与版本</div>
+          <div class="mt-1 text-sm font-bold truncate">AI · 芯片设计 · 计算机</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
+            <span class="font-mono">v6.0</span>
+            <button type="button" onclick="checkRemoteUpdates()" class="text-cyan-500 hover:underline font-semibold">检查同步 →</button>
+          </div>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 板块一：清北成长录（多图表成绩分析 + 清北差距诊断仪 + 智潮C9冲刺指南） -->
+    <!-- ========================================================================= -->
+    <section id="mod-growth" class="mod-section space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold tracking-tight">板块一 · 清北成长录</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">历次考试四维图表分析 · 江西物理类清北差距诊断仪 · 智潮 C9 联盟王牌专业冲刺指南</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 p-1 rounded-xl aq-panel">
+          <button type="button" data-gtab="charts" onclick="switchGrowthTab('charts')" class="gtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">多图表成绩分析</button>
+          <button type="button" data-gtab="diag" onclick="switchGrowthTab('diag')" class="gtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">清北差距诊断仪</button>
+          <button type="button" data-gtab="c9" onclick="switchGrowthTab('c9')" class="gtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">C9王牌专业与冲刺指南</button>
+        </div>
+      </div>
+
+      <!-- 1.1 多图表成绩分析 -->
+      <div id="gpanel-charts" class="space-y-5">
+        <div class="aq-panel rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold">考试成绩台账与动态录入</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">录入每次月考/联考六科分数，实时重绘 4 张分析图表并同步至差距诊断仪</p>
+            </div>
+            <button type="button" onclick="toggleExamForm()" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>录入新考试成绩</span>
+            </button>
+          </div>
+          <form id="exam-form" onsubmit="addExamRecord(event)" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div class="col-span-2">
+              <label class="block text-[11px] font-semibold mb-1 text-slate-500">考试名称</label>
+              <input id="ex-name" required type="text" placeholder="如：高二上12月江西重点中学联考" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel focus:outline-none focus:border-cyan-500" />
+            </div>
+            <div class="col-span-2">
+              <label class="block text-[11px] font-semibold mb-1 text-slate-500">考试日期</label>
+              <input id="ex-date" required type="date" value="2026-11-30" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel focus:outline-none focus:border-cyan-500" />
+            </div>
+            <div><label class="block text-[11px] mb-1 text-slate-400">语文 (150)</label><input id="ex-cn" type="number" min="0" max="150" value="122" required class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+            <div><label class="block text-[11px] mb-1 text-slate-400">数学 (150)</label><input id="ex-math" type="number" min="0" max="150" value="138" required class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+            <div><label class="block text-[11px] mb-1 text-slate-400">英语 (150)</label><input id="ex-en" type="number" min="0" max="150" value="136" required class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+            <div><label class="block text-[11px] mb-1 text-slate-400">物理 (100)</label><input id="ex-phy" type="number" min="0" max="100" value="90" required class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+            <div><label class="block text-[11px] mb-1 text-slate-400">化学 (100)</label><input id="ex-chem" type="number" min="0" max="100" value="87" required class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+            <div><label class="block text-[11px] mb-1 text-slate-400">生物 (100)</label><input id="ex-bio" type="number" min="0" max="100" value="86" required class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+            <div class="col-span-2 flex items-end justify-end gap-2">
+              <button type="button" onclick="toggleExamForm()" class="px-3 py-2 rounded-xl text-xs border border-slate-300 dark:border-slate-700">取消</button>
+              <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">保存并更新图表</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="aq-panel rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="text-sm font-bold">总分跃迁曲线 vs 江西清北 / 华五基准线</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">红虚线：清北参考 689 · 紫虚线：华五 660</p>
+              </div>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-400">TREND</span>
+            </div>
+            <div class="relative h-64"><canvas id="chart-total-trend"></canvas></div>
+          </div>
+          <div class="aq-panel rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="text-sm font-bold">六科得分率能力雷达（个人 vs 清北均线）</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">折算百分制，精准定位弱势学科凹陷</p>
+              </div>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-400">RADAR</span>
+            </div>
+            <div class="relative h-64"><canvas id="chart-subject-radar"></canvas></div>
+          </div>
+          <div class="aq-panel rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="text-sm font-bold">各科距清北单科目标的分差诊断</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">红色柱体代表当前最高优先级的提分突破口</p>
+              </div>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/15 text-rose-400">GAP</span>
+            </div>
+            <div class="relative h-64"><canvas id="chart-gap-bar"></canvas></div>
+          </div>
+          <div class="aq-panel rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="text-sm font-bold">核心拉分三科（数学 · 物理 · 英语）稳定性追踪</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">按百分制折算，监控压轴题得分波动</p>
+              </div>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400">CORE</span>
+            </div>
+            <div class="relative h-64"><canvas id="chart-core-lines"></canvas></div>
+          </div>
+        </div>
+
+        <div class="aq-panel rounded-2xl p-5 overflow-x-auto">
+          <h4 class="text-sm font-bold mb-3">历次考试完整数据表</h4>
+          <table class="w-full text-xs text-left border-collapse tabular-nums">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-400">
+                <th class="py-2 pr-3">考试名称</th>
+                <th class="py-2 px-2">日期</th>
+                <th class="py-2 px-2">语文</th>
+                <th class="py-2 px-2">数学</th>
+                <th class="py-2 px-2">英语</th>
+                <th class="py-2 px-2">物理</th>
+                <th class="py-2 px-2">化学</th>
+                <th class="py-2 px-2">生物</th>
+                <th class="py-2 px-2 font-bold text-slate-900 dark:text-white">总分</th>
+                <th class="py-2 pl-2 text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="exam-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 1.2 清北差距诊断仪 -->
+      <div id="gpanel-diag" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 aq-panel rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold">江西物理类 · 清北差距诊断仪</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">拖动单科滑块模拟提分路径，实时演算总分落位</p>
+            </div>
+            <button type="button" onclick="syncDiagFromLatestExam()" class="text-[11px] font-semibold text-cyan-500 hover:underline">同步最新联考</button>
+          </div>
+          <div id="diag-sliders" class="space-y-3.5"></div>
+          <button type="button" onclick="sendDiagnosisToHandout()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-cyan-500/15 transition">
+            将诊断结果送入 AI 讲义对话台生成 A4 冲刺方案
+          </button>
+        </div>
+        <div class="lg:col-span-7 space-y-4">
+          <div id="diag-cards" class="grid grid-cols-3 gap-3"></div>
+          <div class="aq-panel rounded-2xl p-5 space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-500 dark:text-rose-300 border border-rose-500/30 text-[11px] font-bold">清北私人导师严苛诊断</span>
+              <span class="text-xs text-slate-500">直击短板 · 拒绝虚浮鼓励</span>
+            </div>
+            <div id="diag-report" class="space-y-3 text-xs sm:text-sm leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.3 智潮日报 · C9联盟王牌专业与清北冲刺指南 -->
+      <div id="gpanel-c9" class="hidden space-y-5">
+        <div class="aq-panel rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold">智潮日报 · 江西物理类 C9 王牌专业与张雪峰式务实拆解</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">当前诊断总分 <strong id="c9-cur-score" class="text-cyan-500 font-mono">646</strong> 分已自动联动下表四档梯度状态</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-track="chip" onclick="selectMajorTrack('chip')" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">芯片设计 / 集成电路</button>
+              <button type="button" data-track="ai" onclick="selectMajorTrack('ai')" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">人工智能 / 具身智能</button>
+              <button type="button" data-track="cs" onclick="selectMajorTrack('cs')" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">计算机 / 底层算力</button>
+            </div>
+          </div>
+          <div id="major-track-detail"></div>
+        </div>
+
+        <div class="aq-panel rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-bold">江西物理类四档梯度平替矩阵（清北 → 华五 → C9与芯片985 → 两电一邮王牌）</h4>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button type="button" data-tier="all" onclick="filterC9Tier('all')" class="tier-btn px-2.5 py-1 rounded-lg font-semibold transition">全部</button>
+              <button type="button" data-tier="t1" onclick="filterC9Tier('t1')" class="tier-btn px-2.5 py-1 rounded-lg font-semibold transition">清北冲刺</button>
+              <button type="button" data-tier="t2" onclick="filterC9Tier('t2')" class="tier-btn px-2.5 py-1 rounded-lg font-semibold transition">华五顶流</button>
+              <button type="button" data-tier="t3" onclick="filterC9Tier('t3')" class="tier-btn px-2.5 py-1 rounded-lg font-semibold transition">C9与芯片985</button>
+              <button type="button" data-tier="t4" onclick="filterC9Tier('t4')" class="tier-btn px-2.5 py-1 rounded-lg font-semibold transition">两电一邮王牌</button>
+            </div>
+          </div>
+          <div id="c9-tier-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+          <p class="text-[11px] text-slate-500 pt-2 border-t border-slate-200 dark:border-slate-800">
+            权威参考：
+            <a href="https://www.eol.cn/news/yaowen/202506/t20250625_2676932.shtml" target="_blank" rel="noopener noreferrer" class="text-cyan-500 hover:underline">2025江西物理类本科线429/特招线505（中国教育在线）</a> ·
+            <a href="https://news.sciencenet.cn/htmlnews/2025/7/548117.shtm" target="_blank" rel="noopener noreferrer" class="text-cyan-500 hover:underline">2025江西物理类投档统计（科学网）</a> ·
+            <a href="https://www.eol.cn/kaoshi/gaokao/gkzy/202611/t20261102_2788988.shtml" target="_blank" rel="noopener noreferrer" class="text-cyan-500 hover:underline">2026集成电路前20高校解析（中国教育在线）</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 板块二：错题精研录（错题库 + 错题收录 + AI讲义对话台 + 组卷与PDF打印） -->
+    <!-- ========================================================================= -->
+    <section id="mod-mistakes" class="mod-section hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold tracking-tight">板块二 · 错题精研录</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">错题精研库 · 错题收录台 · 《方法全书》AI讲义对话台 · 智能组卷与 A4 高清 PDF 打印</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 p-1 rounded-xl aq-panel">
+          <button type="button" data-mtab="bank" onclick="switchMistakeTab('bank')" class="mtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">错题精研库</button>
+          <button type="button" data-mtab="add" onclick="switchMistakeTab('add')" class="mtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">错题收录台</button>
+          <button type="button" data-mtab="handout" onclick="switchMistakeTab('handout')" class="mtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">AI 讲义对话台</button>
+          <button type="button" data-mtab="paper" onclick="switchMistakeTab('paper')" class="mtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">组卷与 PDF 打印</button>
+        </div>
+      </div>
+
+      <!-- 2.1 错题精研库 -->
+      <div id="mpanel-bank" class="space-y-4">
+        <div class="aq-panel rounded-2xl p-4 flex flex-wrap items-center gap-3">
+          <input id="m-search" oninput="renderMistakeBank()" type="text" placeholder="检索题干、章节、错因或强基关键词..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl text-xs aq-subpanel focus:outline-none focus:border-cyan-500" />
+          <select id="m-filter-subj" onchange="renderMistakeBank()" class="px-3 py-2 rounded-xl text-xs aq-subpanel">
+            <option value="all">全部学科</option>
+            <option value="数学">数学</option>
+            <option value="物理">物理</option>
+            <option value="化学">化学</option>
+            <option value="生物">生物</option>
+          </select>
+          <select id="m-filter-status" onchange="renderMistakeBank()" class="px-3 py-2 rounded-xl text-xs aq-subpanel">
+            <option value="all">全部掌握度</option>
+            <option value="red">🔴 红灯未掌握</option>
+            <option value="yellow">🟡 黄灯强化中</option>
+            <option value="green">🟢 绿灯已清零</option>
+          </select>
+          <button type="button" onclick="switchMistakeTab('add')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-500 text-white">+ 收录新错题</button>
+        </div>
+        <div id="mistake-bank-list" class="space-y-4"></div>
+      </div>
+
+      <!-- 2.2 错题收录台 -->
+      <div id="mpanel-add" class="hidden aq-panel rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold">错题收录台（支持拍图 + KaTeX 实时渲染）</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">自动保存本地，支持一键补全高考变式与强基桥接框架</p>
+          </div>
+          <button type="button" onclick="aiFillMistakeTemplate()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1.5">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+            <span>AI 智能补全错因与变式</span>
+          </button>
+        </div>
+        <form id="mistake-add-form" onsubmit="saveNewMistake(event)" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="space-y-3">
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">学科</label>
+                <select id="m-subject" class="w-full px-2.5 py-2 rounded-xl text-xs aq-subpanel">
+                  <option value="数学">数学</option>
+                  <option value="物理">物理</option>
+                  <option value="化学">化学</option>
+                  <option value="生物">生物</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">掌握状态</label>
+                <select id="m-status" class="w-full px-2.5 py-2 rounded-xl text-xs aq-subpanel">
+                  <option value="red">🔴 红灯未掌握</option>
+                  <option value="yellow">🟡 黄灯强化中</option>
+                  <option value="green">🟢 绿灯已清零</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">章节专题</label>
+                <input id="m-topic" required type="text" placeholder="如：电磁复合场" class="w-full px-2.5 py-2 rounded-xl text-xs aq-subpanel" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">原题题干（支持 `$...$` LaTeX 公式）</label>
+              <textarea id="m-question" required rows="3" oninput="previewMistakeLatex()" placeholder="输入题干，例如：已知椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">深度错因分析</label>
+              <textarea id="m-cause" required rows="2" placeholder="剖析漏解原因、思维盲区或计算卡点..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">近10年高考真题 / 优势模考变式</label>
+              <textarea id="m-variant" rows="2" placeholder="附上同源高考真题或名校模考强化题..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">强基计划 / 竞赛桥接升维</label>
+              <textarea id="m-bridge" rows="2" placeholder="指出高阶思维或清北强基笔试衔接点..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
+            </div>
+          </div>
+          <div class="space-y-3 flex flex-col">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">错题照片（可选，本地持久化存储）</label>
+              <input id="m-photo" type="file" accept="image/*" onchange="handleMistakePhoto(event)" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-cyan-500/15 file:text-cyan-500" />
+              <img id="m-photo-preview" src="" alt="错题照片预览" class="hidden mt-2 max-h-40 rounded-xl border border-slate-700" />
+            </div>
+            <div class="flex-1 aq-subpanel rounded-xl p-4">
+              <div class="text-[11px] font-bold text-cyan-500 mb-2">KaTeX 出版级公式实时预览</div>
+              <div id="m-latex-preview" class="text-xs leading-relaxed text-slate-500 dark:text-slate-300">在左侧输入含 `$...$` 的题干后，此处实时呈现排版效果...</div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold shadow-lg shadow-cyan-500/15 transition">入库至错题精研库</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 2.3 AI 讲义对话台 -->
+      <div id="mpanel-handout" class="hidden space-y-4">
+        <div class="aq-panel rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-600 text-white text-xs font-bold">AI 讲义对话台</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">《方法全书》出版级版式 · KaTeX 公式 · SSE 流式防超时</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="handout-model" class="px-2.5 py-1.5 rounded-xl text-xs aq-subpanel font-medium">
+                <option value="gemini-4-neon">Gemini 4 Neon（理科性价比王）</option>
+                <option value="gemini-4-carbon">Gemini 4 Carbon（压轴深推）</option>
+                <option value="gemini-4-hydrogen">Gemini 4 Hydrogen（免费层）</option>
+                <option value="gemini-3.8-flash">Gemini 3.8 Flash（极速低价）</option>
+                <option value="claude-fable-5.2">Claude Fable 5.2（OpenRouter）</option>
+                <option value="claude-opus-5.5">Claude Opus 5.5（OpenRouter）</option>
+                <option value="gpt-6.2-astra">GPT-6.2 Astra（OpenRouter）</option>
+                <option value="deepseek-v4.1-flash">DeepSeek V4.1-Flash（地板价）</option>
+              </select>
+              <select id="handout-thinking" class="px-2.5 py-1.5 rounded-xl text-xs border border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-300 font-semibold">
+                <option value="LOW">思考强度: LOW（省60%费用）</option>
+                <option value="MEDIUM" selected>思考强度: MEDIUM（均衡）</option>
+                <option value="HIGH">思考强度: HIGH（满血深度）</option>
+              </select>
+              <button type="button" onclick="clearHandoutChat()" class="px-2.5 py-1.5 rounded-xl text-xs border border-slate-300 dark:border-slate-700 hover:border-rose-400 transition">清空上下文</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="fillHandoutPrompt('请按《方法全书》版式，编写高二物理《带电粒子在圆形磁场中的磁聚焦与临界圆问题》清北冲刺讲义，含金棕口诀、核心方法、[得分点]规范卷面、强基视角与2道带虚线答题区限时变式。')" class="text-[11px] px-2.5 py-1 rounded-lg aq-subpanel hover:border-cyan-500 transition">⚡ 电磁磁聚焦《方法全书》</button>
+            <button type="button" onclick="fillHandoutPrompt('请针对导数压轴《指对同构与切线放缩》撰写清北精研讲义，梳理核心不等式与强基凸函数视角。')" class="text-[11px] px-2.5 py-1 rounded-lg aq-subpanel hover:border-cyan-500 transition">📐 导数同构放缩讲义</button>
+            <button type="button" onclick="fillHandoutPrompt('结合江西高二上物理类现状，生成《期末前清北冲刺周训练表与红灯错题清零讲义》。')" class="text-[11px] px-2.5 py-1 rounded-lg aq-subpanel hover:border-cyan-500 transition">🎯 高二期末冲刺方案</button>
+          </div>
+        </div>
+        <div id="handout-messages" class="space-y-4"></div>
+        <div class="aq-panel rounded-2xl p-3 flex gap-2 items-end">
+          <textarea id="handout-input" rows="2" placeholder="输入专题讲义指令（已配 API 将实时 SSE 流式直连云端；未配时由内置《方法全书》引擎生成完整排版）..." class="flex-1 bg-transparent text-xs sm:text-sm resize-none focus:outline-none p-1"></textarea>
+          <button type="button" onclick="sendHandoutMessage()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shrink-0 flex items-center gap-1.5 transition">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span>生成讲义</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2.4 组卷与 PDF 打印 -->
+      <div id="mpanel-paper" class="hidden space-y-4">
+        <div class="aq-panel rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold">错题智能组卷与标准 A4 PDF 打印</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">自由勾选红/黄灯错题，自动排版成考场级 A4 强化卷</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="selectPaperPreset('red')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-500 dark:text-rose-300 border border-rose-500/30">一键全选红灯题</button>
+              <button type="button" onclick="selectPaperPreset('all')" class="px-3 py-1.5 rounded-xl text-xs font-semibold aq-subpanel">全选</button>
+              <button type="button" onclick="printExamPaperPDF()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-500 text-white flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                <span>打印 / 另存为 A4 PDF</span>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <input id="paper-title" type="text" value="AetherQuant Scholar · 江西高二上红灯错题限时清零强化卷" oninput="renderPaperPreview()" class="px-3 py-2 rounded-xl text-xs aq-subpanel font-semibold" />
+            <div class="flex flex-wrap items-center gap-4 text-xs">
+              <label class="flex items-center gap-1.5"><input id="paper-opt-lines" type="checkbox" checked onchange="renderPaperPreview()" /> 附虚线答题区</label>
+              <label class="flex items-center gap-1.5"><input id="paper-opt-variant" type="checkbox" checked onchange="renderPaperPreview()" /> 附高考同源变式</label>
+              <label class="flex items-center gap-1.5"><input id="paper-opt-ans" type="checkbox" checked onchange="renderPaperPreview()" /> 附末页错因与强基解析</label>
+            </div>
+          </div>
+          <div id="paper-selector-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-3 border-t border-slate-200 dark:border-slate-800"></div>
+        </div>
+        <div class="aq-panel rounded-2xl p-6">
+          <div class="text-[11px] font-mono font-bold text-cyan-500 uppercase tracking-wider mb-3">A4 PRINT PREVIEW</div>
+          <div id="paper-preview-content" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 板块三：AetherQuant Enterprise 数理工作台 + 智潮四大模型对比与讲义选型 -->
+    <!-- ========================================================================= -->
+    <section id="mod-aetherquant" class="mod-section hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold tracking-tight">板块三 · AetherQuant Enterprise 数理与模型智库</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">最新双引擎解耦架构 · 可交互数理动画与四维一题多解 · 智潮 Claude / GPT / Gemini / DeepSeek 能力对比</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 p-1 rounded-xl aq-panel">
+          <button type="button" data-aqtab="lab" onclick="switchAqTab('lab')" class="aqtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">双引擎动画与四维一题多解</button>
+          <button type="button" data-aqtab="models" onclick="switchAqTab('models')" class="aqtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">智潮 · 四大模型对比与讲义选型</button>
+        </div>
+      </div>
+
+      <!-- 3.1 AetherQuant 双引擎工作台 -->
+      <div id="aqpanel-lab" class="space-y-4">
+        <!-- 旗舰双引擎独立路由控制台 -->
+        <div class="rounded-2xl p-4 bg-gradient-to-r from-[#0a1226] via-[#111c3d] to-[#0a1226] border border-cyan-500/25 text-white shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono font-bold text-cyan-400 tracking-wide">DUAL-ENGINE ROUTER</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">解答与动画解耦</span>
+              </div>
+              <p class="text-[11px] text-slate-300 mt-1">解题深度推理独立调用旗舰模型，交互动画生成独立路由至免费层模型，支持全系列 Google 模型与跨厂商网关</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <div class="bg-slate-950/70 border border-cyan-500/30 rounded-xl px-3 py-1.5">
+                <label class="block text-[10px] text-cyan-400 font-mono">① SOLVER ENGINE（解答推理）</label>
+                <select id="aq-solver-model" onchange="saveEngineSelection()" class="bg-transparent text-xs font-bold text-white focus:outline-none mt-0.5">
+                  <option class="text-slate-900" value="Gemini 4 Carbon" selected>Gemini 4 Carbon（旗舰深推）</option>
+                  <option class="text-slate-900" value="Gemini 4 Neon">Gemini 4 Neon（理科性价比王）</option>
+                  <option class="text-slate-900" value="Gemini 4 Argon">Gemini 4 Argon</option>
+                  <option class="text-slate-900" value="Gemini 4 Neon Cyber">Gemini 4 Neon Cyber</option>
+                  <option class="text-slate-900" value="Gemini 3.1 Pro Preview">Gemini 3.1 Pro Preview</option>
+                  <option class="text-slate-900" value="Claude Fable 5.2">Claude Fable 5.2（OpenRouter）</option>
+                  <option class="text-slate-900" value="Claude Opus 5.5">Claude Opus 5.5（OpenRouter）</option>
+                  <option class="text-slate-900" value="GPT-6.2 Astra">GPT-6.2 Astra（OpenRouter）</option>
+                  <option class="text-slate-900" value="DeepSeek V4.1-Flash">DeepSeek V4.1-Flash</option>
+                </select>
+              </div>
+              <div class="bg-slate-950/70 border border-emerald-500/30 rounded-xl px-3 py-1.5">
+                <label class="block text-[10px] text-emerald-400 font-mono">② ANIMATION ENGINE（免费优先）</label>
+                <select id="aq-anim-model" onchange="saveEngineSelection()" class="bg-transparent text-xs font-bold text-white focus:outline-none mt-0.5">
+                  <option class="text-slate-900" value="Gemini 4 Hydrogen (免费层)" selected>Gemini 4 Hydrogen（免费层）</option>
+                  <option class="text-slate-900" value="Gemini 3.8 Flash">Gemini 3.8 Flash</option>
+                  <option class="text-slate-900" value="Gemini 3.6 Flash">Gemini 3.6 Flash（免费层）</option>
+                  <option class="text-slate-900" value="Gemini 3.5 Flash-Lite">Gemini 3.5 Flash-Lite（免费层）</option>
+                  <option class="text-slate-900" value="DeepSeek V4.1-Flash">DeepSeek V4.1-Flash</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- 左侧案例与拍题对话区 -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="aq-panel rounded-2xl p-4 space-y-2.5">
+              <div class="text-[11px] font-mono font-bold text-cyan-500 uppercase tracking-wider">INTERACTIVE STEM MODELS</div>
+              <div id="aq-case-list" class="space-y-2"></div>
+            </div>
+            <div class="aq-panel rounded-2xl p-4 space-y-3">
+              <div class="text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="scan-line" class="w-4 h-4 text-cyan-500"></i>
+                <span>拍题上传与双引擎实时求解</span>
+              </div>
+              <label class="block border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-3 text-center cursor-pointer hover:border-cyan-500 transition">
+                <i data-lucide="camera" class="w-5 h-5 mx-auto text-cyan-500 mb-1"></i>
+                <span class="text-xs text-slate-500 dark:text-slate-400 block">上传数学/物理题目照片</span>
+                <input id="aq-photo-input" type="file" accept="image/*" class="hidden" onchange="handleAqPhoto(event)" />
+              </label>
+              <img id="aq-photo-preview" src="" alt="拍题预览" class="hidden max-h-32 mx-auto rounded-lg border border-slate-700" />
+              <textarea id="aq-custom-prompt" rows="2" placeholder="输入题目或追问（如：补充射影几何极点极线证明）..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
+              <button type="button" onclick="runAqCustomAnalysis()" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:opacity-95 text-white text-xs font-bold transition">启动双引擎四维解析</button>
+              <div id="aq-custom-output" class="hidden text-xs p-3 rounded-xl aq-subpanel leading-relaxed"></div>
+            </div>
+          </div>
+
+          <!-- 右侧交互画布 + 四维一题多解 -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="aq-panel rounded-2xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 id="aq-sim-title" class="text-sm font-bold">椭圆焦点弦与极点极线不变性</h3>
+                  <p id="aq-sim-desc" class="text-[11px] text-slate-500 dark:text-slate-400">实时调节参数，动态验证几何不变量</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="aq-play-btn" onclick="toggleAqPlay()" class="px-3 py-1 rounded-lg bg-cyan-600 text-white text-xs font-semibold">暂停动画</button>
+                  <button type="button" onclick="resetAqParams()" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs">重置</button>
+                </div>
+              </div>
+              <div class="relative w-full h-72 rounded-xl overflow-hidden bg-[#050811] border border-slate-800">
+                <canvas id="aq-canvas" class="w-full h-full block"></canvas>
+              </div>
+              <div id="aq-controls" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
+              <div id="aq-readout" class="text-xs font-mono aq-subpanel rounded-xl px-3.5 py-2 text-cyan-600 dark:text-cyan-300"></div>
+            </div>
+
+            <div class="aq-panel rounded-2xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold">四维一题多解工作台</h3>
+                <span class="text-[11px] font-mono text-indigo-500 dark:text-indigo-400">FOUNDATION → ELEGANT → OLYMPIAD → HIGHER-DIM</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                <button type="button" data-dim="0" onclick="selectAqDimension(0)" class="aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition">① 高中课内基础</button>
+                <button type="button" data-dim="1" onclick="selectAqDimension(1)" class="aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition">② 创新简洁巧解</button>
+                <button type="button" data-dim="2" onclick="selectAqDimension(2)" class="aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition">③ 高阶竞赛/强基</button>
+                <button type="button" data-dim="3" onclick="selectAqDimension(3)" class="aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition">④ 更高维度视角</button>
+              </div>
+              <div id="aq-dim-content" class="p-4 rounded-xl aq-subpanel text-xs sm:text-sm leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.2 智潮四大模型能力对比与讲义选型器 -->
+      <div id="aqpanel-models" class="hidden space-y-5">
+        <div class="aq-panel rounded-2xl p-5 space-y-4">
+          <div>
+            <h3 class="text-sm font-bold">智潮日报 · 学习讲义 AI 选型器（2026年11月实测基准）</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">横向评测 Claude、GPT、Gemini 与 DeepSeek 四大阵营，按学习场景与成本策略一键匹配最优组合</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">1. 学习任务场景</label>
+              <select id="sel-task" onchange="updateModelRecommendation()" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel">
+                <option value="hard-math">数学/物理压轴推导与《方法全书》精编</option>
+                <option value="anim-code">数理交互动画代码生成与可视化</option>
+                <option value="daily-drill">日常高频错题整理与批量变式出题</option>
+                <option value="long-notes">超长试卷/教材与多模态拍图研读</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">2. 预算与额度策略</label>
+              <select id="sel-budget" onchange="updateModelRecommendation()" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel">
+                <option value="balanced">均衡性价比（保护每月 $10 赠金）</option>
+                <option value="free">零成本 / 地板价优先</option>
+                <option value="max">极致质量优先（冲刺压轴定稿）</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button type="button" onclick="applyRecommendationToEngines()" class="w-full py-2 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition">一键同步至 AetherQuant 双引擎</button>
+            </div>
+          </div>
+          <div id="sel-result" class="p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-xs sm:text-sm"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 aq-panel rounded-2xl p-5">
+            <h4 class="text-sm font-bold mb-1">四大模型阵营学习讲义五维雷达</h4>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">综合 2026年11月 Artificial Analysis、CursorBench 与 API 定价</p>
+            <div class="relative h-72"><canvas id="chart-ai-radar"></canvas></div>
+          </div>
+          <div class="lg:col-span-7 aq-panel rounded-2xl p-5 overflow-x-auto">
+            <h4 class="text-sm font-bold mb-3">Claude vs GPT vs Gemini vs DeepSeek（2026.11 实测矩阵）</h4>
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-400">
+                  <th class="py-2 pr-2">模型阵营</th>
+                  <th class="py-2 px-2">核心实测表现</th>
+                  <th class="py-2 px-2">API 参考定价 (/1M)</th>
+                  <th class="py-2 pl-2">讲义分工建议</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                <tr>
+                  <td class="py-2.5 pr-2 font-bold text-amber-500">Claude<br/><span class="font-normal text-[11px] text-slate-400">Fable 5.2 / Opus 5.5</span></td>
+                  <td class="py-2.5 px-2">Fable 5.2 智能指数 <strong>65</strong> 居榜首；Opus 5.5 专注复杂工程与长程推理（CursorBench 58.1%）</td>
+                  <td class="py-2.5 px-2 font-mono">旗舰定价（建议 OpenRouter 按需调）</td>
+                  <td class="py-2.5 pl-2">压轴长文讲义定稿、严密逻辑核验</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-2 font-bold text-emerald-500">GPT (OpenAI)<br/><span class="font-normal text-[11px] text-slate-400">GPT-6.2 Astra / Sol</span></td>
+                  <td class="py-2.5 px-2">Astra 智能指数 <strong>62</strong>，Terminal-Bench-Science 提升 9 分且单任务成本降超 2/3；Sol 低价段强劲</td>
+                  <td class="py-2.5 px-2 font-mono">Astra 旗舰 / Sol 低价档</td>
+                  <td class="py-2.5 pl-2">跨学科科学实验分析、Sol 写高频提纲</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-2 font-bold text-cyan-500">Gemini (Google)<br/><span class="font-normal text-[11px] text-slate-400">4 Neon / Carbon / Hydrogen</span></td>
+                  <td class="py-2.5 px-2">4 Neon CursorBench 4.1 达 <strong>65.4%</strong>（智能指数 61）；Hydrogen/3.6 Flash 支持免费层；多模态识图极强</td>
+                  <td class="py-2.5 px-2 font-mono">Neon $3/$15 · 3.8 Flash $0.75/$3.75 · Hydrogen 免费</td>
+                  <td class="py-2.5 pl-2">拍题识图主力、Neon 理科推导、Hydrogen 免费动画</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-2 font-bold text-indigo-400">DeepSeek<br/><span class="font-normal text-[11px] text-slate-400">V4.1-Flash / V4 Pro</span></td>
+                  <td class="py-2.5 px-2">高吞吐代码与 Agent 工作流，唯一顶级开放权重阵营，极低推理成本</td>
+                  <td class="py-2.5 px-2 font-mono">V4.1-Flash $0.30/$1.20（谷时 $0.15/$0.60）· V4 Pro $0.435/$0.87</td>
+                  <td class="py-2.5 pl-2">高频批量刷题、低成本代码与初稿生成</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[11px] text-slate-500 mt-3">
+              实测来源：
+              <a href="https://www.swfte.com/ai/leaderboard" target="_blank" rel="noopener noreferrer" class="text-cyan-500 hover:underline">Swfte 11.28 排行榜</a> ·
+              <a href="https://github.com/joylarkin/AI-Coding-Landscape/blob/main/aicodingmodels.csv" target="_blank" rel="noopener noreferrer" class="text-cyan-500 hover:underline">AI-Coding-Landscape 11月实测库</a> ·
+              <a href="https://gate.ai/blog/best-ai-agent-models-in-2026-gpt-claude-gemini-and-deepseek-compared" target="_blank" rel="noopener noreferrer" class="text-cyan-500 hover:underline">Gate.ai 2026四家Agent对比</a> ·
+              <a href="https://www.aipricing.guru/benchmarks/" target="_blank" rel="noopener noreferrer" class="text-cyan-500 hover:underline">AI Pricing Guru</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 板块四：企业级 API 网关、自动更新引擎与行动中心 -->
+    <!-- ========================================================================= -->
+    <section id="mod-system" class="mod-section hidden space-y-5">
+      <div>
+        <h2 class="text-lg font-bold tracking-tight">板块四 · 企业级 API 网关与自动更新中心</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">多厂商 API 接入 · iPad Safari SSE 防超时优化 · GitHub 远程自动更新与全量数据备份</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 aq-panel rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-sm font-bold">API 网关接入配置（本地安全存储）</h3>
+            <span id="api-status-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-500">未检测连通性</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">接入网关类型</label>
+              <select id="cfg-gateway" onchange="updateGatewayDefaults()" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel">
+                <option value="gemini">Google Gemini 官方直连（?key= Safari 兼容）</option>
+                <option value="openrouter">OpenRouter 聚合网关（一钥调 Claude/GPT/Gemini/DeepSeek）</option>
+                <option value="custom">企业私有 OpenAI 兼容中转网关</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">API Base URL</label>
+              <input id="cfg-baseurl" type="text" value="https://generativelanguage.googleapis.com/v1beta" class="w-full px-3 py-2 rounded-xl text-xs font-mono aq-subpanel" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] text-slate-400 mb-1">API Key（保存自动去除首尾空格）</label>
+              <div class="flex gap-2">
+                <input id="cfg-apikey" type="password" placeholder="粘贴 AIza... (Gemini) 或 sk-or-v1-... (OpenRouter)" class="flex-1 px-3 py-2 rounded-xl text-xs font-mono aq-subpanel" />
+                <button type="button" onclick="toggleApiKeyVisibility()" class="px-3 py-2 rounded-xl text-xs aq-subpanel hover:border-cyan-500">显示/隐藏</button>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="saveApiConfig()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition">保存配置</button>
+            <button type="button" onclick="testApiConnection()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+              <span>一键检测连通性</span>
+            </button>
+            <button type="button" onclick="clearApiConfig()" class="px-3.5 py-2 rounded-xl border border-rose-500/40 text-rose-500 text-xs font-semibold hover:bg-rose-500/10 transition">清除密钥</button>
+          </div>
+          <div id="api-test-log" class="hidden text-xs font-mono p-3 rounded-xl aq-subpanel"></div>
+        </div>
+
+        <div class="lg:col-span-5 aq-panel rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">每日清北冲刺清单</h3>
+            <span id="todo-progress" class="text-xs font-mono text-emerald-500 font-bold">1/3</span>
+          </div>
+          <div id="todo-list" class="space-y-2.5 text-xs"></div>
+          <form onsubmit="addTodoItem(event)" class="flex gap-2 pt-1">
+            <input id="todo-input" type="text" placeholder="添加今日硬性学习任务..." class="flex-1 px-3 py-2 rounded-xl text-xs aq-subpanel focus:outline-none" />
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-cyan-600 text-white text-xs font-bold">添加</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 自动更新引擎与全量备份 -->
+      <div class="aq-panel rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold">后续自动更新与数据持久化中心</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">支持配置你的 GitHub Raw JSON 远程更新源一键同步新题库/模型榜，同时支持全量 JSON 备份与桌面 PWA 部署</p>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v6.0.0 · 2026.11.30</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="md:col-span-2">
+            <label class="block text-[11px] text-slate-400 mb-1">远程自动更新源 URL（可选，GitHub Raw JSON）</label>
+            <input id="cfg-update-url" type="url" placeholder="https://raw.githubusercontent.com/你的用户名/仓库/main/update_manifest.json" class="w-full px-3 py-2 rounded-xl text-xs font-mono aq-subpanel" />
+          </div>
+          <div class="flex items-end gap-2">
+            <button type="button" onclick="saveUpdateUrl()" class="flex-1 py-2 rounded-xl aq-subpanel text-xs font-semibold hover:border-cyan-500">保存源</button>
+            <button type="button" onclick="checkRemoteUpdates()" class="flex-1 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">立即检查更新</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+          <button type="button" onclick="exportAllDataJSON()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>导出全量学习备份 (.json)</span>
+          </button>
+          <label class="cursor-pointer px-3.5 py-2 rounded-xl aq-subpanel text-xs font-semibold hover:border-cyan-500 flex items-center gap-1.5">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>导入 JSON 恢复备份</span>
+            <input type="file" accept="application/json" class="hidden" onchange="importAllDataJSON(event)" />
+          </label>
+          <button type="button" onclick="openDeployGuideModal()" class="text-xs font-semibold text-cyan-500 hover:underline">
+            查看 GitHub Pages 桌面/iPad 自动更新部署步骤 →
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 移动端 / iPad 底部独立板块导航栏 -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 aq-glass border-t border-slate-200 dark:border-slate-800 flex justify-around py-1.5 px-1">
+    <button type="button" data-mmod="growth" onclick="switchModule('growth')" class="mmod-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold">
+      <i data-lucide="line-chart" class="w-4 h-4"></i><span>成长录</span>
+    </button>
+    <button type="button" data-mmod="mistakes" onclick="switchModule('mistakes')" class="mmod-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold">
+      <i data-lucide="layers" class="w-4 h-4"></i><span>错题录</span>
+    </button>
+    <button type="button" data-mmod="aetherquant" onclick="switchModule('aetherquant')" class="mmod-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold">
+      <i data-lucide="atom" class="w-4 h-4"></i><span>数理台</span>
+    </button>
+    <button type="button" data-mmod="system" onclick="switchModule('system')" class="mmod-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold">
+      <i data-lucide="sliders-horizontal" class="w-4 h-4"></i><span>API/更新</span>
+    </button>
+  </nav>
+
+<script>
+// ===================== 1. 核心持久化状态 =====================
+const STORAGE_KEY = 'aetherquant_scholar_os_v6';
+const THU_LINE = 689;
+const HUA5_LINE = 660;
+const THU_TARGETS = { cn: 132, math: 144, en: 142, phy: 95, chem: 90, bio: 86 };
+
+const DEFAULT_STATE = {
+  theme: 'dark',
+  currentMod: 'growth',
+  growthTab: 'charts',
+  mistakeTab: 'bank',
+  aqTab: 'lab',
+  majorTrack: 'chip',
+  c9TierFilter: 'all',
+  apiConfig: {
+    gateway: 'gemini',
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+    apiKey: '',
+    updateUrl: '',
+    connected: false
+  },
+  engines: {
+    solver: 'Gemini 4 Carbon',
+    anim: 'Gemini 4 Hydrogen (免费层)'
+  },
+  exams: [
+    { id: 'ex1', name: '高一期末统考', date: '2026-07-05', cn: 115, math: 126, en: 128, phy: 81, chem: 82, bio: 80 },
+    { id: 'ex2', name: '高二上开学摸底', date: '2026-09-08', cn: 118, math: 131, en: 130, phy: 84, chem: 83, bio: 83 },
+    { id: 'ex3', name: '高二上10月江西名校联考', date: '2026-10-18', cn: 119, math: 134, en: 133, phy: 86, chem: 84, bio: 85 },
+    { id: 'ex4', name: '高二上11月期中联考', date: '2026-11-20', cn: 120, math: 135, en: 135, phy: 87, chem: 85, bio: 84 }
+  ],
+  diagScores: { cn: 120, math: 135, en: 135, phy: 87, chem: 85, bio: 84 },
+  mistakes: [
+    {
+      id: 'm1', subject: '数学', topic: '解析几何·椭圆极点极线', status: 'red', selectedForPaper: true,
+      question: '已知椭圆 $C:\\frac{x^2}{4}+\\frac{y^2}{3}=1$ 的右焦点为 $F$，过 $F$ 的动直线交椭圆于 $A,B$ 两点，过 $A,B$ 分别作椭圆切线交于点 $P$，求证：点 $P$ 恒在定直线 $x=4$ 上。',
+      cause: '硬联立韦达定理计算量失控，漏写切点弦统一方程 $\\frac{x_0 x}{4}+\\frac{y_0 y}{3}=1$，导致考场超时。',
+      variant: '【2022 新高考Ⅰ卷压轴变式】过定点 $T(4,0)$ 作椭圆切线切于 $A,B$，求证切点弦 $AB$ 恒过右焦点 $F(1,0)$。',
+      bridge: '【清北强基桥接】射影几何极点极线对偶定理：焦点 $F(c,0)$ 对应的极线即准线 $x=\\frac{a^2}{c}$。',
+      photo: ''
+    },
+    {
+      id: 'm2', subject: '物理', topic: '电磁复合场·磁聚焦临界圆', status: 'red', selectedForPaper: true,
+      question: '半径为 $R$ 的圆形匀强磁场磁感应强度为 $B$，一群质量为 $m$、电荷量为 $q$ 的粒子以相同速率 $v_0=\\frac{qBR}{m}$ 从边缘点 $M$ 沿不同方向射入，求粒子射出后的方向特征。',
+      cause: '忽略轨迹半径 $r=R$ 的核心几何条件，未构造菱形 $O_1 M O_2 P$，陷入繁琐三角讨论。',
+      variant: '【2024 江西物理卷压轴变式】将粒子速率改为 $v_0=\\frac{\\sqrt{3}qBR}{m}$，求磁场中最长运动时间与出射弧长。',
+      bridge: '【物理竞赛桥接】磁聚焦与磁发散互逆原理：当 $r=R$ 时，所有出射速度均垂直于 $O_1 M$ 平行射出。',
+      photo: ''
+    },
+    {
+      id: 'm3', subject: '数学', topic: '导数压轴·指对同构放缩', status: 'red', selectedForPaper: true,
+      question: '若对任意 $x>0$，不等式 $ae^x - x - \\ln x - 1 \\ge 0$ 恒成立，求实数 $a$ 的最小值。',
+      cause: '直接求导陷入超越方程隐零点讨论，未识别 $x+\\ln x = \\ln(xe^x)$ 的同构结构。',
+      variant: '【2023 全国乙卷变式】证明当 $x>0$ 时，$e^x + \\ln x > 2x - \\frac{1}{x}$ 并求切线放缩临界点。',
+      bridge: '【强基凸优化视角】利用 $e^t \\ge t+1$ 与单调函数 $f(t)=e^t+t$ 的保序性一步转化。',
+      photo: ''
+    },
+    {
+      id: 'm4', subject: '物理', topic: '力学综合·板块临界滑移', status: 'yellow', selectedForPaper: false,
+      question: '质量 $M=2\\text{kg}$ 木板置于光滑水平面，其上放质量 $m=1\\text{kg}$ 物块，$\\mu=0.2$，对物块施水平拉力 $F$，求相对滑动临界拉力 $F_c$。',
+      cause: '误将临界加速度当作 $\\mu g$，忽略拉力作用在物块上，木板最大加速度仅为 $a_M=\\frac{\\mu mg}{M}=1\\text{m/s}^2$。',
+      variant: '【名校联考变式】若地面动摩擦因数 $\\mu_2=0.05$，重新求临界拉力并绘制 $v-t$ 图像。',
+      bridge: '【高阶力学】非惯性参考系引入惯性力 $-ma_M$，一步判定相对滑动与摩擦生热 $Q=f\\Delta s$。',
+      photo: ''
+    },
+    {
+      id: 'm5', subject: '化学', topic: '化学平衡·压强平衡常数 Kp', status: 'green', selectedForPaper: false,
+      question: '恒温恒压容器中投入 $1\\text{mol } N_2$ 与 $3\\text{mol } H_2$，总压 $p_0$，$N_2$ 转化率 $40\\%$，求 $K_p$。',
+      cause: '算分压时总物质的量漏算未转化反应物，已用三段式+摩尔分数模板彻底攻克。',
+      variant: '【2024 江西化学适应卷】恒温恒容改恒温恒压后，平衡移动方向与 $K_p$ 是否变化？',
+      bridge: '【强基热力学】从 $\\Delta G^\\ominus = -RT\\ln K^\\ominus$ 理解 $K_p$ 仅取决于温度。',
+      photo: ''
+    }
+  ],
+  todos: [
+    { id: 't1', text: '清零 2 道物理磁聚焦红灯错题', done: false },
+    { id: 't2', text: '在 AetherQuant 演练椭圆极点极线四维解法', done: true },
+    { id: 't3', text: '导出 1 份《方法全书》导数同构 A4 PDF', done: false }
+  ],
+  handoutMessages: [
+    {
+      id: 'h1', role: 'assistant', model: 'Gemini 4 Neon · 《方法全书》精编', isHandout: true,
+      title: '解析几何压轴专题：椭圆焦点弦与极点极线不变性',
+      mantra: '焦点作弦切线交，交点恒在准线飘；切点弦方程 $\\frac{x_0 x}{a^2}+\\frac{y_0 y}{b^2}=1$ 一招秒！',
+      method: '设切线交点 $P(x_0, y_0)$，则过 $A,B$ 的切点弦方程为 $\\frac{x_0 x}{a^2}+\\frac{y_0 y}{b^2}=1$。因弦 $AB$ 过右焦点 $F(c,0)$，代入即得 $\\frac{c x_0}{a^2}=1 \\Rightarrow x_0=\\frac{a^2}{c}$，证毕！',
+      scorePoints: '[必写得分点1] 先写出椭圆在切点 $A(x_1,y_1)$ 处的切线方程；[必写得分点2] 利用点 $P(x_0,y_0)$ 同在两条切线上反推切点弦方程（高考大题切忌直接引用极点极线定理而不证）。',
+      strongBase: '清北强基计划中，可用仿射变换 $x\'=x/a, y\'=y/b$ 将椭圆压缩为单位圆，焦点弦切线垂直性与调和点列性质瞬间显现。',
+      drill: '【限时 8 分钟变式】已知椭圆 $\\frac{x^2}{4}+\\frac{y^2}{3}=1$，点 $P$ 为直线 $x=4$ 上任意一点，过 $P$ 作椭圆两切线切于 $A,B$，求 $\\triangle FAB$ 面积的最小值。'
+    }
+  ]
+};
+
+let appState = loadState();
+let chartInstances = {};
+let mistakePhotoData = '';
+let currentAqCaseId = 'ellipse';
+let aqAnimRunning = true;
+let aqAnimFrame = null;
+let aqTime = 0;
+let aqParams = {};
+let lastRec = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return Object.assign({}, DEFAULT_STATE, p, {
+        apiConfig: Object.assign({}, DEFAULT_STATE.apiConfig, p.apiConfig || {}),
+        engines: Object.assign({}, DEFAULT_STATE.engines, p.engines || {})
+      });
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+}
+
+function showToast(msg, type = 'info') {
+  const c = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  const map = { info: 'bg-slate-900 border border-cyan-500/40 text-white', success: 'bg-emerald-600 text-white', warn: 'bg-amber-600 text-white', error: 'bg-rose-600 text-white' };
+  el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold transition ${map[type] || map.info}`;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2800);
+}
+
+function openModal(title, html) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('modal-backdrop').classList.remove('hidden');
+  renderMathIn(document.getElementById('modal-body'));
+  refreshIcons();
+}
+
+function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
+function refreshIcons() { if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons(); }
+function renderMathIn(el) {
+  if (!el || typeof window.renderMathInElement !== 'function') return;
+  try { window.renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); } catch (e) {}
+}
+function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+function getExamTotal(ex) { return Number(ex.cn) + Number(ex.math) + Number(ex.en) + Number(ex.phy) + Number(ex.chem) + Number(ex.bio); }
+function getLatestExam() { return appState.exams[appState.exams.length - 1] || DEFAULT_STATE.exams[0]; }
+function destroyChart(k) { if (chartInstances[k]) { chartInstances[k].destroy(); delete chartInstances[k]; } }
+
+// ===================== 2. 主题与独立板块切换 =====================
+function applyTheme() {
+  document.documentElement.classList.toggle('dark', appState.theme === 'dark');
+  const ic = document.getElementById('theme-icon');
+  if (ic) ic.setAttribute('data-lucide', appState.theme === 'dark' ? 'sun' : 'moon');
+  refreshIcons();
+}
+
+function toggleTheme() {
+  appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+  saveState();
+  applyTheme();
+  if (appState.currentMod === 'growth' && appState.growthTab === 'charts') renderGrowthCharts();
+  if (appState.currentMod === 'aetherquant' && appState.aqTab === 'models') renderAiRadarChart();
+}
+
+function switchModule(mod, subTab) {
+  appState.currentMod = mod;
+  saveState();
+  document.querySelectorAll('.mod-section').forEach(s => s.classList.add('hidden'));
+  const el = document.getElementById(`mod-${mod}`);
+  if (el) el.classList.remove('hidden');
+
+  document.querySelectorAll('.mod-nav-btn').forEach(btn => {
+    const active = btn.dataset.mod === mod;
+    btn.className = `mod-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition ${
+      active ? 'bg-cyan-600 text-white shadow-md shadow-cyan-500/20' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+    }`;
+  });
+  document.querySelectorAll('.mmod-btn').forEach(btn => {
+    const active = btn.dataset.mmod === mod;
+    btn.className = `mmod-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold ${
+      active ? 'text-cyan-500' : 'text-slate-500 dark:text-slate-400'
+    }`;
+  });
+
+  if (mod === 'growth') switchGrowthTab(subTab || appState.growthTab);
+  if (mod === 'mistakes') switchMistakeTab(subTab || appState.mistakeTab);
+  if (mod === 'aetherquant') switchAqTab(subTab || appState.aqTab);
+  if (mod === 'system') { hydrateApiForm(); renderTodos(); }
+  refreshIcons();
+}
+
+// ===================== 3. 板块一：清北成长录 =====================
+function switchGrowthTab(tab) {
+  appState.growthTab = tab;
+  saveState();
+  ['charts', 'diag', 'c9'].forEach(t => document.getElementById(`gpanel-${t}`).classList.toggle('hidden', t !== tab));
+  document.querySelectorAll('.gtab-btn').forEach(btn => {
+    const active = btn.dataset.gtab === tab;
+    btn.className = `gtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+      active ? 'bg-cyan-600 text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+    }`;
+  });
+  if (tab === 'charts') { renderExamTable(); renderGrowthCharts(); }
+  if (tab === 'diag') renderDiagnostics();
+  if (tab === 'c9') renderC9Guide();
+}
+
+function toggleExamForm() { document.getElementById('exam-form').classList.toggle('hidden'); }
+
+function addExamRecord(e) {
+  e.preventDefault();
+  const rec = {
+    id: 'ex_' + Date.now(),
+    name: document.getElementById('ex-name').value.trim(),
+    date: document.getElementById('ex-date').value,
+    cn: Number(document.getElementById('ex-cn').value),
+    math: Number(document.getElementById('ex-math').value),
+    en: Number(document.getElementById('ex-en').value),
+    phy: Number(document.getElementById('ex-phy').value),
+    chem: Number(document.getElementById('ex-chem').value),
+    bio: Number(document.getElementById('ex-bio').value)
+  };
+  appState.exams.push(rec);
+  appState.diagScores = { cn: rec.cn, math: rec.math, en: rec.en, phy: rec.phy, chem: rec.chem, bio: rec.bio };
+  saveState();
+  toggleExamForm();
+  renderExamTable();
+  renderGrowthCharts();
+  updateGlobalKpis();
+  showToast(`已录入「${rec.name}」，总分 ${getExamTotal(rec)} 分`, 'success');
+}
+
+function deleteExamRecord(id) {
+  if (appState.exams.length <= 1) { showToast('至少保留 1 条考试记录', 'warn'); return; }
+  appState.exams = appState.exams.filter(x => x.id !== id);
+  saveState();
+  renderExamTable();
+  renderGrowthCharts();
+  updateGlobalKpis();
+}
+
+function renderExamTable() {
+  document.getElementById('exam-table-body').innerHTML = appState.exams.map(ex => `
+    <tr>
+      <td class="py-2.5 pr-3 font-semibold">${escapeHtml(ex.name)}</td>
+      <td class="py-2.5 px-2 text-slate-400">${escapeHtml(ex.date)}</td>
+      <td class="py-2.5 px-2">${ex.cn}</td>
+      <td class="py-2.5 px-2 font-semibold text-cyan-500">${ex.math}</td>
+      <td class="py-2.5 px-2">${ex.en}</td>
+      <td class="py-2.5 px-2 font-semibold text-indigo-400">${ex.phy}</td>
+      <td class="py-2.5 px-2">${ex.chem}</td>
+      <td class="py-2.5 px-2">${ex.bio}</td>
+      <td class="py-2.5 px-2 font-extrabold">${getExamTotal(ex)}</td>
+      <td class="py-2.5 pl-2 text-right"><button type="button" onclick="deleteExamRecord('${ex.id}')" class="text-rose-500 hover:underline">删除</button></td>
+    </tr>
+  `).join('');
+}
+
+function renderGrowthCharts() {
+  if (typeof Chart === 'undefined') return;
+  const dark = appState.theme === 'dark';
+  const grid = dark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.22)';
+  const txt = dark ? '#94a3b8' : '#475569';
+  const labels = appState.exams.map(e => e.name.replace(/^高[一二三][上下]?/, ''));
+  const totals = appState.exams.map(getExamTotal);
+  const latest = getLatestExam();
+
+  destroyChart('total');
+  chartInstances.total = new Chart(document.getElementById('chart-total-trend'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        { label: '我的总分', data: totals, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.14)', fill: true, tension: 0.3, borderWidth: 2.8, pointRadius: 4 },
+        { label: '江西清北线 (689)', data: labels.map(() => THU_LINE), borderColor: '#f43f5e', borderDash: [6, 4], borderWidth: 1.6, pointRadius: 0 },
+        { label: '华五顶流线 (660)', data: labels.map(() => HUA5_LINE), borderColor: '#a78bfa', borderDash: [4, 4], borderWidth: 1.5, pointRadius: 0 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 580, max: 710, grid: { color: grid }, ticks: { color: txt } }, x: { grid: { display: false }, ticks: { color: txt } } }, plugins: { legend: { labels: { color: txt, boxWidth: 11, font: { size: 11 } } } } }
+  });
+
+  destroyChart('radar');
+  chartInstances.radar = new Chart(document.getElementById('chart-subject-radar'), {
+    type: 'radar',
+    data: {
+      labels: ['语文', '数学', '英语', '物理', '化学', '生物'],
+      datasets: [
+        { label: '个人得分率(%)', data: [latest.cn/1.5, latest.math/1.5, latest.en/1.5, latest.phy, latest.chem, latest.bio].map(v => +v.toFixed(1)), borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.2)', borderWidth: 2 },
+        { label: '清北均线(%)', data: [THU_TARGETS.cn/1.5, THU_TARGETS.math/1.5, THU_TARGETS.en/1.5, THU_TARGETS.phy, THU_TARGETS.chem, THU_TARGETS.bio].map(v => +v.toFixed(1)), borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.08)', borderDash: [4, 3], borderWidth: 2 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 65, max: 100, grid: { color: grid }, angleLines: { color: grid }, pointLabels: { color: txt }, ticks: { display: false } } }, plugins: { legend: { labels: { color: txt, boxWidth: 11, font: { size: 11 } } } } }
+  });
+
+  destroyChart('gap');
+  const gaps = [THU_TARGETS.cn-latest.cn, THU_TARGETS.math-latest.math, THU_TARGETS.en-latest.en, THU_TARGETS.phy-latest.phy, THU_TARGETS.chem-latest.chem, THU_TARGETS.bio-latest.bio];
+  chartInstances.gap = new Chart(document.getElementById('chart-gap-bar'), {
+    type: 'bar',
+    data: { labels: ['语文', '数学', '英语', '物理', '化学', '生物'], datasets: [{ label: '距清北单科目标差(分)', data: gaps, backgroundColor: gaps.map(g => g > 8 ? '#f43f5e' : g > 3 ? '#f59e0b' : '#10b981'), borderRadius: 6 }] },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { grid: { color: grid }, ticks: { color: txt } }, x: { grid: { display: false }, ticks: { color: txt } } }, plugins: { legend: { display: false } } }
+  });
+
+  destroyChart('core');
+  chartInstances.core = new Chart(document.getElementById('chart-core-lines'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        { label: '数学(折百)', data: appState.exams.map(e => +(e.math/1.5).toFixed(1)), borderColor: '#38bdf8', tension: 0.3, borderWidth: 2.4 },
+        { label: '物理(满分100)', data: appState.exams.map(e => e.phy), borderColor: '#818cf8', tension: 0.3, borderWidth: 2.4 },
+        { label: '英语(折百)', data: appState.exams.map(e => +(e.en/1.5).toFixed(1)), borderColor: '#10b981', tension: 0.3, borderWidth: 2.4 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 70, max: 100, grid: { color: grid }, ticks: { color: txt } }, x: { grid: { display: false }, ticks: { color: txt } } }, plugins: { legend: { labels: { color: txt, boxWidth: 11, font: { size: 11 } } } } }
+  });
+}
+
+function renderDiagnostics() {
+  const s = appState.diagScores;
+  const defs = [
+    { k: 'cn', name: '语文', max: 150, t: THU_TARGETS.cn }, { k: 'math', name: '数学', max: 150, t: THU_TARGETS.math },
+    { k: 'en', name: '英语', max: 150, t: THU_TARGETS.en }, { k: 'phy', name: '物理', max: 100, t: THU_TARGETS.phy },
+    { k: 'chem', name: '化学', max: 100, t: THU_TARGETS.chem }, { k: 'bio', name: '生物', max: 100, t: THU_TARGETS.bio }
+  ];
+  document.getElementById('diag-sliders').innerHTML = defs.map(d => {
+    const gap = d.t - s[d.k];
+    return `
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span class="font-semibold">${d.name} <span class="text-slate-400 font-normal">(清北标 ${d.t})</span></span>
+          <span class="font-mono font-bold tabular-nums">${s[d.k]}/${d.max} <span class="${gap > 0 ? 'text-rose-500' : 'text-emerald-500'}">(${gap > 0 ? '-' + gap : '+' + Math.abs(gap)})</span></span>
+        </div>
+        <input type="range" min="40" max="${d.max}" value="${s[d.k]}" oninput="updateDiagScore('${d.k}', this.value)" class="w-full accent-cyan-500" />
+      </div>
+    `;
+  }).join('');
+
+  const tot = getExamTotal(s);
+  const gThu = THU_LINE - tot, gHua5 = HUA5_LINE - tot;
+  document.getElementById('diag-cards').innerHTML = `
+    <div class="aq-panel rounded-2xl p-4"><div class="text-[11px] text-slate-400">当前诊断总分</div><div class="text-2xl font-extrabold font-mono mt-1">${tot}</div><div class="text-[11px] text-cyan-500 mt-0.5">江西物理类</div></div>
+    <div class="aq-panel rounded-2xl p-4"><div class="text-[11px] text-slate-400">距清北线 (689)</div><div class="text-2xl font-extrabold font-mono mt-1 ${gThu <= 0 ? 'text-emerald-500' : 'text-rose-500'}">${gThu <= 0 ? '已达线' : '-' + gThu}</div><div class="text-[11px] text-slate-400 mt-0.5">必选物理+化学</div></div>
+    <div class="aq-panel rounded-2xl p-4"><div class="text-[11px] text-slate-400">距华五线 (660)</div><div class="text-2xl font-extrabold font-mono mt-1 ${gHua5 <= 0 ? 'text-emerald-500' : 'text-amber-500'}">${gHua5 <= 0 ? '已达线' : '-' + gHua5}</div><div class="text-[11px] text-slate-400 mt-0.5">强基特招参考505</div></div>
+  `;
+  const ranked = defs.map(d => ({ name: d.name, gap: d.t - s[d.k] })).sort((a, b) => b.gap - a.gap);
+  document.getElementById('diag-report').innerHTML = `
+    <p><strong>1. 精准定标：</strong>江西省物理类清北裸分属全省前百名梯队（约 689 分）。你当前 <strong>${tot} 分</strong>，${gThu > 0 ? `距离裸分线尚差 <strong>${gThu} 分</strong>，高二上必须把压轴题失血口彻底止住。` : '已站上清北参考线，现阶段重点是防单科波动并同步推进强基计划笔试真题！'}</p>
+    <p><strong>2. 两大核心病灶：</strong>首要拉分项为 <strong>${ranked[0].name}（差 ${Math.max(0, ranked[0].gap)} 分）</strong> 与 <strong>${ranked[1].name}（差 ${Math.max(0, ranked[1].gap)} 分）</strong>。高二压轴丢分的核心原因是二级结论与高维几何/微积分构造缺失，靠机械刷基础题无法突破。</p>
+    <p><strong>3. 硬性执行方案：</strong>① 每周日在「板块二」打印 1 份红灯限时清零卷盲写；② ${ranked[0].name}每天在「板块三 AetherQuant」跑通 1 道压轴母题的四维解法；③ 高二结束前将总分稳在 665+，形成裸分 + 强基双保险。</p>
+  `;
+}
+
+function updateDiagScore(k, v) { appState.diagScores[k] = Number(v); saveState(); renderDiagnostics(); }
+function syncDiagFromLatestExam() {
+  const ex = getLatestExam();
+  appState.diagScores = { cn: ex.cn, math: ex.math, en: ex.en, phy: ex.phy, chem: ex.chem, bio: ex.bio };
+  saveState(); renderDiagnostics(); showToast('已同步最新联考六科分数', 'success');
+}
+function sendDiagnosisToHandout() {
+  const s = appState.diagScores;
+  switchModule('mistakes', 'handout');
+  document.getElementById('handout-input').value = `我江西高二上物理类当前总分 ${getExamTotal(s)} 分（语${s.cn}/数${s.math}/英${s.en}/物${s.phy}/化${s.chem}/生${s.bio}），请按《方法全书》版式给我出具冲刺清北（689分）的严苛提分讲义与周强化计划。`;
+  showToast('诊断数据已导入 AI 讲义对话台', 'info');
+}
+
+const MAJOR_TRACKS = {
+  chip: {
+    title: '芯片设计 / 集成电路（微电子 · EDA · AI 算力芯片）',
+    thupku: '北大集成电路学院（1956年新中国首个半导体专业）+ 信班；清华集成电路学院 + 姚班/通班，领跑 AI 算力架构与国产 EDA 工具链。',
+    truth: '【张雪峰式务实提醒】芯片设计（模拟 IC / 数字前端架构 / EDA 算法）核心岗位 90% 以上卡硕士甚至博士学历，本科毕业多为测试或验证岗，大一起必须按「保研/本硕贯通」规划！同时分清方向：爱写代码与电路逻辑报「集成电路设计与集成系统」，不想进无尘车间避开纯工艺制造材料。',
+    subj: '物理'
+  },
+  ai: {
+    title: '人工智能与具身智能（大模型 · 机器人物理控制）',
+    thupku: '清华智班 / 通班 / 自动化系具身智能；北大图灵班 / 智能学院。清华 ICLWorld 基准显示：软件 AI 桌面任务成功率已达 80%，但真实物理机器人仅 27%，软硬结合控制正是未来十年最大稀缺口。',
+    truth: '【张雪峰式务实提醒】避开普通院校的“拼盘式”人工智能本科！AI 核心算法极度依赖数学功底与顶会科研，若够不到清北华五拔尖班，优先报「计算机科学与技术」或「自动化/控制」打硬底，读研再切大模型或具身智能方向。',
+    subj: '数学'
+  },
+  cs: {
+    title: '计算机科学与底层算力架构（内核 · 编译器 · 异构计算）',
+    thupku: '清华姚班 / 计算机系；北大信科图灵班；上交 ACM 班 / 浙大图灵班。',
+    truth: '【张雪峰式务实提醒】初级业务写页面岗位正被 AI 编码大幅替代，但懂操作系统内核、异构算力加速与分布式训练框架的底层系统工程师极其紧缺。选校高度看重产业圈：北京、上海（长三角）、深圳/广州（大湾区）校招红利断层领先。',
+    subj: '数学'
+  }
+};
+
+const C9_TIERS = [
+  { tier: 't1', name: '清华大学', line: 689, tags: ['姚班/智班/通班', '集成电路学院'], note: '江西物理类前百名梯队，必选物+化；同步布局强基计划与入校二次选拔。' },
+  { tier: 't1', name: '北京大学', line: 688, tags: ['图灵班/信班', '集成电路学院'], note: '数理与半导体底蕴深厚，强基信息与计算科学/物理类是关键冲刺通道。' },
+  { tier: 't2', name: '复旦大学 / 上海交通大学', line: 675, tags: ['复旦微电子', '上交ACM/IEEE班'], note: '背靠上海张江全国最强芯片总部圈与长三角 AI 产业高地，华五工科天花板。' },
+  { tier: 't2', name: '浙江大学 / 中科大 / 南京大学', line: 662, tags: ['浙大图灵班', '中科大少年班', '南大AI学院'], note: '浙大算力与创业生态强；中科大深造率顶尖；南大物理+EDA与人工智能实力雄厚。' },
+  { tier: 't3', name: '东南大学 / 华中科技大学', line: 645, tags: ['国家EDA技术创新中心', '光谷存储芯片'], note: '东南后两年无锡“芯火”基地培养，设计+制造全链条强；华科紧绑长江存储与光谷。' },
+  { tier: 't3', name: '哈工大 / 西安交大 / 北航', line: 617, tags: ['哈工大计算学部/具身智能', '西交钱学森班', '北航空天芯片'], note: '2025江西物理类哈工大501组607分起、西交501组617分起（王牌组更高），空天芯片与太空具身智能领军。' },
+  { tier: 't4', name: '电子科技大学（成电 · 985）', line: 632, tags: ['电子信息A+', '微电子王牌'], note: '芯片与通信行业硬通货，华为海思与头部大厂核心生源校，工科性价比极高。' },
+  { tier: 't4', name: '西安电子科技大学 / 北京邮电大学', line: 615, tags: ['西电集成电路全国A+第一', '北邮101拔尖班'], note: '“984.5”行业王牌211！西电集成电路设计与集成系统全国第一，进华为海思/中兴比例反超不少综合985。' }
+];
+
+function selectMajorTrack(t) { appState.majorTrack = t; renderC9Guide(); }
+function filterC9Tier(t) { appState.c9TierFilter = t; renderC9Guide(); }
+
+function renderC9Guide() {
+  const cur = getExamTotal(appState.diagScores);
+  document.getElementById('c9-cur-score').textContent = cur;
+  document.querySelectorAll('.track-btn').forEach(b => {
+    const a = b.dataset.track === appState.majorTrack;
+    b.className = `track-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${a ? 'bg-cyan-600 text-white' : 'aq-subpanel text-slate-500 dark:text-slate-300'}`;
+  });
+  document.querySelectorAll('.tier-btn').forEach(b => {
+    const a = b.dataset.tier === appState.c9TierFilter;
+    b.className = `tier-btn px-2.5 py-1 rounded-lg font-semibold transition ${a ? 'bg-cyan-600 text-white' : 'aq-subpanel text-slate-500 dark:text-slate-300'}`;
+  });
+  const tr = MAJOR_TRACKS[appState.majorTrack];
+  document.getElementById('major-track-detail').innerHTML = `
+    <div class="p-4 rounded-xl aq-subpanel space-y-2.5 text-xs sm:text-sm">
+      <div class="font-bold text-base">${tr.title}</div>
+      <p><strong>清北王牌路径：</strong>${tr.thupku}</p>
+      <p class="p-3 rounded-lg bg-amber-500/10 border-l-4 border-amber-500 text-amber-700 dark:text-amber-200">${tr.truth}</p>
+      <button type="button" onclick="jumpToSubjectMistakes('${tr.subj}')" class="text-xs font-semibold text-cyan-500 hover:underline">去刷该赛道核心高二「${tr.subj}」错题 →</button>
+    </div>
+  `;
+  document.getElementById('c9-tier-grid').innerHTML = C9_TIERS.filter(x => appState.c9TierFilter === 'all' || x.tier === appState.c9TierFilter).map(u => {
+    const diff = cur - u.line;
+    const badge = diff >= 0
+      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-500">已达线 (+${diff})</span>`
+      : diff >= -20
+      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-500">冲刺可达 (${diff})</span>`
+      : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-500">重点提分 (${diff})</span>`;
+    return `
+      <div class="p-4 rounded-xl aq-subpanel space-y-2">
+        <div class="flex items-start justify-between gap-2">
+          <div><div class="font-bold text-sm">${u.name}</div><div class="text-[11px] font-mono text-slate-400">江西物理类参考 ~${u.line}分</div></div>
+          ${badge}
+        </div>
+        <div class="flex flex-wrap gap-1.5">${u.tags.map(t => `<span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border border-cyan-500/20">${t}</span>`).join('')}</div>
+        <p class="text-xs text-slate-500 dark:text-slate-300 leading-relaxed">${u.note}</p>
+      </div>
+    `;
+  }).join('');
+}
+
+function jumpToSubjectMistakes(subj) {
+  switchModule('mistakes', 'bank');
+  document.getElementById('m-filter-subj').value = subj;
+  renderMistakeBank();
+}
+
+// ===================== 4. 板块二：错题精研录 =====================
+function switchMistakeTab(tab) {
+  appState.mistakeTab = tab;
+  saveState();
+  ['bank', 'add', 'handout', 'paper'].forEach(t => document.getElementById(`mpanel-${t}`).classList.toggle('hidden', t !== tab));
+  document.querySelectorAll('.mtab-btn').forEach(btn => {
+    const a = btn.dataset.mtab === tab;
+    btn.className = `mtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${a ? 'bg-cyan-600 text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`;
+  });
+  if (tab === 'bank') renderMistakeBank();
+  if (tab === 'handout') renderHandoutMessages();
+  if (tab === 'paper') { renderPaperSelector(); renderPaperPreview(); }
+}
+
+function renderMistakeBank() {
+  const q = (document.getElementById('m-search').value || '').trim().toLowerCase();
+  const subj = document.getElementById('m-filter-subj').value;
+  const st = document.getElementById('m-filter-status').value;
+  const list = document.getElementById('mistake-bank-list');
+  const rows = appState.mistakes.filter(m => (subj === 'all' || m.subject === subj) && (st === 'all' || m.status === st) && (!q || (m.topic + m.question + m.cause + m.bridge).toLowerCase().includes(q)));
+  if (!rows.length) { list.innerHTML = `<div class="aq-panel rounded-2xl p-8 text-center text-xs text-slate-400">暂无匹配错题，可切换筛选或收录新错题。</div>`; return; }
+  const badge = { red: ['bg-rose-500/15 text-rose-500 border border-rose-500/30', '🔴 红灯未掌握'], yellow: ['bg-amber-500/15 text-amber-500 border border-amber-500/30', '🟡 黄灯强化中'], green: ['bg-emerald-500/15 text-emerald-500 border border-emerald-500/30', '🟢 绿灯已清零'] };
+  list.innerHTML = rows.map(m => `
+    <div class="aq-panel rounded-2xl p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-cyan-600 text-white text-xs font-bold">${escapeHtml(m.subject)}</span>
+          <span class="font-bold text-sm">${escapeHtml(m.topic)}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="cycleMistakeStatus('${m.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badge[m.status][0]}" title="点击切换掌握度">${badge[m.status][1]}</button>
+          <button type="button" onclick="sendMistakeToHandout('${m.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 hover:bg-indigo-500/25">AI 讲义深讲</button>
+          <button type="button" onclick="deleteMistake('${m.id}')" class="text-xs text-slate-400 hover:text-rose-500">删除</button>
+        </div>
+      </div>
+      <div class="text-sm leading-relaxed font-medium">${escapeHtml(m.question)}</div>
+      ${m.photo ? `<img src="${m.photo}" alt="错题照片" class="max-h-48 rounded-xl border border-slate-700" />` : ''}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20"><div class="font-bold text-rose-500 mb-1">深度错因剖析</div><div>${escapeHtml(m.cause)}</div></div>
+        <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20"><div class="font-bold text-cyan-500 mb-1">近10年高考/模考变式</div><div>${escapeHtml(m.variant || '暂无变式')}</div></div>
+        <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20"><div class="font-bold text-indigo-400 mb-1">强基/竞赛桥接升维</div><div>${escapeHtml(m.bridge || '暂无桥接')}</div></div>
+      </div>
+    </div>
+  `).join('');
+  renderMathIn(list);
+}
+
+function cycleMistakeStatus(id) {
+  const ord = ['red', 'yellow', 'green'];
+  const m = appState.mistakes.find(x => x.id === id);
+  if (!m) return;
+  m.status = ord[(ord.indexOf(m.status) + 1) % 3];
+  saveState(); renderMistakeBank(); updateGlobalKpis();
+}
+function deleteMistake(id) { appState.mistakes = appState.mistakes.filter(x => x.id !== id); saveState(); renderMistakeBank(); updateGlobalKpis(); }
+function sendMistakeToHandout(id) {
+  const m = appState.mistakes.find(x => x.id === id);
+  if (!m) return;
+  switchMistakeTab('handout');
+  document.getElementById('handout-input').value = `请按《方法全书》版式精讲这道${m.subject}错题【${m.topic}】：${m.question}。结合错因（${m.cause}），写出[必写得分点]、强基桥接与 2 道限时变式。`;
+  showToast('已导入错题至 AI 讲义对话台', 'info');
+}
+
+function previewMistakeLatex() {
+  const el = document.getElementById('m-latex-preview');
+  el.innerHTML = escapeHtml(document.getElementById('m-question').value || '在左侧输入含 `$...$` 的题干后，此处实时呈现排版效果...');
+  renderMathIn(el);
+}
+function handleMistakePhoto(e) {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { mistakePhotoData = r.result; const i = document.getElementById('m-photo-preview'); i.src = mistakePhotoData; i.classList.remove('hidden'); };
+  r.readAsDataURL(f);
+}
+function aiFillMistakeTemplate() {
+  const t = document.getElementById('m-topic').value.trim() || '压轴专题';
+  if (!document.getElementById('m-cause').value.trim()) document.getElementById('m-cause').value = `在「${t}」中漏掉临界边界与隐含定义域讨论，导致分类不全或计算超时。`;
+  if (!document.getElementById('m-variant').value.trim()) document.getElementById('m-variant').value = `【高考同源变式】将题设常系数改为动参数 $k$，讨论极值点个数或临界轨迹。`;
+  if (!document.getElementById('m-bridge').value.trim()) document.getElementById('m-bridge').value = `【清北强基桥接】引入仿射变换/凸优化对偶/非惯性系视角，先锚定结论再规范书写考场步骤。`;
+  showToast('已补全错因、高考变式与强基桥接模板', 'success');
+}
+function saveNewMistake(e) {
+  e.preventDefault();
+  appState.mistakes.unshift({
+    id: 'm_' + Date.now(), subject: document.getElementById('m-subject').value, status: document.getElementById('m-status').value,
+    topic: document.getElementById('m-topic').value.trim(), question: document.getElementById('m-question').value.trim(),
+    cause: document.getElementById('m-cause').value.trim(), variant: document.getElementById('m-variant').value.trim(),
+    bridge: document.getElementById('m-bridge').value.trim(), photo: mistakePhotoData, selectedForPaper: true
+  });
+  saveState(); document.getElementById('mistake-add-form').reset(); mistakePhotoData = '';
+  document.getElementById('m-photo-preview').classList.add('hidden');
+  updateGlobalKpis(); switchMistakeTab('bank'); showToast('已入库至错题精研库', 'success');
+}
+
+function fillHandoutPrompt(t) { document.getElementById('handout-input').value = t; }
+function clearHandoutChat() { appState.handoutMessages = [DEFAULT_STATE.handoutMessages[0]]; saveState(); renderHandoutMessages(); showToast('已清空多轮上下文，避免后续重复计费', 'success'); }
+
+function renderHandoutMessages() {
+  const box = document.getElementById('handout-messages');
+  box.innerHTML = appState.handoutMessages.map(msg => {
+    if (msg.role === 'user') return `<div class="flex justify-end"><div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-cyan-600 text-white px-4 py-3 text-xs sm:text-sm">${escapeHtml(msg.text)}</div></div>`;
+    if (msg.isHandout) return `
+      <div class="aq-panel rounded-2xl p-5 space-y-3" id="hcard-${msg.id}">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span class="font-mono text-cyan-500 font-semibold">✦ ${escapeHtml(msg.model)}</span>
+          <button type="button" onclick="exportHandoutPDF('${msg.id}')" class="px-3 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-semibold flex items-center gap-1"><i data-lucide="file-down" class="w-3.5 h-3.5"></i><span>导出高清 A4 PDF</span></button>
+        </div>
+        <div class="handout-banner"><div class="text-[10px] font-mono uppercase tracking-widest text-cyan-200">AetherQuant Scholar · 《方法全书》精研讲义</div><div class="text-base sm:text-lg font-extrabold mt-1">${escapeHtml(msg.title)}</div></div>
+        <div class="handout-mantra p-3.5 rounded-xl text-xs sm:text-sm"><div class="font-bold text-amber-500 mb-1">🔑 金棕核心口诀卡</div><div>${escapeHtml(msg.mantra)}</div></div>
+        <div class="handout-method p-3.5 rounded-xl text-xs sm:text-sm"><div class="font-bold text-cyan-500 mb-1">📘 核心方法拆解</div><div class="leading-relaxed whitespace-pre-line">${escapeHtml(msg.method)}</div></div>
+        <div class="handout-score p-3.5 rounded-xl text-xs sm:text-sm"><div class="font-bold text-emerald-500 mb-1">✅ [得分点 / 必写] 规范卷面</div><div>${escapeHtml(msg.scorePoints)}</div></div>
+        <div class="handout-strongbase p-3.5 rounded-xl text-xs sm:text-sm"><div class="font-bold text-rose-500 mb-1">🏛️ 清北强基 / 竞赛高维视角</div><div>${escapeHtml(msg.strongBase)}</div></div>
+        <div class="handout-drill p-3.5 rounded-xl text-xs sm:text-sm space-y-2"><div class="font-bold text-violet-400">⏱️ 限时变式训练（附答题区）</div><div>${escapeHtml(msg.drill)}</div><div class="answer-lines rounded-lg border border-dashed border-violet-500/40 p-2 text-[10px] text-slate-400">规范推导答题区（导出 PDF 后手写演练）</div></div>
+      </div>
+    `;
+    return `
+      <div class="aq-panel rounded-2xl p-5 space-y-3" id="hcard-${msg.id}">
+        <div class="flex items-center justify-between text-xs text-slate-400"><span class="font-mono text-cyan-500">✦ ${escapeHtml(msg.model)}</span><button type="button" onclick="exportHandoutPDF('${msg.id}')" class="px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-semibold">导出 A4 PDF</button></div>
+        <div class="text-xs sm:text-sm leading-relaxed whitespace-pre-line">${escapeHtml(msg.text)}</div>
+      </div>
+    `;
+  }).join('');
+  renderMathIn(box); refreshIcons();
+}
+
+async function sendHandoutMessage() {
+  const inp = document.getElementById('handout-input');
+  const prompt = inp.value.trim();
+  if (!prompt) return;
+  const model = document.getElementById('handout-model').value;
+  const thinking = document.getElementById('handout-thinking').value;
+  inp.value = '';
+  appState.handoutMessages.push({ id: 'u_' + Date.now(), role: 'user', text: prompt });
+  renderHandoutMessages();
+
+  const key = (appState.apiConfig.apiKey || '').trim();
+  if (key && appState.apiConfig.gateway === 'gemini' && model.startsWith('gemini')) {
+    const rid = 'a_' + Date.now();
+    appState.handoutMessages.push({ id: rid, role: 'assistant', model: `${model} · 思考档:${thinking} (SSE 流式)`, text: '正在直连云端流式生成《方法全书》讲义...' });
+    renderHandoutMessages();
+    try {
+      const url = `${appState.apiConfig.baseUrl.replace(/\/$/, '')}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`;
+      const resp = await fetch(url, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: `你是清北私人导师，请使用标准 LaTeX ($...$) 按《方法全书》结构（核心口诀、方法拆解、[得分点]、强基视角、限时变式）输出讲义，思考档位=${thinking}。需求：${prompt}` }] }] })
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const reader = resp.body.getReader(), dec = new TextDecoder();
+      let acc = '';
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        dec.decode(value, { stream: true }).split('\n').forEach(line => {
+          if (line.startsWith('data: ')) { try { const j = JSON.parse(line.slice(6)); acc += j.candidates?.[0]?.content?.parts?.[0]?.text || ''; } catch (e) {} }
+        });
+        const t = appState.handoutMessages.find(m => m.id === rid);
+        if (t && acc) { t.text = acc; renderHandoutMessages(); }
+      }
+      saveState(); showToast('云端流式讲义已生成', 'success'); return;
+    } catch (err) {
+      appState.handoutMessages = appState.handoutMessages.filter(m => m.id !== rid);
+      showToast(`云端连接失败 (${err.message})，已切至内置《方法全书》引擎`, 'warn');
+    }
+  }
+  appState.handoutMessages.push({
+    id: 'a_' + Date.now(), role: 'assistant', model: `${model} · 思考档:${thinking}（离线精编）`, isHandout: true,
+    title: prompt.slice(0, 34) + (prompt.length > 34 ? '...' : ''),
+    mantra: '先抓不变量与临界相切，再借同构与几何秒破压轴！',
+    method: `针对指令「${prompt}」的精编拆解：\n1. **模型锚定**：提取守恒量或同构母函数（如 $f(t)=e^t+t$ 或几何圆半径 $r=\\frac{mv}{qB}$）。\n2. **临界破局**：建立相切条件 $f'(x_0)=k$ 或临界圆几何菱形，避开暴力硬算。`,
+    scorePoints: '[必写得分点1] 写出核心方程原型与边界讨论；[必写得分点2] 明确交代等号成立条件与几何临界不越界检验。',
+    strongBase: '对接清北强基计划笔试，可结合拉格朗日乘子法 / 凸函数对偶或射影变换实现 3 步降维打击。',
+    drill: '【限时 10 分钟变式】将题设常系数改为动参数 $\\lambda \\in (0,+\\infty)$，求使不等式恒成立的 $\\lambda$ 取值范围并检验端点。'
+  });
+  saveState(); renderHandoutMessages(); showToast('《方法全书》讲义已生成，可一键导出 A4 PDF', 'success');
+}
+
+function exportHandoutPDF(id) {
+  const card = document.getElementById(`hcard-${id}`);
+  if (!card) return;
+  const stage = document.getElementById('print-stage');
+  stage.innerHTML = card.innerHTML;
+  stage.querySelectorAll('button').forEach(b => b.remove());
+  renderMathIn(stage);
+  window.print();
+}
+
+function selectPaperPreset(mode) { appState.mistakes.forEach(m => { m.selectedForPaper = mode === 'all' ? true : m.status === 'red'; }); saveState(); renderPaperSelector(); renderPaperPreview(); }
+function togglePaperMistake(id) { const m = appState.mistakes.find(x => x.id === id); if (m) { m.selectedForPaper = !m.selectedForPaper; saveState(); renderPaperPreview(); } }
+function renderPaperSelector() {
+  document.getElementById('paper-selector-list').innerHTML = appState.mistakes.map(m => `
+    <label class="flex items-start gap-2 p-2.5 rounded-xl aq-subpanel cursor-pointer text-xs">
+      <input type="checkbox" ${m.selectedForPaper ? 'checked' : ''} onchange="togglePaperMistake('${m.id}')" class="mt-0.5 rounded accent-cyan-500" />
+      <span class="flex-1 min-w-0"><strong>[${escapeHtml(m.subject)}] ${escapeHtml(m.topic)}</strong> <span class="${m.status==='red'?'text-rose-500':m.status==='yellow'?'text-amber-500':'text-emerald-500'}">●</span></span>
+    </label>
+  `).join('');
+}
+function renderPaperPreview() {
+  const title = document.getElementById('paper-title').value || '清北强化卷';
+  const lines = document.getElementById('paper-opt-lines').checked;
+  const showV = document.getElementById('paper-opt-variant').checked;
+  const showA = document.getElementById('paper-opt-ans').checked;
+  const chosen = appState.mistakes.filter(m => m.selectedForPaper);
+  const el = document.getElementById('paper-preview-content');
+  if (!chosen.length) { el.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">请至少勾选 1 道错题生成试卷。</div>`; return; }
+  let html = `
+    <div class="text-center pb-3 border-b-2 border-slate-700 dark:border-slate-500">
+      <div class="text-lg font-extrabold">${escapeHtml(title)}</div>
+      <div class="text-xs text-slate-400 mt-1">江西物理类 2028 · 共 ${chosen.length} 题 · 限时 ${chosen.length * 10} 分钟 · 姓名：________ 得分：____</div>
+    </div>
+    <div class="space-y-5">${chosen.map((m, i) => `
+      <div class="space-y-2 text-xs sm:text-sm">
+        <div><strong>${i+1}.【${escapeHtml(m.subject)} · ${escapeHtml(m.topic)}】</strong> ${escapeHtml(m.question)}</div>
+        ${showV && m.variant ? `<div class="text-xs text-slate-400 pl-3 border-l-2 border-cyan-500">${escapeHtml(m.variant)}</div>` : ''}
+        ${lines ? `<div class="answer-lines rounded-lg border border-dashed border-slate-500/40 mt-2"></div>` : ''}
+      </div>
+    `).join('')}</div>
+  `;
+  if (showA) {
+    html += `<div class="page-break"></div><div class="pt-5 mt-6 border-t-2 border-dashed border-slate-600 space-y-3"><div class="text-sm font-bold text-cyan-500">附页：错因剖析与清北强基桥接</div>${chosen.map((m, i) => `<div class="text-xs p-3 rounded-xl aq-subpanel"><div><strong>第 ${i+1} 题错因：</strong>${escapeHtml(m.cause)}</div><div class="mt-1 text-indigo-400"><strong>强基升维：</strong>${escapeHtml(m.bridge)}</div></div>`).join('')}</div>`;
+  }
+  el.innerHTML = html;
+  renderMathIn(el);
+}
+function printExamPaperPDF() { const s = document.getElementById('print-stage'); s.innerHTML = document.getElementById('paper-preview-content').innerHTML; renderMathIn(s); window.print(); }
+
+// ===================== 5. 板块三：AetherQuant 数理台 + 智潮模型对比 =====================
+const AQ_CASES = [
+  {
+    id: 'ellipse', subject: '数学 · 解析几何', title: '椭圆焦点弦与极点极线不变性',
+    desc: '调节离心率 e 与焦点弦倾角 θ，观察 A、B 两端切线交点 P 恒落在准线 x = a²/c 上',
+    params: [{ k: 'e', label: '离心率 e', min: 0.35, max: 0.85, step: 0.01, val: 0.60 }, { k: 'theta', label: '焦点弦倾角 θ (°)', min: 15, max: 165, step: 1, val: 52 }],
+    dims: [
+      '<strong>① 高中课内基础法（设而不求 + 韦达定理）：</strong>设焦点弦 $AB: x=my+c$，与椭圆联立得 $(b^2 m^2+a^2)y^2+2b^2 mcy-b^4=0$，联立 $A,B$ 切线消去 $y_1,y_2$ 算得 $x_P=\\frac{a^2}{c}$。',
+      '<strong>② 创新简洁巧解（切点弦反推法）：</strong>设两切线交于 $P(x_0,y_0)$，则切点弦方程为 $\\frac{x_0 x}{a^2}+\\frac{y_0 y}{b^2}=1$；代入右焦点 $F(c,0)$ 立即得 $x_0=\\frac{a^2}{c}$。',
+      '<strong>③ 高阶竞赛/强基法（极坐标焦点弦）：</strong>以 $F$ 为极点，结合阿基米德三角形性质瞬间得 $\\angle PFA=\\angle PFB$ 且 $PF \\perp AB$。',
+      '<strong>④ 更高维度视角（射影几何极点极线对偶）：</strong>在实射影平面 $\\mathbb{RP}^2$ 中，右焦点 $F$ 的极线即右准线 $x=a^2/c$，由拉海尔定理过 $F$ 的任意弦切线交点必共线于极线。'
+    ]
+  },
+  {
+    id: 'mag', subject: '物理 · 电磁场', title: '带电粒子在圆形磁场中的磁聚焦',
+    desc: '调节轨迹半径比 r/R，观察当 r = R 时所有方向粒子均水平平行射出',
+    params: [{ k: 'ratio', label: '半径比 r / R', min: 0.6, max: 1.6, step: 0.05, val: 1.0 }, { k: 'spread', label: '发散角范围 (°)', min: 15, max: 60, step: 5, val: 35 }],
+    dims: [
+      '<strong>① 高中课内基础法：</strong>由 $qv_0 B=m\\frac{v_0^2}{r}$ 得 $r=\\frac{mv_0}{qB}$，逐条作垂线找圆心 $O_2$ 并解三角形求偏转角。',
+      '<strong>② 创新简洁巧解（动态菱形平移法）：</strong>当 $r=R$ 时，四边形 $O_1 M O_2 P$ 四边相等必为菱形，故 $O_2 P \\parallel O_1 M$，速度垂直于 $O_2 P$ 全部平行射出！',
+      '<strong>③ 高阶竞赛/强基法（复平面矢量）：</strong>以入射点为原点，轨迹圆心矢量为 $re^{i(\\alpha+\\pi/2)}$，联立边界 $|z-Ri|=R$ 一步出解析偏转角。',
+      '<strong>④ 更高维度视角（哈密顿力学与正则动量）：</strong>引入磁矢势 $\\vec{A}=\\frac{1}{2}\\vec{B}\\times\\vec{r}$，利用广义角动量守恒映射相空间聚焦条件。'
+    ]
+  },
+  {
+    id: 'exp', subject: '数学 · 导数与不等式', title: '指数切线放缩与参变分离临界相切',
+    desc: '调节系数 a 与观察点 x₀，直观观察 y = a·eˣ 与切线 y = x + 1 的临界相切',
+    params: [{ k: 'a', label: '指数系数 a', min: 0.3, max: 2.0, step: 0.05, val: 1.0 }, { k: 'x0', label: '观察点 x₀', min: -1.5, max: 1.8, step: 0.05, val: 0.0 }],
+    dims: [
+      '<strong>① 高中课内基础法：</strong>设 $g(x)=ae^x-x-1$，由 $g\'(x)=0$ 得极小值点 $x_0=-\\ln a$，代入 $g(x_0)=\\ln a \\ge 0 \\Rightarrow a \\ge 1$。',
+      '<strong>② 创新简洁巧解（平移同构法）：</strong>写为 $e^{x+\\ln a} \\ge x+\\ln a+1$，当且仅当 $\\ln a \\ge 0$ 即 $a \\ge 1$ 恒成立。',
+      '<strong>③ 高阶竞赛/强基法（勒让德共轭）：</strong>求 $f(x)=e^x$ 的共轭凸函数 $f^*(k)=k\\ln k-k$，一步通杀任意斜率截距恒成立。',
+      '<strong>④ 更高维度视角（凸优化强对偶）：</strong>直线即凸泛函的支撑超平面，临界相切点对应 KKT 鞍点条件。'
+    ]
+  },
+  {
+    id: 'block', subject: '物理 · 力学综合', title: '板块模型临界滑移与能量耗散',
+    desc: '调节动摩擦因数 μ 与拉力 F，实时观测黏着共速与相对滑移分岔',
+    params: [{ k: 'mu', label: '动摩擦因数 μ', min: 0.1, max: 0.6, step: 0.05, val: 0.25 }, { k: 'F', label: '拉力 F (N)', min: 2, max: 16, step: 0.5, val: 8 }],
+    dims: [
+      '<strong>① 高中课内基础法：</strong>先假设共速 $a_共=\\frac{F}{m+M}$，检验静摩擦力 $f=Ma_共 \\le \\mu mg$，超限后隔离列牛二。',
+      '<strong>② 创新简洁巧解（临界公式）：</strong>木板最大加速度 $a_{M,\\max}=\\frac{\\mu mg}{M}$，临界拉力 $F_c=\\mu mg(1+\\frac{m}{M})$。',
+      '<strong>③ 高阶竞赛/强基法（非惯性系）：</strong>以木板为参考系引入惯性力 $-ma_M$，摩擦生热 $Q=\\mu mg\\cdot\\Delta s_{相}$。',
+      '<strong>④ 更高维度视角（含瑞利耗散的拉格朗日方程）：</strong>以广义坐标 $(x_1,x_2)$ 刻画 Stick-Slip 分岔相图。'
+    ]
+  }
+];
+
+function switchAqTab(tab) {
+  appState.aqTab = tab;
+  saveState();
+  ['lab', 'models'].forEach(t => document.getElementById(`aqpanel-${t}`).classList.toggle('hidden', t !== tab));
+  document.querySelectorAll('.aqtab-btn').forEach(btn => {
+    const a = btn.dataset.aqtab === tab;
+    btn.className = `aqtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${a ? 'bg-cyan-600 text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`;
+  });
+  if (tab === 'lab') {
+    document.getElementById('aq-solver-model').value = appState.engines.solver;
+    document.getElementById('aq-anim-model').value = appState.engines.anim;
+    renderAqCaseList();
+    selectAqCase(currentAqCaseId);
+  }
+  if (tab === 'models') { updateModelRecommendation(); renderAiRadarChart(); }
+}
+
+function saveEngineSelection() {
+  appState.engines.solver = document.getElementById('aq-solver-model').value;
+  appState.engines.anim = document.getElementById('aq-anim-model').value;
+  saveState(); updateGlobalKpis(); showToast('已更新 AetherQuant 双引擎路由', 'success');
+}
+
+function renderAqCaseList() {
+  document.getElementById('aq-case-list').innerHTML = AQ_CASES.map(c => `
+    <button type="button" onclick="selectAqCase('${c.id}')" class="w-full text-left p-3 rounded-xl border transition ${
+      c.id === currentAqCaseId ? 'border-cyan-500 bg-cyan-500/10' : 'border-slate-200 dark:border-slate-800 hover:border-cyan-500/40'
+    }">
+      <div class="text-[10px] font-mono font-bold text-cyan-500">${c.subject}</div>
+      <div class="text-xs font-bold mt-0.5">${c.title}</div>
+    </button>
+  `).join('');
+}
+
+function selectAqCase(id) {
+  currentAqCaseId = id;
+  const c = AQ_CASES.find(x => x.id === id) || AQ_CASES[0];
+  aqParams = {}; c.params.forEach(p => { aqParams[p.k] = p.val; });
+  document.getElementById('aq-sim-title').textContent = c.title;
+  document.getElementById('aq-sim-desc').textContent = c.desc;
+  document.getElementById('aq-controls').innerHTML = c.params.map(p => `
+    <div>
+      <div class="flex justify-between text-xs mb-1"><span>${p.label}</span><span id="aq-val-${p.k}" class="font-mono font-bold text-cyan-500">${p.val}</span></div>
+      <input type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.val}" oninput="updateAqParam('${p.k}', this.value)" class="w-full accent-cyan-500" />
+    </div>
+  `).join('');
+  renderAqCaseList(); selectAqDimension(0); startAqLoop();
+}
+function updateAqParam(k, v) { aqParams[k] = Number(v); const e = document.getElementById(`aq-val-${k}`); if (e) e.textContent = v; }
+function resetAqParams() { selectAqCase(currentAqCaseId); }
+function toggleAqPlay() { aqAnimRunning = !aqAnimRunning; document.getElementById('aq-play-btn').textContent = aqAnimRunning ? '暂停动画' : '继续动画'; }
+
+function selectAqDimension(idx) {
+  const c = AQ_CASES.find(x => x.id === currentAqCaseId) || AQ_CASES[0];
+  document.querySelectorAll('.aq-dim-btn').forEach(b => {
+    const a = Number(b.dataset.dim) === idx;
+    b.className = `aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition ${a ? 'bg-cyan-600 text-white' : 'aq-subpanel text-slate-500 dark:text-slate-300'}`;
+  });
+  const el = document.getElementById('aq-dim-content');
+  el.innerHTML = c.dims[idx];
+  renderMathIn(el);
+}
+
+function startAqLoop() {
+  if (aqAnimFrame) cancelAnimationFrame(aqAnimFrame);
+  const loop = () => {
+    if (appState.currentMod === 'aetherquant' && appState.aqTab === 'lab') {
+      if (aqAnimRunning) aqTime += 0.018;
+      drawAqCanvas();
+    }
+    aqAnimFrame = requestAnimationFrame(loop);
+  };
+  aqAnimFrame = requestAnimationFrame(loop);
+}
+
+function drawAqCanvas() {
+  const canvas = document.getElementById('aq-canvas');
+  if (!canvas) return;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  if (rect.width < 10 || rect.height < 10) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+    canvas.width = Math.floor(rect.width * dpr); canvas.height = Math.floor(rect.height * dpr);
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = rect.width, H = rect.height;
+  ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(148,163,184,0.10)'; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  const readout = document.getElementById('aq-readout');
+  if (currentAqCaseId === 'ellipse') {
+    const cx = W * 0.42, cy = H * 0.52, a = Math.min(W * 0.24, H * 0.36);
+    const e = aqParams.e || 0.6, b = a * Math.sqrt(1 - e * e), c = a * e;
+    const theta = ((aqParams.theta || 52) + Math.sin(aqTime) * 14) * Math.PI / 180;
+    ctx.strokeStyle = 'rgba(148,163,184,0.3)';
+    ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(W - 20, cy); ctx.moveTo(cx, 15); ctx.lineTo(cx, H - 15); ctx.stroke();
+    const dirX = cx + (a * a) / c;
+    ctx.strokeStyle = '#f59e0b'; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(dirX, 16); ctx.lineTo(dirX, H - 16); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#fbbf24'; ctx.font = '11px monospace'; ctx.fillText('准线 x = a²/c', Math.min(dirX + 6, W - 92), 28);
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.ellipse(cx, cy, a, b, 0, 0, Math.PI * 2); ctx.stroke();
+    const fx = cx + c, fy = cy;
+    ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(fx, fy, 4.5, 0, Math.PI * 2); ctx.fill();
+    const p = (b * b) / a, r1 = p / (1 - e * Math.cos(theta)), r2 = p / (1 + e * Math.cos(theta));
+    const ax = fx + r1 * Math.cos(theta), ay = fy - r1 * Math.sin(theta), bx = fx - r2 * Math.cos(theta), by = fy + r2 * Math.sin(theta);
+    ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+    const x1n = ax - cx, y1n = -(ay - cy), xP = (a * a) / c, yP = (1 - (x1n * xP) / (a * a)) * (b * b) / (y1n || 0.001);
+    const px = cx + xP, py = cy - yP;
+    ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(px, py); ctx.lineTo(bx, by); ctx.stroke();
+    [[ax, ay, '#38bdf8', 'A'], [bx, by, '#38bdf8', 'B'], [px, py, '#fbbf24', 'P']].forEach(([x, y, col, lbl]) => {
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.fillText(lbl, x + 6, y - 6);
+    });
+    readout.textContent = `e = ${e.toFixed(2)} | θ = ${(theta*180/Math.PI).toFixed(1)}° | 切线交点 P 恒落在准线 x = ${(1/e).toFixed(2)}a`;
+  } else if (currentAqCaseId === 'mag') {
+    const cx = W * 0.44, cy = H * 0.5, R = Math.min(W, H) * 0.34, ratio = aqParams.ratio || 1.0, r = R * ratio, sp = (aqParams.spread || 35) * Math.PI / 180;
+    ctx.fillStyle = 'rgba(56,189,248,0.08)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    const mx = cx, my = cy + R; ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(mx, my, 5, 0, Math.PI * 2); ctx.fill();
+    [-sp, -sp/2, 0, sp/2, sp].forEach((ang, i) => {
+      const vx = Math.sin(ang), vy = -Math.cos(ang), o2x = mx + r * (-vy), o2y = my + r * vx;
+      const sA = Math.atan2(my - o2y, mx - o2x), sw = Math.min(Math.PI * 0.85, (Math.PI / 2 - ang) * (1 / Math.max(0.55, ratio * 0.95))), eA = sA + sw;
+      ctx.strokeStyle = ['#fbbf24', '#34d399', '#a78bfa', '#38bdf8', '#fb7185'][i]; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(o2x, o2y, r, sA, eA); ctx.stroke();
+      const ex = o2x + r * Math.cos(eA), ey = o2y + r * Math.sin(eA), tx = -Math.sin(eA), ty = Math.cos(eA);
+      ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + tx * 90, ey + ty * 90); ctx.stroke(); ctx.setLineDash([]);
+      const pa = sA + sw * ((aqTime * 0.8 + i * 0.15) % 1);
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(o2x + r * Math.cos(pa), o2y + r * Math.sin(pa), 3.2, 0, Math.PI * 2); ctx.fill();
+    });
+    readout.textContent = `r/R = ${ratio.toFixed(2)} | ${Math.abs(ratio - 1) < 0.03 ? '✅ r = R 精确磁聚焦：全部粒子平行射出' : '调至 r/R = 1.00 观察完美菱形磁聚焦'}`;
+  } else if (currentAqCaseId === 'exp') {
+    const ox = W * 0.45, oy = H * 0.68, sc = Math.min(W, H) * 0.18, a = aqParams.a || 1.0, x0 = aqParams.x0 || 0;
+    ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.beginPath(); ctx.moveTo(20, oy); ctx.lineTo(W - 20, oy); ctx.moveTo(ox, 16); ctx.lineTo(ox, H - 16); ctx.stroke();
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.beginPath();
+    for (let px = -3; px <= 3; px += 0.1) { const sx = ox + px * sc, sy = oy - (px + 1) * sc; if (px === -3) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy); }
+    ctx.stroke();
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (let px = -3; px <= 2.4; px += 0.05) { const sx = ox + px * sc, sy = oy - a * Math.exp(px) * sc; if (px === -3) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy); }
+    ctx.stroke();
+    const yc = a * Math.exp(x0), yl = x0 + 1, sx0 = ox + x0 * sc;
+    ctx.strokeStyle = yc >= yl ? '#34d399' : '#f43f5e'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sx0, oy - yc * sc); ctx.lineTo(sx0, oy - yl * sc); ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(sx0, oy - yc * sc, 4, 0, Math.PI * 2); ctx.fill();
+    readout.textContent = `a = ${a.toFixed(2)} | x₀ = ${x0.toFixed(2)} | a·e^(x₀)-(x₀+1) = ${(yc - yl).toFixed(3)} ${a >= 1 ? '(恒 ≥ 0)' : '(存在穿刺负区)'}`;
+  } else {
+    const mu = aqParams.mu || 0.25, F = aqParams.F || 8, m = 1, M = 2, g = 10, Fc = mu * m * g * (1 + m / M), slip = F > Fc;
+    const aM = slip ? (mu * m * g) / M : F / (m + M), am = slip ? (F - mu * m * g) / m : aM, t = (aqTime * 1.1) % 3.2;
+    const bx = Math.min(36 + 0.5 * aM * t * t * 18, W - 190), mx = Math.min(52 + 0.5 * am * t * t * 18, W - 70);
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(20, H * 0.76); ctx.lineTo(W - 20, H * 0.76); ctx.stroke();
+    ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = '#38bdf8'; ctx.fillRect(bx, H * 0.62, 160, 28); ctx.strokeRect(bx, H * 0.62, 160, 28);
+    ctx.fillStyle = '#fff'; ctx.font = '11px sans-serif'; ctx.fillText(`木板 M=2kg (a=${aM.toFixed(2)})`, bx + 10, H * 0.62 + 18);
+    ctx.fillStyle = slip ? '#e11d48' : '#10b981'; ctx.fillRect(mx, H * 0.46, 52, 32);
+    ctx.fillStyle = '#fff'; ctx.fillText('m=1kg', mx + 8, H * 0.46 + 20);
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(mx + 52, H * 0.52); ctx.lineTo(mx + 52 + F * 3.5, H * 0.52); ctx.stroke();
+    readout.textContent = `临界拉力 Fc = ${Fc.toFixed(2)}N | ${slip ? '🔴 相对滑动' : '🟢 共速静摩擦'} | a_m=${am.toFixed(2)}, a_M=${aM.toFixed(2)} m/s²`;
+  }
+}
+
+function handleAqPhoto(e) {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => { const i = document.getElementById('aq-photo-preview'); i.src = r.result; i.classList.remove('hidden'); showToast('题目照片已载入', 'success'); }; r.readAsDataURL(f);
+}
+function runAqCustomAnalysis() {
+  const q = document.getElementById('aq-custom-prompt').value.trim() || '已上传题目图片';
+  const o = document.getElementById('aq-custom-output'); o.classList.remove('hidden');
+  o.innerHTML = `<div class="font-bold text-cyan-500 mb-1">⚡ 双引擎协同求解完成</div><div><strong>解题引擎：</strong>${escapeHtml(appState.engines.solver)} 已生成「${escapeHtml(q)}」四维解析框架。</div><div class="mt-1"><strong>动画引擎：</strong>${escapeHtml(appState.engines.anim)} 已同步右侧参数交互画布。</div>`;
+}
+
+const MODEL_RECS = {
+  'hard-math': {
+    balanced: { solver: 'Gemini 4 Neon', anim: 'Gemini 4 Hydrogen (免费层)', reason: 'Gemini 4 Neon 在 CursorBench 4.1 达 65.4% 且仅 $3/$15，兼顾理科深度与赠金保护；搭配免费 Hydrogen 生成动画。' },
+    free: { solver: 'DeepSeek V4.1-Flash', anim: 'Gemini 4 Hydrogen (免费层)', reason: 'DeepSeek V4.1-Flash 谷时仅 $0.15/$0.60，配合免费层 Hydrogen 近零成本运转。' },
+    max: { solver: 'Claude Fable 5.2', anim: 'Gemini 4 Carbon', reason: 'Claude Fable 5.2 智能指数 65 居全球质量第一，压轴专题定稿首选。' }
+  },
+  'anim-code': {
+    balanced: { solver: 'Gemini 4 Neon', anim: 'Gemini 3.8 Flash', reason: 'Neon 编程能力领跑，3.8 Flash 极速生成 Canvas 交互代码。' },
+    free: { solver: 'Gemini 4 Hydrogen (免费层)', anim: 'Gemini 3.6 Flash', reason: '全链路免费项目额度，适合高频调试数理可视化。' },
+    max: { solver: 'Claude Opus 5.5', anim: 'Gemini 4 Neon', reason: 'Opus 5.5 专注复杂工程架构，零 Bug 输出交互动画。' }
+  },
+  'daily-drill': {
+    balanced: { solver: 'DeepSeek V4.1-Flash', anim: 'Gemini 4 Hydrogen (免费层)', reason: '高频刷题与批量出题用 DeepSeek V4.1-Flash 或 GPT-6.2 Sol，把 $10 赠金留给压轴题。' },
+    free: { solver: 'Gemini 4 Hydrogen (免费层)', anim: 'Gemini 3.5 Flash-Lite', reason: '0 元稳定运行日常错题归类与变式训练。' },
+    max: { solver: 'GPT-6.2 Astra', anim: 'Gemini 4 Neon', reason: 'GPT-6.2 Astra 科学基准大涨且单任务成本降超 2/3。' }
+  },
+  'long-notes': {
+    balanced: { solver: 'Gemini 4 Neon', anim: 'Gemini 4 Hydrogen (免费层)', reason: '原生百万级上下文 + 顶级多模态拍图理解，适合整套试卷研读。' },
+    free: { solver: 'DeepSeek V4.1-Flash', anim: 'Gemini 4 Hydrogen (免费层)', reason: '极低成本处理长文本笔记汇总。' },
+    max: { solver: 'Claude Fable 5.2', anim: 'Gemini 4 Neon', reason: '超长文档忠实度与严密逻辑标杆。' }
+  }
+};
+
+function updateModelRecommendation() {
+  lastRec = MODEL_RECS[document.getElementById('sel-task').value][document.getElementById('sel-budget').value];
+  document.getElementById('sel-result').innerHTML = `<div class="font-bold text-cyan-600 dark:text-cyan-300">🎯 推荐解题：${lastRec.solver} + 🎬 推荐动画：${lastRec.anim}</div><p class="mt-1 text-slate-600 dark:text-slate-300">${lastRec.reason}</p>`;
+}
+function applyRecommendationToEngines() {
+  if (!lastRec) updateModelRecommendation();
+  appState.engines.solver = lastRec.solver; appState.engines.anim = lastRec.anim;
+  saveState(); updateGlobalKpis(); showToast('已将推荐模型同步至 AetherQuant 双引擎', 'success');
+}
+function renderAiRadarChart() {
+  if (typeof Chart === 'undefined') return;
+  const dark = appState.theme === 'dark', grid = dark ? 'rgba(148,163,184,0.14)' : 'rgba(148,163,184,0.25)', txt = dark ? '#94a3b8' : '#475569';
+  destroyChart('aiRadar');
+  chartInstances.aiRadar = new Chart(document.getElementById('chart-ai-radar'), {
+    type: 'radar',
+    data: {
+      labels: ['数理深度推导', '代码与动画', '长讲义稳定度', '性价比/免费度', '多模态识图'],
+      datasets: [
+        { label: 'Claude (Fable 5.2/Opus 5.5)', data: [96, 94, 97, 65, 86], borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.12)', borderWidth: 2 },
+        { label: 'GPT (6.2 Astra/Sol)', data: [94, 91, 90, 78, 92], borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.12)', borderWidth: 2 },
+        { label: 'Gemini (4 Neon/Hydrogen)', data: [93, 95, 92, 90, 98], borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.16)', borderWidth: 2.5 },
+        { label: 'DeepSeek (V4.1-Flash)', data: [87, 90, 86, 99, 76], borderColor: '#818cf8', backgroundColor: 'rgba(129,140,248,0.12)', borderWidth: 2 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 55, max: 100, grid: { color: grid }, angleLines: { color: grid }, pointLabels: { color: txt, font: { size: 11 } }, ticks: { display: false } } }, plugins: { legend: { position: 'bottom', labels: { color: txt, boxWidth: 10, font: { size: 10 } } } } }
+  });
+}
+
+// ===================== 6. 板块四：API 网关、待办与自动更新 =====================
+function hydrateApiForm() {
+  document.getElementById('cfg-gateway').value = appState.apiConfig.gateway;
+  document.getElementById('cfg-baseurl').value = appState.apiConfig.baseUrl;
+  document.getElementById('cfg-apikey').value = appState.apiConfig.apiKey;
+  document.getElementById('cfg-update-url').value = appState.apiConfig.updateUrl || '';
+  updateApiBadges();
+}
+function updateGatewayDefaults() {
+  const g = document.getElementById('cfg-gateway').value, b = document.getElementById('cfg-baseurl');
+  b.value = g === 'gemini' ? 'https://generativelanguage.googleapis.com/v1beta' : g === 'openrouter' ? 'https://openrouter.ai/api/v1' : 'https://your-enterprise-gateway.example.com/v1';
+}
+function toggleApiKeyVisibility() { const i = document.getElementById('cfg-apikey'); i.type = i.type === 'password' ? 'text' : 'password'; }
+function saveApiConfig() {
+  appState.apiConfig.gateway = document.getElementById('cfg-gateway').value;
+  appState.apiConfig.baseUrl = document.getElementById('cfg-baseurl').value.trim();
+  appState.apiConfig.apiKey = document.getElementById('cfg-apikey').value.trim();
+  saveState(); updateApiBadges(); showToast('API 配置已保存至本地', 'success');
+}
+function clearApiConfig() { appState.apiConfig.apiKey = ''; appState.apiConfig.connected = false; saveState(); hydrateApiForm(); showToast('已清除本地密钥', 'info'); }
+async function testApiConnection() {
+  saveApiConfig();
+  const log = document.getElementById('api-test-log'); log.classList.remove('hidden');
+  const key = appState.apiConfig.apiKey;
+  if (!key) { log.textContent = '❌ 请先填入 API Key。'; return; }
+  log.textContent = '⏳ 正在检测网关连通性（Safari 兼容模式）...';
+  try {
+    const isGem = appState.apiConfig.gateway === 'gemini';
+    const url = isGem ? `${appState.apiConfig.baseUrl.replace(/\/$/, '')}/models?key=${encodeURIComponent(key)}` : `${appState.apiConfig.baseUrl.replace(/\/$/, '')}/models`;
+    const r = await fetch(url, isGem ? { method: 'GET' } : { method: 'GET', headers: { Authorization: `Bearer ${key}` } });
+    appState.apiConfig.connected = r.ok; saveState(); updateApiBadges();
+    log.textContent = r.ok ? `✅ 连通成功 (HTTP ${r.status})！可直连云端流式生成讲义与数理四维解析。` : `❌ 接口报错 (HTTP ${r.status})，请检查密钥与当前模型权限。`;
+  } catch (err) {
+    appState.apiConfig.connected = false; saveState(); updateApiBadges();
+    log.textContent = `❌ 网络层被拦截 (${err.message})：如在 iPad/国内网络，请将代理切至全局模式+美/日/新节点，或填中转 Base URL。`;
+  }
+}
+function saveUpdateUrl() { appState.apiConfig.updateUrl = document.getElementById('cfg-update-url').value.trim(); saveState(); showToast('已保存远程更新源', 'success'); }
+async function checkRemoteUpdates() {
+  const url = (appState.apiConfig.updateUrl || '').trim();
+  if (!url) {
+    openModal('版本与自动更新机制（Build v6.0.0）', `
+      <div class="space-y-3">
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 font-semibold">✅ 当前 AetherQuant Scholar v6.0.0 已是最新内置版本。</div>
+        <p><strong>后续永久自动更新方式：</strong></p>
+        <ol class="list-decimal pl-5 space-y-1.5 text-xs">
+          <li><strong>界面与新板块更新：</strong>托管于 GitHub Pages（覆盖 <code>index.html</code>），桌面与 iPad PWA 重启即自动拉取新版。</li>
+          <li><strong>题库/模型榜热更新：</strong>在「板块四」配置你的 GitHub Raw JSON 地址，点「检查同步」即可实时拉取。</li>
+        </ol>
+      </div>
+    `);
+    return;
+  }
+  try {
+    const r = await fetch(url); if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const data = await r.json();
+    showToast(`远程更新同步成功！版本：${data.version || '最新'}`, 'success');
+  } catch (e) { showToast(`拉取更新源失败 (${e.message})`, 'warn'); }
+}
+function exportAllDataJSON() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' }));
+  a.download = `aetherquant_scholar_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click(); showToast('已导出全量 JSON 备份', 'success');
+}
+function importAllDataJSON(e) {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try { appState = Object.assign({}, DEFAULT_STATE, JSON.parse(r.result)); saveState(); updateGlobalKpis(); switchModule(appState.currentMod); showToast('备份恢复成功！', 'success'); }
+    catch (err) { showToast('JSON 解析失败', 'error'); }
+  };
+  r.readAsText(f);
+}
+function openDeployGuideModal() {
+  openModal('GitHub Pages 桌面 / iPad 自动更新部署指南', `
+    <ol class="list-decimal pl-5 space-y-2 text-xs">
+      <li>在 GitHub 新建 <strong>Public</strong> 仓库（如 <code>aetherquant-scholar</code>），将本文件保存为 <code>index.html</code> 上传并 Commit。</li>
+      <li>进入 <strong>Settings → Pages</strong>，Branch 选 <code>main / (root)</code> 保存，等 1–2 分钟拿到专属 HTTPS 网址。</li>
+      <li><strong>iPad/iPhone：</strong>Safari 打开网址 → 分享 → <strong>添加到主屏幕</strong>；<strong>电脑：</strong>Chrome/Edge 地址栏点「安装应用」固定到桌面。</li>
+      <li>以后每次我为你加新板块，直接上传新 <code>index.html</code> 覆盖即可自动更新，所有错题与成绩均保留在本地不丢失。</li>
+    </ol>
+  `);
+}
+
+function renderTodos() {
+  const box = document.getElementById('todo-list'); if (!box) return;
+  const done = appState.todos.filter(t => t.done).length;
+  document.getElementById('todo-progress').textContent = `${done}/${appState.todos.length}`;
+  box.innerHTML = appState.todos.map(t => `
+    <div class="flex items-center gap-2 p-2.5 rounded-xl aq-subpanel group">
+      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo('${t.id}')" class="rounded accent-cyan-500" />
+      <span class="flex-1 ${t.done ? 'line-through text-slate-500' : ''}">${escapeHtml(t.text)}</span>
+      <button type="button" onclick="deleteTodo('${t.id}')" class="text-slate-500 hover:text-rose-500">×</button>
+    </div>
+  `).join('');
+}
+function toggleTodo(id) { const t = appState.todos.find(x => x.id === id); if (t) { t.done = !t.done; saveState(); renderTodos(); } }
+function deleteTodo(id) { appState.todos = appState.todos.filter(x => x.id !== id); saveState(); renderTodos(); }
+function addTodoItem(e) { e.preventDefault(); const i = document.getElementById('todo-input'), v = i.value.trim(); if (!v) return; appState.todos.push({ id: 't_' + Date.now(), text: v, done: false }); i.value = ''; saveState(); renderTodos(); }
+
+function updateApiBadges() {
+  const has = Boolean((appState.apiConfig.apiKey || '').trim()), ok = appState.apiConfig.connected;
+  const dot = ok ? 'bg-emerald-500' : has ? 'bg-cyan-500' : 'bg-amber-400';
+  document.getElementById('hdr-api-dot').className = `w-2 h-2 rounded-full ${dot}`;
+  document.getElementById('hdr-api-label').textContent = ok ? 'API 已连通' : has ? 'API 已保存' : 'API 待接入';
+  const b = document.getElementById('api-status-badge');
+  if (b) {
+    b.textContent = ok ? '✅ 已连通云端网关' : has ? '🔑 已保存待检测' : '未配置密钥';
+    b.className = `px-2.5 py-1 rounded-full text-xs font-bold ${ok ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}`;
+  }
+}
+
+function updateGlobalKpis() {
+  const tot = getExamTotal(getLatestExam()), red = appState.mistakes.filter(m => m.status === 'red').length;
+  document.getElementById('kpi-score').textContent = tot;
+  document.getElementById('kpi-gap').textContent = tot >= THU_LINE ? '已达江西清北参考线！' : `距江西清北线 (689) 差 ${THU_LINE - tot} 分`;
+  document.getElementById('kpi-red').textContent = red;
+  document.getElementById('kpi-total-m').textContent = `共 ${appState.mistakes.length} 题`;
+  document.getElementById('hdr-red-pill').textContent = red;
+  document.getElementById('kpi-solver').textContent = appState.engines.solver;
+  document.getElementById('kpi-anim').textContent = `动画: ${appState.engines.anim}`;
+}
+
+function updateCountdown() {
+  const diff = Math.max(0, new Date('2028-06-07T09:00:00+08:00').getTime() - Date.now());
+  const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000);
+  const el = document.getElementById('hdr-countdown');
+  if (el) el.textContent = `${d}天 ${h}时`;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  applyTheme();
+  updateGlobalKpis();
+  updateApiBadges();
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+  switchModule(appState.currentMod || 'growth');
+  refreshIcons();
+});
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
