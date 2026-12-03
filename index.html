@@ -162,24 +162,28 @@
         </div>
       </div>
 
-      <!-- 桌面端四大独立板块切换 -->
-      <nav class="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800">
-        <button type="button" data-mod="growth" onclick="switchModule('growth')" class="mod-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition">
-          <i data-lucide="line-chart" class="w-3.5 h-3.5"></i>
-          <span>01 清北成长录</span>
+      <!-- 桌面端五大独立板块切换（严格单行） -->
+      <nav class="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shrink-0">
+        <button type="button" data-mod="growth" onclick="switchModule('growth')" class="mod-nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="line-chart" class="w-3.5 h-3.5 shrink-0"></i>
+          <span>清北成长录</span>
         </button>
-        <button type="button" data-mod="mistakes" onclick="switchModule('mistakes')" class="mod-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition">
-          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-          <span>02 错题精研录</span>
-          <span id="hdr-red-pill" class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-500 dark:text-rose-300">3</span>
+        <button type="button" data-mod="mistakes" onclick="switchModule('mistakes')" class="mod-nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="layers" class="w-3.5 h-3.5 shrink-0"></i>
+          <span>错题精研录</span>
+          <span id="hdr-red-pill" class="text-[10px] font-mono px-1.5 rounded bg-rose-500/20 text-rose-500 dark:text-rose-300">3</span>
         </button>
-        <button type="button" data-mod="aetherquant" onclick="switchModule('aetherquant')" class="mod-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition">
-          <i data-lucide="atom" class="w-3.5 h-3.5"></i>
-          <span>03 AetherQuant 数理</span>
+        <button type="button" data-mod="aetherquant" onclick="switchModule('aetherquant')" class="mod-nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="atom" class="w-3.5 h-3.5 shrink-0"></i>
+          <span>AetherQuant</span>
         </button>
-        <button type="button" data-mod="system" onclick="switchModule('system')" class="mod-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition">
-          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-          <span>04 API 与更新</span>
+        <button type="button" data-mod="majors" onclick="switchModule('majors')" class="mod-nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="graduation-cap" class="w-3.5 h-3.5 shrink-0"></i>
+          <span>专业报考</span>
+        </button>
+        <button type="button" data-mod="system" onclick="switchModule('system')" class="mod-nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 shrink-0"></i>
+          <span>API与更新</span>
         </button>
       </nav>
 
@@ -249,7 +253,7 @@
           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">C9 目标与版本</div>
           <div class="mt-1 text-sm font-bold truncate">AI · 芯片设计 · 计算机</div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
-            <span class="font-mono">v6.0</span>
+            <span class="font-mono">v6.2</span>
             <button type="button" onclick="checkRemoteUpdates()" class="text-cyan-500 hover:underline font-semibold">检查同步 →</button>
           </div>
         </div>
@@ -719,11 +723,26 @@
                   <button type="button" onclick="resetAqParams()" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs">重置</button>
                 </div>
               </div>
-              <div class="relative w-full h-72 rounded-xl overflow-hidden bg-[#050811] border border-slate-800">
+              <div class="relative w-full h-72 sm:h-80 rounded-xl overflow-hidden bg-[#050811] border border-slate-800">
                 <canvas id="aq-canvas" class="w-full h-full block"></canvas>
+                <iframe id="aq-ai-anim-frame" sandbox="allow-scripts" class="hidden w-full h-full border-0 bg-[#050811]"></iframe>
               </div>
               <div id="aq-controls" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
               <div id="aq-readout" class="text-xs font-mono aq-subpanel rounded-xl px-3.5 py-2 text-cyan-600 dark:text-cyan-300"></div>
+            </div>
+
+            <div id="aq-live-answer-card" class="hidden aq-panel rounded-2xl p-5 space-y-3 border-cyan-500/40">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-cyan-600 text-white text-[11px] font-bold">云端实时识图解答</span>
+                  <span id="aq-live-model-tag" class="text-xs font-mono text-cyan-500"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="sendAqAnswerToMistakes()" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold">一键收入错题库</button>
+                  <button type="button" onclick="exportAqAnswerPDF()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-semibold">导出 A4 PDF</button>
+                </div>
+              </div>
+              <div id="aq-live-answer-body" class="text-xs sm:text-sm leading-relaxed space-y-2 whitespace-pre-wrap"></div>
             </div>
 
             <div class="aq-panel rounded-2xl p-4 space-y-3">
@@ -832,11 +851,99 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- 板块四：专业报考 · C9 联盟王牌专业与清北冲刺指南（复刻智潮版 + 深度分析） -->
+    <!-- ========================================================================= -->
+    <section id="mod-majors" class="mod-section hidden space-y-5">
+      <!-- 顶部深色金标横幅（复刻截图视觉锚点） -->
+      <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg">
+        <div class="bg-gradient-to-r from-[#0b1326] via-[#131f3b] to-[#0b1326] px-5 py-4 flex flex-wrap items-center justify-between gap-2 text-white border-b border-amber-500/20">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-400 flex items-center justify-center">
+              <i data-lucide="award" class="w-4 h-4"></i>
+            </span>
+            <h2 class="text-sm sm:text-base font-bold tracking-tight">C9 联盟王牌专业与清北冲刺指南（AI · 芯片设计 · 计算机）</h2>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-slate-300">
+            <span>清北门槛拆解 + 华五/C9 梯度平替 + 务实就业大白话</span>
+            <span id="majors-fav-count" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono text-[11px]">收藏 0</span>
+          </div>
+        </div>
+
+        <!-- 江西省（物理类）专属成绩排位坐标卡片 -->
+        <div class="p-5 bg-amber-50/60 dark:bg-[#111726] space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-bold text-sm text-amber-950 dark:text-amber-200">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 ring-4 ring-rose-500/20 inline-block"></span>
+              <span>江西省（物理类）专属：冲清北与 C9（AI / 芯片 / 计算机）成绩排位坐标</span>
+              <span class="ml-1 text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">当前联考：<strong id="majors-live-score">646</strong> 分</span>
+            </div>
+            <a href="https://gaokao.eol.cn/jiang_xi/dongtai/202507/t20250722_2682460.shtml" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-600 dark:text-cyan-400 hover:underline">江西2025本科投档统计表 ↗</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="aq-panel rounded-xl p-3.5 space-y-1.5">
+              <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">江西高考体量与底线</div>
+              <div class="text-sm font-extrabold text-slate-900 dark:text-white">2026约 56.93 万人报名</div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">2025年江西物理类本科线 429 分（特招线 505 分），选考<strong>物理+化学</strong>是冲清北与 C9 芯片/AI 的铁门槛。</p>
+            </div>
+            <div class="aq-panel rounded-xl p-3.5 space-y-1.5 border-rose-500/25">
+              <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">第一档：冲刺清华 / 北大</div>
+              <div class="text-sm font-extrabold text-rose-600 dark:text-rose-400">2025参考：清华物理类 ~689分</div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">中等偏高竞争省份清北率约 0.05%-0.09%，裸分名额不到一半，强烈建议同步准备<strong>强基计划</strong>。</p>
+            </div>
+            <div class="aq-panel rounded-xl p-3.5 space-y-1.5 border-indigo-500/25">
+              <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">第二档：华五芯片与AI王牌</div>
+              <div class="text-sm font-extrabold text-indigo-600 dark:text-indigo-400">全省顶尖千名内冲刺梯队</div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">复旦微电子、上交ACM/电院、浙大图灵、中科大、南大AI学院，紧随清北之后，长三角产业红利极强。</p>
+            </div>
+            <div class="aq-panel rounded-xl p-3.5 space-y-1.5 border-emerald-500/25">
+              <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">第三档：C9高性价比工科</div>
+              <div class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">2025参考：607-617分起（约4400名）</div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">2025江西物理类西交大501组比肩617分（约4400名）、哈工大501组最低607分起（热门计算机/AI组更高）。</p>
+            </div>
+          </div>
+
+          <div class="text-xs leading-relaxed text-amber-950/90 dark:text-slate-200 pt-1">
+            <strong>张雪峰式江西大白话：</strong>江西考清北难度很大，如果高三模考稳在全省最顶尖梯队，冲清北时<strong>强基计划 + 裸分两条腿走路</strong>；如果分数落在华五或全省前 1,000–4,500 名区间，千万别为了凑清北名头去冷门专业调剂，直接拿复旦微电子、上交/浙大/南大 AI、哈工大（深圳）或西交大的王牌组，毕业进华为海思/大模型大厂或保研清北照样起飞！
+            <span class="text-[11px] text-slate-500">（数据来源：<a href="https://news.sciencenet.cn/htmlnews/2025/7/548117.shtm" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-cyan-400 hover:underline">科学网2025江西投档线报道 ↗</a> · <a href="https://www.eol.cn/news/yaowen/202506/t20250625_2676932.shtml" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-cyan-400 hover:underline">中国教育在线2025江西分数线 ↗</a>）</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 双维度交互筛选栏（完全对齐截图） -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">按你感兴趣的方向筛选 C9 王牌</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-mdir="all" onclick="setMajorDirFilter('all')" class="mdir-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">全部方向 (AI/芯片/计算机)</button>
+            <button type="button" data-mdir="ai" onclick="setMajorDirFilter('ai')" class="mdir-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">人工智能 (AI)</button>
+            <button type="button" data-mdir="chip" onclick="setMajorDirFilter('chip')" class="mdir-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">芯片设计 / 集成电路</button>
+            <button type="button" data-mdir="cs" onclick="setMajorDirFilter('cs')" class="mdir-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">计算机与拔尖实验班</button>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">按考分梯队筛选平替院校</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-mtier="all" onclick="setMajorTierFilter('all')" class="mtier-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">全部院校 (C9九校+芯片王牌)</button>
+            <button type="button" data-mtier="t1" onclick="setMajorTierFilter('t1')" class="mtier-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">第一档：清北冲刺</button>
+            <button type="button" data-mtier="t2" onclick="setMajorTierFilter('t2')" class="mtier-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">第二档：华东五校</button>
+            <button type="button" data-mtier="t3" onclick="setMajorTierFilter('t3')" class="mtier-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">第三档：C9高性价比工科</button>
+            <button type="button" data-mtier="t4" onclick="setMajorTierFilter('t4')" class="mtier-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">第四档：芯片985与两电一邮</button>
+            <button type="button" data-mtier="fav" onclick="setMajorTierFilter('fav')" class="mtier-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">★ 仅看已收藏</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3列精致院校深度卡片网格 -->
+      <div id="majors-card-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ========================================================================= -->
     <!-- 板块四：企业级 API 网关、自动更新引擎与行动中心 -->
     <!-- ========================================================================= -->
     <section id="mod-system" class="mod-section hidden space-y-5">
       <div>
-        <h2 class="text-lg font-bold tracking-tight">板块四 · 企业级 API 网关与自动更新中心</h2>
+        <h2 class="text-lg font-bold tracking-tight">板块五 · 企业级 API 网关与自动更新中心</h2>
         <p class="text-xs text-slate-500 dark:text-slate-400">多厂商 API 接入 · iPad Safari SSE 防超时优化 · GitHub 远程自动更新与全量数据备份</p>
       </div>
 
@@ -898,7 +1005,7 @@
             <h3 class="text-sm font-bold">后续自动更新与数据持久化中心</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400">支持配置你的 GitHub Raw JSON 远程更新源一键同步新题库/模型榜，同时支持全量 JSON 备份与桌面 PWA 部署</p>
           </div>
-          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v6.0.0 · 2026.11.30</span>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v6.2.0 · 2026.12.03</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="md:col-span-2">
@@ -939,7 +1046,10 @@
     <button type="button" data-mmod="aetherquant" onclick="switchModule('aetherquant')" class="mmod-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold">
       <i data-lucide="atom" class="w-4 h-4"></i><span>数理台</span>
     </button>
-    <button type="button" data-mmod="system" onclick="switchModule('system')" class="mmod-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold">
+    <button type="button" data-mmod="majors" onclick="switchModule('majors')" class="mmod-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold">
+      <i data-lucide="graduation-cap" class="w-4 h-4"></i><span>专业报考</span>
+    </button>
+    <button type="button" data-mmod="system" onclick="switchModule('system')" class="mmod-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold">
       <i data-lucide="sliders-horizontal" class="w-4 h-4"></i><span>API/更新</span>
     </button>
   </nav>
@@ -953,12 +1063,15 @@ const THU_TARGETS = { cn: 132, math: 144, en: 142, phy: 95, chem: 90, bio: 86 };
 
 const DEFAULT_STATE = {
   theme: 'dark',
-  currentMod: 'growth',
+  currentMod: 'majors',
   growthTab: 'charts',
   mistakeTab: 'bank',
   aqTab: 'lab',
   majorTrack: 'chip',
   c9TierFilter: 'all',
+  majorDirFilter: 'all',
+  majorTierFilter: 'all',
+  majorBookmarks: ['thu', 'pku', 'fudan'],
   apiConfig: {
     gateway: 'gemini',
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
@@ -1119,7 +1232,7 @@ function switchModule(mod, subTab) {
 
   document.querySelectorAll('.mod-nav-btn').forEach(btn => {
     const active = btn.dataset.mod === mod;
-    btn.className = `mod-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition ${
+    btn.className = `mod-nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition whitespace-nowrap ${
       active ? 'bg-cyan-600 text-white shadow-md shadow-cyan-500/20' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
     }`;
   });
@@ -1133,6 +1246,7 @@ function switchModule(mod, subTab) {
   if (mod === 'growth') switchGrowthTab(subTab || appState.growthTab);
   if (mod === 'mistakes') switchMistakeTab(subTab || appState.mistakeTab);
   if (mod === 'aetherquant') switchAqTab(subTab || appState.aqTab);
+  if (mod === 'majors') { renderMajorsHub(); }
   if (mod === 'system') { hydrateApiForm(); renderTodos(); }
   refreshIcons();
 }
@@ -1529,32 +1643,27 @@ async function sendHandoutMessage() {
   renderHandoutMessages();
 
   const key = (appState.apiConfig.apiKey || '').trim();
-  if (key && appState.apiConfig.gateway === 'gemini' && model.startsWith('gemini')) {
+  if (key) {
     const rid = 'a_' + Date.now();
-    appState.handoutMessages.push({ id: rid, role: 'assistant', model: `${model} · 思考档:${thinking} (SSE 流式)`, text: '正在直连云端流式生成《方法全书》讲义...' });
+    appState.handoutMessages.push({ id: rid, role: 'assistant', model: `${model} · 思考档:${thinking} (云端实时流式)`, text: '正在直连云端流式生成《方法全书》讲义...' });
     renderHandoutMessages();
     try {
-      const url = `${appState.apiConfig.baseUrl.replace(/\/$/, '')}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`;
-      const resp = await fetch(url, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: `你是清北私人导师，请使用标准 LaTeX ($...$) 按《方法全书》结构（核心口诀、方法拆解、[得分点]、强基视角、限时变式）输出讲义，思考档位=${thinking}。需求：${prompt}` }] }] })
+      await callCloudModelStream({
+        modelLabel: model,
+        systemPrompt: `你是清北私人导师，请使用规范 LaTeX ($...$ 与 $$...$$) 严格按《方法全书》结构（金棕核心口诀、核心方法拆解、[必写得分点]、清北强基高维视角、限时变式题）输出高质量讲义，思考深度=${thinking}。`,
+        userText: prompt,
+        imageDataUrl: '',
+        onChunk: (acc) => {
+          const t = appState.handoutMessages.find(m => m.id === rid);
+          if (t && acc) { t.text = acc; renderHandoutMessages(); }
+        }
       });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const reader = resp.body.getReader(), dec = new TextDecoder();
-      let acc = '';
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        dec.decode(value, { stream: true }).split('\n').forEach(line => {
-          if (line.startsWith('data: ')) { try { const j = JSON.parse(line.slice(6)); acc += j.candidates?.[0]?.content?.parts?.[0]?.text || ''; } catch (e) {} }
-        });
-        const t = appState.handoutMessages.find(m => m.id === rid);
-        if (t && acc) { t.text = acc; renderHandoutMessages(); }
-      }
-      saveState(); showToast('云端流式讲义已生成', 'success'); return;
+      saveState(); showToast('云端流式讲义已生成，可一键导出 A4 PDF', 'success'); return;
     } catch (err) {
       appState.handoutMessages = appState.handoutMessages.filter(m => m.id !== rid);
-      showToast(`云端连接失败 (${err.message})，已切至内置《方法全书》引擎`, 'warn');
+      showToast(`云端连接失败 (${err.message})，请检查网关/模型匹配`, 'error');
+      renderHandoutMessages();
+      return;
     }
   }
   appState.handoutMessages.push({
@@ -1702,6 +1811,11 @@ function renderAqCaseList() {
 
 function selectAqCase(id) {
   currentAqCaseId = id;
+  aqCustomDims = null;
+  const fr = document.getElementById('aq-ai-anim-frame');
+  const cv = document.getElementById('aq-canvas');
+  if (fr) fr.classList.add('hidden');
+  if (cv) cv.classList.remove('hidden');
   const c = AQ_CASES.find(x => x.id === id) || AQ_CASES[0];
   aqParams = {}; c.params.forEach(p => { aqParams[p.k] = p.val; });
   document.getElementById('aq-sim-title').textContent = c.title;
@@ -1725,7 +1839,7 @@ function selectAqDimension(idx) {
     b.className = `aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition ${a ? 'bg-cyan-600 text-white' : 'aq-subpanel text-slate-500 dark:text-slate-300'}`;
   });
   const el = document.getElementById('aq-dim-content');
-  el.innerHTML = c.dims[idx];
+  el.innerHTML = (aqCustomDims && aqCustomDims[idx]) ? aqCustomDims[idx] : c.dims[idx];
   renderMathIn(el);
 }
 
@@ -1826,14 +1940,294 @@ function drawAqCanvas() {
   }
 }
 
+let aqUploadedDataUrl = '';
+let aqLastQuestionText = '';
+let aqLastAnswerText = '';
+let aqCustomDims = null;
+
+function mapModelId(label, gateway) {
+  const raw = String(label || '').trim();
+  const mapGem = {
+    'Gemini 4 Carbon': 'gemini-4-carbon',
+    'Gemini 4 Neon': 'gemini-4-neon',
+    'Gemini 4 Argon': 'gemini-4-argon',
+    'Gemini 4 Neon Cyber': 'gemini-4-neon-cyber',
+    'Gemini 3.1 Pro Preview': 'gemini-3.1-pro-preview',
+    'Gemini 4 Hydrogen (免费层)': 'gemini-4-hydrogen',
+    'Gemini 3.8 Flash': 'gemini-3.8-flash',
+    'Gemini 3.6 Flash': 'gemini-3.6-flash',
+    'Gemini 3.5 Flash-Lite': 'gemini-3.5-flash-lite',
+    'gemini-4-carbon': 'gemini-4-carbon',
+    'gemini-4-neon': 'gemini-4-neon',
+    'gemini-4-hydrogen': 'gemini-4-hydrogen',
+    'gemini-3.8-flash': 'gemini-3.8-flash'
+  };
+  const mapOR = {
+    'Gemini 4 Carbon': 'google/gemini-2.5-pro',
+    'Gemini 4 Neon': 'google/gemini-2.5-flash',
+    'Gemini 4 Hydrogen (免费层)': 'google/gemini-2.5-flash',
+    'Gemini 3.8 Flash': 'google/gemini-2.5-flash',
+    'Claude Fable 5.2': 'anthropic/claude-sonnet-4',
+    'Claude Opus 5.5': 'anthropic/claude-opus-4',
+    'claude-fable-5.2': 'anthropic/claude-sonnet-4',
+    'claude-opus-5.5': 'anthropic/claude-opus-4',
+    'GPT-6.2 Astra': 'openai/gpt-4o',
+    'gpt-6.2-astra': 'openai/gpt-4o',
+    'DeepSeek V4.1-Flash': 'deepseek/deepseek-chat',
+    'deepseek-v4.1-flash': 'deepseek/deepseek-chat'
+  };
+  if (gateway === 'gemini') return mapGem[raw] || (raw.startsWith('gemini') ? raw : 'gemini-4-neon');
+  return mapOR[raw] || raw;
+}
+
+function formatRichMarkdown(md) {
+  let html = escapeHtml(md || '');
+  html = html.replace(/^### (.+)$/gm, '<h4 class="font-bold text-sm text-cyan-500 mt-3 mb-1">$1</h4>');
+  html = html.replace(/^## (.+)$/gm, '<h3 class="font-bold text-base text-cyan-400 mt-3 mb-1">$1</h3>');
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong class="text-slate-900 dark:text-white">$1</strong>');
+  return html;
+}
+
+async function callCloudModelStream({ modelLabel, systemPrompt, userText, imageDataUrl, onChunk }) {
+  const cfg = appState.apiConfig || {};
+  const key = (cfg.apiKey || '').trim();
+  if (!key) throw new Error('尚未配置 API Key，请先到「API与更新」保存密钥');
+  const gw = cfg.gateway || 'gemini';
+  const baseUrl = (cfg.baseUrl || (gw === 'gemini' ? 'https://generativelanguage.googleapis.com/v1beta' : 'https://openrouter.ai/api/v1')).replace(/\/$/, '');
+  const modelId = mapModelId(modelLabel, gw);
+
+  if (gw === 'gemini') {
+    const parts = [];
+    if (imageDataUrl && imageDataUrl.startsWith('data:')) {
+      const m = imageDataUrl.match(/^data:([^;]+);base64,(.+)$/);
+      if (m) parts.push({ inlineData: { mimeType: m[1], data: m[2] } });
+    }
+    parts.push({ text: (systemPrompt ? systemPrompt + '\n\n' : '') + userText });
+    const url = `${baseUrl}/models/${encodeURIComponent(modelId)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`;
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ role: 'user', parts }] })
+    });
+    if (!resp.ok) {
+      const errTxt = await resp.text().catch(() => '');
+      throw new Error(`HTTP ${resp.status} (${modelId}): ${errTxt.slice(0, 140)}`);
+    }
+    const reader = resp.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '', acc = '';
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop() || '';
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        const payload = line.slice(6).trim();
+        if (!payload || payload === '[DONE]') continue;
+        try {
+          const j = JSON.parse(payload);
+          const piece = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+          if (piece) { acc += piece; if (onChunk) onChunk(acc); }
+        } catch (e) {}
+      }
+    }
+    return acc;
+  } else {
+    const content = [];
+    if (userText) content.push({ type: 'text', text: userText });
+    if (imageDataUrl && imageDataUrl.startsWith('data:')) {
+      content.push({ type: 'image_url', image_url: { url: imageDataUrl } });
+    }
+    const messages = [];
+    if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
+    messages.push({ role: 'user', content });
+    const url = `${baseUrl}/chat/completions`;
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${key}`,
+        'HTTP-Referer': location.href,
+        'X-Title': 'AetherQuant Scholar'
+      },
+      body: JSON.stringify({ model: modelId, messages, stream: true })
+    });
+    if (!resp.ok) {
+      const errTxt = await resp.text().catch(() => '');
+      throw new Error(`HTTP ${resp.status} (${modelId}): ${errTxt.slice(0, 140)}`);
+    }
+    const reader = resp.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '', acc = '';
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop() || '';
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        const payload = line.slice(6).trim();
+        if (!payload || payload === '[DONE]') continue;
+        try {
+          const j = JSON.parse(payload);
+          const piece = j.choices?.[0]?.delta?.content || '';
+          if (piece) { acc += piece; if (onChunk) onChunk(acc); }
+        } catch (e) {}
+      }
+    }
+    return acc;
+  }
+}
+
 function handleAqPhoto(e) {
   const f = e.target.files && e.target.files[0]; if (!f) return;
-  const r = new FileReader(); r.onload = () => { const i = document.getElementById('aq-photo-preview'); i.src = r.result; i.classList.remove('hidden'); showToast('题目照片已载入', 'success'); }; r.readAsDataURL(f);
+  const r = new FileReader();
+  r.onload = () => {
+    aqUploadedDataUrl = r.result;
+    const i = document.getElementById('aq-photo-preview');
+    i.src = aqUploadedDataUrl;
+    i.classList.remove('hidden');
+    showToast('题目照片已载入，点击「启动双引擎四维解析」将真实上传识图求解', 'success');
+  };
+  r.readAsDataURL(f);
 }
-function runAqCustomAnalysis() {
-  const q = document.getElementById('aq-custom-prompt').value.trim() || '已上传题目图片';
-  const o = document.getElementById('aq-custom-output'); o.classList.remove('hidden');
-  o.innerHTML = `<div class="font-bold text-cyan-500 mb-1">⚡ 双引擎协同求解完成</div><div><strong>解题引擎：</strong>${escapeHtml(appState.engines.solver)} 已生成「${escapeHtml(q)}」四维解析框架。</div><div class="mt-1"><strong>动画引擎：</strong>${escapeHtml(appState.engines.anim)} 已同步右侧参数交互画布。</div>`;
+
+function parseFourDimensions(text) {
+  const sections = ['', '', '', ''];
+  const patterns = [
+    /(?:###?\s*)?(?:①|1[\.、])[^\n]*(?:课内|基础)[^\n]*\n([\s\S]*?)(?=(?:###?\s*)?(?:②|2[\.、])|$)/i,
+    /(?:###?\s*)?(?:②|2[\.、])[^\n]*(?:创新|简洁|巧解)[^\n]*\n([\s\S]*?)(?=(?:###?\s*)?(?:③|3[\.、])|$)/i,
+    /(?:###?\s*)?(?:③|3[\.、])[^\n]*(?:竞赛|强基)[^\n]*\n([\s\S]*?)(?=(?:###?\s*)?(?:④|4[\.、])|$)/i,
+    /(?:###?\s*)?(?:④|4[\.、])[^\n]*(?:高维|更高维度|大学)[^\n]*\n([\s\S]*?)$/i
+  ];
+  let matched = 0;
+  patterns.forEach((re, idx) => {
+    const m = text.match(re);
+    if (m && m[1] && m[1].trim()) { sections[idx] = formatRichMarkdown(m[1].trim()); matched++; }
+  });
+  return matched >= 2 ? sections : null;
+}
+
+async function runAqCustomAnalysis() {
+  const q = document.getElementById('aq-custom-prompt').value.trim();
+  if (!q && !aqUploadedDataUrl) {
+    showToast('请先上传题目照片或输入题目文字', 'warn');
+    return;
+  }
+  const key = (appState.apiConfig.apiKey || '').trim();
+  if (!key) {
+    showToast('请先前往顶部「API与更新」填入你的 API Key', 'warn');
+    switchModule('system');
+    return;
+  }
+
+  const out = document.getElementById('aq-custom-output');
+  out.classList.remove('hidden');
+  out.innerHTML = `<div class="text-cyan-500 font-semibold">⏳ 正在调用 ${escapeHtml(appState.engines.solver)} 实时识图并流式推导，同时调度 ${escapeHtml(appState.engines.anim)} 生成交互动画...</div>`;
+
+  const card = document.getElementById('aq-live-answer-card');
+  const body = document.getElementById('aq-live-answer-body');
+  const tag = document.getElementById('aq-live-model-tag');
+  card.classList.remove('hidden');
+  tag.textContent = `解题: ${appState.engines.solver} · 动画: ${appState.engines.anim}`;
+  body.innerHTML = '<span class="text-slate-400">正在识别手写题目与推导步骤，请稍候（已启用 SSE 流式防超时）...</span>';
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  aqLastQuestionText = q || '上传的数理手写题目照片';
+  const solverSys = `你是清北数理竞赛金牌私人导师。请仔细识别用户上传的题目照片（含手写解法）和文字追问，用规范的 LaTeX 数学公式（行内用 $...$，独立公式用 $$...$$）严格按以下结构输出：
+### 错因诊断（针对图片中的手写步骤）
+先精准指出照片里手写解法的卡点或错误所在（若无手写解法，简述本题常见易错点）。
+### ① 高中课内基础解法
+给出考场规范满分步骤。
+### ② 创新简洁巧解
+给出最快、计算量最小的秒杀或简化思路。
+### ③ 高阶竞赛/强基视角
+指出与清北强基计划/竞赛二级结论的联系。
+### ④ 更高维度视角
+从大学微积分/线性代数/射影几何或物理守恒律的更高维度点破本质。`;
+
+  try {
+    const fullText = await callCloudModelStream({
+      modelLabel: appState.engines.solver,
+      systemPrompt: solverSys,
+      userText: q || '请完整识别图片中的数理题目和我的手写过程，指出我的错误并给出四维一题多解。',
+      imageDataUrl: aqUploadedDataUrl,
+      onChunk: (acc) => {
+        body.innerHTML = formatRichMarkdown(acc);
+        renderMathIn(body);
+      }
+    });
+    aqLastAnswerText = fullText;
+    const parsed = parseFourDimensions(fullText);
+    if (parsed) {
+      aqCustomDims = parsed;
+      selectAqDimension(0);
+    }
+    out.innerHTML = `<div class="text-emerald-500 font-semibold">✅ 解题引擎 (${escapeHtml(appState.engines.solver)}) 解答完成！正在由动画引擎 (${escapeHtml(appState.engines.anim)}) 生成专属可视化图示...</div>`;
+    showToast('云端识图与四维解答已完成！', 'success');
+
+    // Step 2: Call Animation Engine (free-tier) to generate an interactive HTML5 Canvas diagram for this problem
+    try {
+      const animPrompt = `根据以下数理题目与解答，生成一个极简、单文件自包含的 HTML5 Canvas 交互动画页面（深色背景 #050811，青蓝/琥珀高亮配色，顶部带 1-2 个滑块控制核心几何/物理参数并实时绘制图形与数值）。只输出完整 <!DOCTYPE html> 代码块，不要任何多余解释。题目与解答摘要：${fullText.slice(0, 1200)}`;
+      const animResp = await callCloudModelStream({
+        modelLabel: appState.engines.anim,
+        systemPrompt: '你是数理可视化前端工程师，只输出可直接运行在 iframe srcdoc 中的干净单文件 HTML+JS Canvas 交互动画代码。',
+        userText: animPrompt,
+        imageDataUrl: ''
+      });
+      const mHtml = animResp.match(/```html\s*([\s\S]*?)```/i) || animResp.match(/(<!DOCTYPE html[\s\S]*<\/html>)/i);
+      const htmlCode = mHtml ? mHtml[1].trim() : '';
+      if (htmlCode && htmlCode.includes('<canvas')) {
+        const frame = document.getElementById('aq-ai-anim-frame');
+        const cnv = document.getElementById('aq-canvas');
+        frame.srcdoc = htmlCode;
+        frame.classList.remove('hidden');
+        cnv.classList.add('hidden');
+        document.getElementById('aq-sim-title').textContent = 'AI 实时生成交互数理动画（基于你的拍题）';
+        document.getElementById('aq-sim-desc').textContent = `由动画引擎 ${appState.engines.anim} 实时构建 · 点击左侧内置案例可随时切回演示动画`;
+        out.innerHTML = `<div class="text-emerald-500 font-semibold">✅ 双引擎全部完成！右侧已同步显示云端四维解答与专属交互动画。</div>`;
+      } else {
+        out.innerHTML = `<div class="text-emerald-500 font-semibold">✅ 云端四维解答已完成（右侧已展开完整解答与公式，可一键收入错题库或导出 PDF）。</div>`;
+      }
+    } catch (animErr) {
+      out.innerHTML = `<div class="text-emerald-500 font-semibold">✅ 云端四维解答已完成（动画引擎 ${escapeHtml(appState.engines.anim)} 未返回画布：${escapeHtml(animErr.message)}）。</div>`;
+    }
+  } catch (err) {
+    body.innerHTML = `<div class="text-rose-500 font-semibold">❌ 云端求解失败：${escapeHtml(err.message)}</div><div class="text-xs text-slate-400 mt-1">排查建议：① 确认当前选中的解题引擎与你的 API 网关匹配（Google Key 只能选 Gemini 系列，且免费 Key 请先切 <strong>Gemini 4 Hydrogen</strong> 测试）；② 如报网络超时，请在 iPad 代理切美/日/新全局节点。</div>`;
+    out.innerHTML = `<div class="text-rose-500 font-semibold">❌ 请求失败：${escapeHtml(err.message)}</div>`;
+    showToast('云端请求失败，请查看右侧报错提示', 'error');
+  }
+}
+
+function sendAqAnswerToMistakes() {
+  if (!aqLastAnswerText) return;
+  appState.mistakes.unshift({
+    id: 'm_' + Date.now(),
+    subject: '数学',
+    topic: 'AetherQuant 拍题精研',
+    status: 'red',
+    selectedForPaper: true,
+    question: aqLastQuestionText,
+    cause: aqLastAnswerText.slice(0, 260) + (aqLastAnswerText.length > 260 ? '...' : ''),
+    variant: '可在「AI 讲义对话台」继续追问生成近10年高考同源变式',
+    bridge: '已附四维一题多解（含强基与高维视角）',
+    photo: aqUploadedDataUrl
+  });
+  saveState();
+  updateGlobalKpis();
+  showToast('已将本题与云端解答一键收入「错题精研录」！', 'success');
+}
+
+function exportAqAnswerPDF() {
+  const card = document.getElementById('aq-live-answer-card');
+  if (!card) return;
+  const stage = document.getElementById('print-stage');
+  stage.innerHTML = `<h2>AetherQuant Scholar · 云端拍题四维精解</h2>${aqUploadedDataUrl ? `<img src="${aqUploadedDataUrl}" style="max-height:220px;margin:10px 0;border-radius:8px;" />` : ''}<div>${document.getElementById('aq-live-answer-body').innerHTML}</div>`;
+  renderMathIn(stage);
+  window.print();
 }
 
 const MODEL_RECS = {
@@ -1885,6 +2279,232 @@ function renderAiRadarChart() {
     },
     options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 55, max: 100, grid: { color: grid }, angleLines: { color: grid }, pointLabels: { color: txt, font: { size: 11 } }, ticks: { display: false } } }, plugins: { legend: { position: 'bottom', labels: { color: txt, boxWidth: 10, font: { size: 10 } } } } }
   });
+}
+
+// ===================== 5.5 板块四：专业报考深度数据库（C9九校 + 芯片/两电一邮王牌） =====================
+const MAJORS_DB = [
+  {
+    id: 'thu', tier: 't1', tierLabel: '第一档 · 顶尖冲刺', tierColor: 'bg-rose-500/15 text-rose-500 border-rose-500/30',
+    name: '清华大学', dirs: ['ai', 'chip', 'cs'], line: 689,
+    programs: '姚班（计算机科学实验班）、通班（通用AI实验班）、计算机系、集成电路学院',
+    threshold: '全省顶尖排位（大省约前0.03%，江西物理类2025参考约689分）；姚班面向已录取新生二次选拔，必选物化。',
+    features: '姚班由图灵奖得主姚期智院士2005年创办，设「计算机科学、人工智能、量子信息」三大方向自由选；通班2021年与北大联合启动，设于自动化系，本博贯通覆盖具身智能、多智能体等六大AI核心领域；集成电路学院领跑国产AI算力芯片架构。',
+    career: '直博/海外顶校深造率极高，就业直通头部AI大模型实验室（字节Seed/智谱/DeepSeek等）、华为海思与全球顶尖算力芯片研发岗。',
+    advice: '张雪峰式大白话：国内工科与AI天花板，进姚班/通班基本锁定顶会科研或顶级AI大厂核心研发；注意清北裸分名额不到一半，能冲强基和竞赛一定要提前布局。',
+    linkLabel: '清华2026姚班选拔方案 ↗', linkUrl: 'https://iiis.tsinghua.edu.cn/'
+  },
+  {
+    id: 'pku', tier: 't1', tierLabel: '第一档 · 顶尖冲刺', tierColor: 'bg-rose-500/15 text-rose-500 border-rose-500/30',
+    name: '北京大学', dirs: ['ai', 'chip', 'cs'], line: 688,
+    programs: '图灵班、智班（智能科学与技术）、信班（电子信息与芯片）、通班（元培）、集成电路学院',
+    threshold: '与清华并列第一档（江西物理类约688分）；强基「信息与计算科学」「物理类」可优先推进图灵班，必选物化。',
+    features: '图灵班2017年创办，由图灵奖得主John Hopcroft任指导委员会主任，颁发图灵荣誉学位；信班每年约30人与集成电路学院深度联动，主攻集成微纳电子、芯片设计与EDA系统（北大拥有1956年新中国首个半导体专业）。',
+    career: '基础理论与算法科研统治力极强，大量毕业生赴北美/清北直博，或进入头部大模型预训练核心组与EDA/芯片架构研发部。',
+    advice: '张雪峰式大白话：数理底子极厚，非常适合想做底层AI大模型理论、算法创新或高端芯片架构的同学；走芯片设计/EDA方向建议做好读研/读博准备，本科学历只能摸到门槛。',
+    linkLabel: '北大信科特色项目官网 ↗', linkUrl: 'https://eecs.pku.edu.cn/'
+  },
+  {
+    id: 'fudan', tier: 't2', tierLabel: '第二档 · 华东五校', tierColor: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
+    name: '复旦大学', dirs: ['chip', 'ai', 'cs'], line: 676,
+    programs: '集成电路与微纳电子创新学院（原微电子学院）、计算与智能创新学院',
+    threshold: '华五头部档位（江西物理类全省前300-500名区间，必选物化），微电子与人工智能试验班分数紧贴清北。',
+    features: '复旦微电子是全国芯片设计金字招牌，直接背靠上海张江集成电路产业集群（中芯国际、展锐、韦尔、AMD/英伟达上海研发中心）；计算与智能创新学院把AI、计算机、网安集群培养，并与数学深度打通。',
+    career: '上海张江芯片圈就业统治力断层领先，保研率高，硕士毕业进顶级IC设计外企与头部国产GPU/AI芯片企业极为顺畅。',
+    advice: '张雪峰式大白话：考不上清北但想干「芯片设计」，复旦微电子闭眼排在最前列！区位+校友圈在上海芯片圈统治力极强，芯片岗普遍要求硕士起步，保研率优势很大。',
+    linkLabel: '复旦微电子学院官网 ↗', linkUrl: 'https://sme.fudan.edu.cn/'
+  },
+  {
+    id: 'sjtu', tier: 't2', tierLabel: '第二档 · 华东五校', tierColor: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
+    name: '上海交通大学', dirs: ['cs', 'ai', 'chip'], line: 678,
+    programs: 'ACM班、人工智能（拔尖英才试点班）、IEEE试点班、电子信息与电气工程学院（微电子）',
+    threshold: '华五工科领头羊（江西物理类前300名内冲击核心试点班），必选物化；入校后开放致远学院/ACM班二次选拔。',
+    features: 'ACM班培养出大批全球顶会论文与AI独角兽创始人；电院体量庞大、工科全能，IEEE试点班覆盖计算机、自动化、微电子与信息工程，科研经费与大厂联合实验室资源顶级。',
+    career: '大厂核心研发与高薪量化/AI算法收割机，长三角就业与海外深造双开花，工科就业口碑全国第一梯队。',
+    advice: '张雪峰式大白话：想在本科阶段就接触最硬核的工程代码、AI算法和顶会科研，上交电院和ACM/IEEE班是清北之外最稳的王炸，毕业去上海大厂或创业生态无敌。',
+    linkLabel: '上交电院/致远学院官网 ↗', linkUrl: 'https://www.seiee.sjtu.edu.cn/'
+  },
+  {
+    id: 'zju', tier: 't2', tierLabel: '第二档 · 华东五校', tierColor: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
+    name: '浙江大学', dirs: ['ai', 'cs', 'chip'], line: 668,
+    programs: '竺可桢学院图灵班、计算机科学与技术、人工智能、微电子科学与工程（集成电路学院）',
+    threshold: '华五高热档位（江西物理类约前500-900名），必选物化；图灵班支持高考直招与入校选拔。',
+    features: '浙大计算机与AI学科评估A+，图灵班实行导师制+全英文核心课；杭州拥有阿里、DeepSeek、宇树科技等顶尖大模型与具身智能产业集群，产学研转化速度全国最快。',
+    career: '本科直接进大厂研发或进杭州AI/具身智能独角兽比例极高，保研与出国深造渠道极其宽广。',
+    advice: '张雪峰式大白话：如果你既想学顶尖计算机/AI，又看好创业与大模型产业落地，浙大+杭州的组合拳性价比爆表；微电子方向背靠长三角芯片链同样非常能打。',
+    linkLabel: '浙大竺可桢学院官网 ↗', linkUrl: 'https://ckc.zju.edu.cn/'
+  },
+  {
+    id: 'ustc', tier: 't2', tierLabel: '第二档 · 华东五校', tierColor: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
+    name: '中国科学技术大学', dirs: ['ai', 'cs', 'chip'], line: 666,
+    programs: '少年班/创新试点班、计算机科学与技术（华夏班）、人工智能、微电子学院',
+    threshold: '华五顶尖科研档（江西物理类约前500-800名，少创班高二即可报考抢跑！），必选物化。',
+    features: '纯正硬核数理基因，大类培养且100%自由转专业；拥有国家示范性微电子学院、类脑智能国家工程实验室与量子计算国家实验室，学术氛围极其纯粹。',
+    career: '全国最高的深造/保研率之一（整体深造率超75%），是想读博做AI底层算法、量子计算或高端芯片器件的理想圣地。',
+    advice: '张雪峰式大白话：中科大最大的王牌是「零门槛自由转专业 + 极高保研率」，特别适合不爱内卷社交、只想静心搞数理和AI/芯片科研的硬核理科生；高二就能关注少创班提前拿降分！',
+    linkLabel: '中科大本科招生网 ↗', linkUrl: 'https://zsb.ustc.edu.cn/'
+  },
+  {
+    id: 'nju', tier: 't2', tierLabel: '第二档 · 华东五校', tierColor: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
+    name: '南京大学', dirs: ['ai', 'chip', 'cs'], line: 660,
+    programs: '人工智能学院（周志华院士领衔）、计算机拔尖班、集成电路学院（苏州校区）、匡亚明学院',
+    threshold: '华五亲民高性价比档（江西物理类约前800-1200名），必选物化；苏州校区集成电路与智能软件扩招带来新机遇。',
+    features: '南大AI学院是国内最早成立的顶级人工智能学院，机器学习理论全球领先；物理学科底蕴极厚，在半导体器件物理、EDA算法与新型芯片材料方向极具优势。',
+    career: 'AI学院毕业生被头部大模型厂与国内外顶校疯抢，苏州校区直接嵌入长三角芯片与工业软件产业园。',
+    advice: '张雪峰式大白话：想专攻纯血「人工智能机器学习」但够不到清北姚班/图灵班，南大AI学院就是国内最硬的招牌之一；苏州校区芯片/软件组分数略友好，属于华五里的宝藏捡漏窗口。',
+    linkLabel: '南大人工智能学院官网 ↗', linkUrl: 'https://ai.nju.edu.cn/'
+  },
+  {
+    id: 'hit', tier: 't3', tierLabel: '第三档 · C9高性价比工科', tierColor: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30',
+    name: '哈尔滨工业大学', dirs: ['ai', 'cs', 'chip'], line: 625,
+    programs: '计算学部（英才班/图灵班）、具身智能与机器人、微电子科学与工程、哈工大（深圳）计算机/芯片',
+    threshold: '2025江西物理类501组最低607分起，计算机/AI王牌组及深圳校区约645-660分，必选物化。',
+    features: '工科老牌霸主，2026年首批把「具身智能」与航空宇航、控制科学、AI深度绑定联合培养；哈工大（深圳）坐落深圳南山科技园核心，紧邻华为、腾讯与大疆。',
+    career: '航天国防院所、大疆/机器人独角兽、华为2012实验室与大厂核心研发的绝对主力军。',
+    advice: '张雪峰式大白话：分数在630-660区间，哈工大（尤其是深圳校区）的计算机、具身智能和微电子性价比直接拉满！想做太空机器人、人形机器人控制和硬核工科，闭眼冲。',
+    linkLabel: '哈工大本科招生网 ↗', linkUrl: 'https://zsb.hit.edu.cn/'
+  },
+  {
+    id: 'xjtu', tier: 't3', tierLabel: '第三档 · C9高性价比工科', tierColor: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30',
+    name: '西安交通大学', dirs: ['ai', 'chip', 'cs'], line: 617,
+    programs: '钱学森班、人工智能试验班（郑南宁院士领衔）、微电子科学与工程、计算机试验班',
+    threshold: '2025江西物理类501组比肩617分（约全省4400名），钱学森班与AI/微电子核心组更高，必选物化。',
+    features: 'C9联盟核心成员，国内最早设立人工智能本科专业（郑南宁院士团队）；微电子与电气/控制底蕴深厚，钱学森班保研率极高。',
+    career: '华为海思、中兴、国家电网及头部自动驾驶/AI大厂校招免检名校，C9金字招牌保研清北华五极具优势。',
+    advice: '张雪峰式大白话：西交是江西物理类考生用最低分数摸到「C9联盟」头衔的王牌阶梯！进校冲钱学森班或微电子/AI方向，保研率稳、大厂认可度极高，绝不吃亏。',
+    linkLabel: '西交大本科招生网 ↗', linkUrl: 'https://zs.xjtu.edu.cn/'
+  },
+  {
+    id: 'seu', tier: 't4', tierLabel: '第四档 · 芯片985王牌', tierColor: 'bg-cyan-500/15 text-cyan-500 border-cyan-500/30',
+    name: '东南大学', dirs: ['chip', 'ai', 'cs'], line: 645,
+    programs: '集成电路学院（国家EDA技术创新中心）、吴健雄学院、人工智能学院',
+    threshold: '江西物理类约640-655分区间，必选物化；电子信息与集成电路为全校最高分王牌组。',
+    features: '牵头建设「国家EDA技术创新中心」，后两年直接入驻无锡“芯火”产教融合基地，芯片设计+制造+封装全链条实战培养。',
+    career: '长三角半导体巨头与华为海思核心校招靶点，芯片工程落地能力全国顶尖。',
+    advice: '张雪峰式大白话：如果冲复旦/上交差了十来分但铁了心干「芯片设计与EDA」，东南大学集成电路学院就是最硬核的平替，无锡芯火基地实训直接对标企业真项目。',
+    linkLabel: '东南大学招生网 ↗', linkUrl: 'https://zsb.seu.edu.cn/'
+  },
+  {
+    id: 'uestc', tier: 't4', tierLabel: '第四档 · 两电一邮985', tierColor: 'bg-cyan-500/15 text-cyan-500 border-cyan-500/30',
+    name: '电子科技大学（成电）', dirs: ['chip', 'cs', 'ai'], line: 635,
+    programs: '成电英才实验班、集成电路科学与工程学院、计算机科学与工程学院',
+    threshold: '江西物理类约630-648分区间，必选物化；电子科学与技术、信息与通信工程双A+。',
+    features: '纯血电子信息985强校，芯片设计、射频微波与通信算法全国顶尖，全校学科围绕电子与算力高度聚焦，无冷门专业拖累。',
+    career: '华为（含海思）全国核心生源校之一，大厂软件与IC设计岗位录用人数常年霸榜。',
+    advice: '张雪峰式大白话：成电在芯片和IT圈的认可度远超很多综合类985！分数落在635上下，选成电微电子/计算机，进大厂拿高薪的确定性极高。',
+    linkLabel: '电子科大本科招生网 ↗', linkUrl: 'https://zs.uestc.edu.cn/'
+  },
+  {
+    id: 'xidian', tier: 't4', tierLabel: '第四档 · 两电一邮“984.5”', tierColor: 'bg-cyan-500/15 text-cyan-500 border-cyan-500/30',
+    name: '西安电子科技大学（西电）', dirs: ['chip', 'cs', 'ai'], line: 615,
+    programs: '微电子学院（集成电路设计与集成系统全国A+第一）、人工智能学院、图灵实验班',
+    threshold: '江西物理类约605-625分区间，必选物化；部分省市物理类投档线已反超中游985。',
+    features: '在软科与2026专业排名中，西电「集成电路设计与集成系统」高居全国第一（A+），与华为海思、中兴微电子建立深度联合培养机制。',
+    career: '芯片设计圈就业神话，进华为海思、中兴微电子和国产GPU企业的比例甚至超过不少中游985。',
+    advice: '张雪峰式大白话：典型「984.5」行业王者！别只盯着211帽子看，西电微电子和计算机在企业HR眼里就是半个顶流985，分数615左右想稳进芯片行业，西电闭眼冲。',
+    linkLabel: '西电集成电路/微电子学院 ↗', linkUrl: 'https://sme.xidian.edu.cn/'
+  }
+];
+
+function setMajorDirFilter(d) {
+  appState.majorDirFilter = d;
+  saveState();
+  renderMajorsHub();
+}
+
+function setMajorTierFilter(t) {
+  appState.majorTierFilter = t;
+  saveState();
+  renderMajorsHub();
+}
+
+function toggleMajorBookmark(id) {
+  appState.majorBookmarks = appState.majorBookmarks || [];
+  const idx = appState.majorBookmarks.indexOf(id);
+  if (idx >= 0) appState.majorBookmarks.splice(idx, 1);
+  else appState.majorBookmarks.push(id);
+  saveState();
+  renderMajorsHub();
+  showToast(idx >= 0 ? '已取消收藏该院校' : '已加入我的意向院校收藏', 'info');
+}
+
+function renderMajorsHub() {
+  const curScore = getExamTotal(appState.diagScores);
+  const scoreEl = document.getElementById('majors-live-score');
+  if (scoreEl) scoreEl.textContent = curScore;
+  const favs = appState.majorBookmarks || [];
+  const favEl = document.getElementById('majors-fav-count');
+  if (favEl) favEl.textContent = `收藏 ${favs.length}`;
+
+  document.querySelectorAll('.mdir-btn').forEach(b => {
+    const a = b.dataset.mdir === (appState.majorDirFilter || 'all');
+    b.className = `mdir-btn px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+      a ? 'bg-slate-900 text-white dark:bg-cyan-600 shadow-sm' : 'aq-subpanel text-slate-600 dark:text-slate-300 hover:border-cyan-500/50'
+    }`;
+  });
+  document.querySelectorAll('.mtier-btn').forEach(b => {
+    const a = b.dataset.mtier === (appState.majorTierFilter || 'all');
+    b.className = `mtier-btn px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+      a ? 'bg-indigo-600 text-white shadow-sm' : 'aq-subpanel text-slate-600 dark:text-slate-300 hover:border-indigo-500/50'
+    }`;
+  });
+
+  const dir = appState.majorDirFilter || 'all';
+  const tier = appState.majorTierFilter || 'all';
+  const rows = MAJORS_DB.filter(u => {
+    if (dir !== 'all' && !u.dirs.includes(dir)) return false;
+    if (tier === 'fav') return favs.includes(u.id);
+    if (tier !== 'all' && u.tier !== tier) return false;
+    return true;
+  });
+
+  const grid = document.getElementById('majors-card-grid');
+  if (!rows.length) {
+    grid.innerHTML = `<div class="col-span-full aq-panel rounded-2xl p-8 text-center text-xs text-slate-400">当前筛选条件下暂无院校，试试切换方向或梯队筛选。</div>`;
+    return;
+  }
+
+  grid.innerHTML = rows.map(u => {
+    const isFav = favs.includes(u.id);
+    const diff = curScore - u.line;
+    const scoreBadge = diff >= 0
+      ? `<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-bold">已达线 +${diff}</span>`
+      : diff >= -22
+      ? `<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 font-bold">冲刺可达 ${diff}</span>`
+      : `<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500 font-bold">重点提分 ${diff}</span>`;
+    return `
+      <article class="aq-panel rounded-2xl p-5 flex flex-col justify-between gap-3.5 hover:border-cyan-500/40 transition">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${u.tierColor}">${u.tierLabel}</span>
+              ${scoreBadge}
+            </div>
+            <button type="button" onclick="toggleMajorBookmark('${u.id}')" title="收藏意向院校" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition ${isFav ? 'text-amber-500' : 'text-slate-400'}">
+              <i data-lucide="bookmark" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold tracking-tight">${u.name}</h3>
+            <div class="text-xs font-semibold text-indigo-600 dark:text-cyan-400 mt-1 leading-snug">${u.programs}</div>
+          </div>
+          <div class="space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            <p><strong class="text-slate-900 dark:text-white">报考位次/门槛：</strong>${u.threshold}</p>
+            <p><strong class="text-slate-900 dark:text-white">王牌特色：</strong>${u.features}</p>
+            <p><strong class="text-slate-900 dark:text-white">就业与深造去向：</strong>${u.career}</p>
+          </div>
+        </div>
+        <div class="space-y-2.5 pt-1">
+          <div class="p-3 rounded-xl aq-subpanel text-xs leading-relaxed">
+            <strong class="text-indigo-600 dark:text-amber-400">务实建议：</strong>${u.advice}
+          </div>
+          <div class="flex justify-end">
+            <a href="${u.linkUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-600 dark:text-cyan-400 hover:underline">${u.linkLabel}</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+  refreshIcons();
 }
 
 // ===================== 6. 板块四：API 网关、待办与自动更新 =====================
