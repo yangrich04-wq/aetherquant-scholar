@@ -269,7 +269,7 @@
           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">C9 目标与版本</div>
           <div class="mt-1 text-sm font-bold truncate">AI · 芯片设计 · 计算机</div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
-            <span class="font-mono">v7.0</span>
+            <span class="font-mono">v8.0</span>
             <button type="button" onclick="checkRemoteUpdates()" class="text-cyan-500 hover:underline font-semibold">检查同步 →</button>
           </div>
         </div>
@@ -295,47 +295,88 @@
         </div>
       </div>
 
-      <!-- 1.1 多图表成绩分析 -->
+      <!-- 1.1 多图表成绩分析（零内置假数据 · 赋分前后记录 · 江西位次定位与未来高薪专业指导） -->
       <div id="gpanel-charts" class="space-y-5">
         <div class="aq-panel rounded-2xl p-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="text-sm font-bold">考试成绩台账与动态录入</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">录入每次月考/联考六科分数，实时重绘 4 张分析图表并同步至差距诊断仪</p>
+              <h3 class="text-sm font-bold">真实考试成绩与位次台账（支持赋分前后双记录 · 本地永久保存）</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">已清空全部内置演示数据。录入你的真实月考/联考成绩与排名后，立即生成 4 大图表、清北热门专业差距及江西位次院校指导</p>
             </div>
             <button type="button" onclick="toggleExamForm()" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold flex items-center gap-1.5 transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>录入新考试成绩</span>
+              <span>录入一次真实考试</span>
             </button>
           </div>
-          <form id="exam-form" onsubmit="addExamRecord(event)" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-            <div class="col-span-2">
-              <label class="block text-[11px] font-semibold mb-1 text-slate-500">考试名称</label>
-              <input id="ex-name" required type="text" placeholder="如：高二上12月江西重点中学联考" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel focus:outline-none focus:border-cyan-500" />
+
+          <form id="exam-form" onsubmit="addExamRecord(event)" class="hidden space-y-3 mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="col-span-2">
+                <label class="block text-[11px] font-semibold mb-1 text-slate-400">考试名称</label>
+                <input id="ex-name" required type="text" placeholder="如：高二上12月江西重点校联考" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1 text-slate-400">考试日期</label>
+                <input id="ex-date" required type="date" value="2026-12-05" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1 text-slate-400">校/联考排名（备注）</label>
+                <input id="ex-school-rank" type="text" placeholder="如：年级第8 / 联考第45" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel" />
+              </div>
             </div>
-            <div class="col-span-2">
-              <label class="block text-[11px] font-semibold mb-1 text-slate-500">考试日期</label>
-              <input id="ex-date" required type="date" value="2026-11-30" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel focus:outline-none focus:border-cyan-500" />
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div><label class="block text-[11px] mb-1 text-slate-400">语文（原始/150）</label><input id="ex-cn" type="number" step="0.5" min="0" max="150" required placeholder="如 122" class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+              <div><label class="block text-[11px] mb-1 text-slate-400">数学（原始/150）</label><input id="ex-math" type="number" step="0.5" min="0" max="150" required placeholder="如 138" class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+              <div><label class="block text-[11px] mb-1 text-slate-400">英语（原始/150）</label><input id="ex-en" type="number" step="0.5" min="0" max="150" required placeholder="如 136" class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+              <div><label class="block text-[11px] mb-1 text-slate-400">物理（原始/100）</label><input id="ex-phy" type="number" step="0.5" min="0" max="100" required placeholder="如 90" class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
             </div>
-            <div><label class="block text-[11px] mb-1 text-slate-400">语文 (150)</label><input id="ex-cn" type="number" min="0" max="150" value="122" required class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
-            <div><label class="block text-[11px] mb-1 text-slate-400">数学 (150)</label><input id="ex-math" type="number" min="0" max="150" value="138" required class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
-            <div><label class="block text-[11px] mb-1 text-slate-400">英语 (150)</label><input id="ex-en" type="number" min="0" max="150" value="136" required class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
-            <div><label class="block text-[11px] mb-1 text-slate-400">物理 (100)</label><input id="ex-phy" type="number" min="0" max="100" value="90" required class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
-            <div><label class="block text-[11px] mb-1 text-slate-400">化学 (100)</label><input id="ex-chem" type="number" min="0" max="100" value="87" required class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
-            <div><label class="block text-[11px] mb-1 text-slate-400">生物 (100)</label><input id="ex-bio" type="number" min="0" max="100" value="86" required class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
-            <div class="col-span-2 flex items-end justify-end gap-2">
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 p-3 rounded-xl bg-cyan-500/5 border border-cyan-500/20">
+              <div><label class="block text-[11px] mb-1 text-amber-500">化学·赋分前原始</label><input id="ex-chem-raw" type="number" step="0.5" min="0" max="100" placeholder="选填" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+              <div><label class="block text-[11px] mb-1 text-cyan-400 font-bold">化学·赋分后 *</label><input id="ex-chem" type="number" step="0.5" min="0" max="100" required placeholder="如 91" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+              <div><label class="block text-[11px] mb-1 text-amber-500">生物·赋分前原始</label><input id="ex-bio-raw" type="number" step="0.5" min="0" max="100" placeholder="选填" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+              <div><label class="block text-[11px] mb-1 text-cyan-400 font-bold">生物·赋分后 *</label><input id="ex-bio" type="number" step="0.5" min="0" max="100" required placeholder="如 89" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+              <div class="col-span-2 sm:col-span-1"><label class="block text-[11px] mb-1 text-emerald-400 font-bold">江西省预估位次(名)</label><input id="ex-prov-rank" type="number" min="1" placeholder="留空自动估" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+            </div>
+
+            <div class="flex justify-end gap-2">
               <button type="button" onclick="toggleExamForm()" class="px-3 py-2 rounded-xl text-xs border border-slate-300 dark:border-slate-700">取消</button>
-              <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">保存并更新图表</button>
+              <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">保存并生成报考诊断</button>
             </div>
           </form>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- 空状态提示（无成绩时展示） -->
+        <div id="exam-empty-banner" class="hidden aq-panel rounded-2xl p-8 text-center space-y-3">
+          <div class="text-sm font-bold">尚无真实考试记录</div>
+          <p class="text-xs text-slate-400 max-w-lg mx-auto">点击上方「录入一次真实考试」，填入你最近一次月考/联考的各科原始分、赋分后成绩与排名，系统将立即绘制 4 张高清分析图并出具江西物理类清北热门专业差距与就业导向报考建议。</p>
+          <button type="button" onclick="toggleExamForm()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">+ 立即录入第一场真实考试</button>
+        </div>
+
+        <!-- 每次成绩专属：清北热门专业差距 + 江西位次可考院校 + 张雪峰式2035高薪专业指导 -->
+        <div id="exam-career-mentor-card" class="hidden aq-panel rounded-2xl p-5 space-y-4 border-cyan-500/35">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-mono font-bold">就业导向 · 江西物理类实战报考诊断</span>
+                <h4 id="mentor-exam-title" class="text-sm font-extrabold">最新考试深度定位</h4>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">对标清北热门王牌专业线（~692分/全省前50名）与 2034–2035 研究生毕业后的高薪就业周期</p>
+            </div>
+            <button type="button" id="mentor-ai-btn" onclick="runAiExamCareerDiagnosis()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:opacity-95 text-white text-xs font-bold transition">🤖 AI 深度点评本次成绩与选专业</button>
+          </div>
+          <div id="mentor-instant-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs leading-relaxed"></div>
+          <div id="mentor-ai-output" class="hidden p-4 rounded-xl aq-subpanel text-xs sm:text-sm leading-relaxed space-y-2"></div>
+        </div>
+
+        <!-- 4 大高清图表 -->
+        <div id="exam-charts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="aq-panel rounded-2xl p-5">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h4 class="text-sm font-bold">总分跃迁曲线 vs 江西清北 / 华五基准线</h4>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">红虚线：清北参考 689 · 紫虚线：华五 660</p>
+                <h4 class="text-sm font-bold">总分跃迁（赋分后 vs 赋分前）& 清北热门线</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">红线：清北热门专业 ~692 · 紫线：华五核心 ~668</p>
               </div>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-400">TREND</span>
             </div>
@@ -344,8 +385,8 @@
           <div class="aq-panel rounded-2xl p-5">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h4 class="text-sm font-bold">六科得分率能力雷达（个人 vs 清北均线）</h4>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">折算百分制，精准定位弱势学科凹陷</p>
+                <h4 class="text-sm font-bold">六科得分率雷达（个人赋分后 vs 清北热门基准）</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">折算百分制，暴露单科薄弱凹陷</p>
               </div>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-400">RADAR</span>
             </div>
@@ -354,8 +395,8 @@
           <div class="aq-panel rounded-2xl p-5">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h4 class="text-sm font-bold">各科距清北单科目标的分差诊断</h4>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">红色柱体代表当前最高优先级的提分突破口</p>
+                <h4 class="text-sm font-bold">各科距清北热门专业单科目标的分差</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">正值越大，越是当下提分最高优先级</p>
               </div>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/15 text-rose-400">GAP</span>
             </div>
@@ -364,29 +405,28 @@
           <div class="aq-panel rounded-2xl p-5">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h4 class="text-sm font-bold">核心拉分三科（数学 · 物理 · 英语）稳定性追踪</h4>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">按百分制折算，监控压轴题得分波动</p>
+                <h4 class="text-sm font-bold">江西省物理类预估位次跃迁（越靠上越强）</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">追踪进军全省前 50（清北热门）/ 前 500（复交科浙）进程</p>
               </div>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400">CORE</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">RANK</span>
             </div>
             <div class="relative h-64"><canvas id="chart-core-lines"></canvas></div>
           </div>
         </div>
 
-        <div class="aq-panel rounded-2xl p-5 overflow-x-auto">
-          <h4 class="text-sm font-bold mb-3">历次考试完整数据表</h4>
+        <div id="exam-table-card" class="aq-panel rounded-2xl p-5 overflow-x-auto">
+          <h4 class="text-sm font-bold mb-3">历次真实考试完整台账（点击任意一场切换上方报考诊断）</h4>
           <table class="w-full text-xs text-left border-collapse tabular-nums">
             <thead>
               <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-400">
                 <th class="py-2 pr-3">考试名称</th>
                 <th class="py-2 px-2">日期</th>
-                <th class="py-2 px-2">语文</th>
-                <th class="py-2 px-2">数学</th>
-                <th class="py-2 px-2">英语</th>
-                <th class="py-2 px-2">物理</th>
-                <th class="py-2 px-2">化学</th>
-                <th class="py-2 px-2">生物</th>
-                <th class="py-2 px-2 font-bold text-slate-900 dark:text-white">总分</th>
+                <th class="py-2 px-2">语/数/英</th>
+                <th class="py-2 px-2">物</th>
+                <th class="py-2 px-2">化(原→赋)</th>
+                <th class="py-2 px-2">生(原→赋)</th>
+                <th class="py-2 px-2 font-bold text-slate-900 dark:text-white">赋分总分</th>
+                <th class="py-2 px-2">省预估位次</th>
                 <th class="py-2 pl-2 text-right">操作</th>
               </tr>
             </thead>
@@ -500,73 +540,93 @@
         <div id="mistake-bank-list" class="space-y-4"></div>
       </div>
 
-      <!-- 2.2 错题收录台 -->
-      <div id="mpanel-add" class="hidden aq-panel rounded-2xl p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm font-bold">错题收录台（支持拍图 + KaTeX 实时渲染）</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">自动保存本地，支持一键补全高考变式与强基桥接框架</p>
+      <!-- 2.2 错题收录台（支持一次多图批量上传 · AI自动转纯文本+LaTeX入库，不存照片） -->
+      <div id="mpanel-add" class="hidden space-y-4">
+        <!-- 多图批量识图转纯文本入库卡 -->
+        <div class="rounded-2xl p-5 bg-gradient-to-br from-[#0b1733] via-[#11224d] to-[#0b1733] border border-cyan-500/35 text-white space-y-4 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 text-[10px] font-mono font-bold">BATCH OCR TO PURE TEXT</span>
+              <h3 class="text-base font-extrabold mt-1">多张错题照片一键批量转纯文本入库（自动转录原题 + LaTeX 公式）</h3>
+              <p class="text-xs text-slate-300 mt-0.5">一次可选多张试卷/作业照片，AI 自动将每道原题完整转成清晰纯文本与标准数学公式，并补全错因、高考变式与强基桥接后直接入库（不留笨重照片）</p>
+            </div>
+            <button type="button" id="m-batch-run-btn" onclick="runBatchPhotoToMistakes()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:opacity-95 text-white text-xs font-bold shadow-lg transition">⚡ 批量识图转纯文本入库</button>
           </div>
-          <button type="button" onclick="aiFillMistakeTemplate()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1.5">
-            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
-            <span>AI 智能补全错因与变式</span>
-          </button>
+          <label class="block border-2 border-dashed border-cyan-400/40 rounded-xl p-5 text-center cursor-pointer hover:border-cyan-300 transition bg-slate-950/40">
+            <i data-lucide="images" class="w-7 h-7 mx-auto text-cyan-400 mb-1.5"></i>
+            <span class="text-xs font-semibold block">点击此处一次选择多张错题照片（支持 iPad 相册多选）</span>
+            <span class="text-[11px] text-slate-400 block mt-0.5">识别完成后自动保存为纯文本错题，可直接检索、组卷与打印 A4 PDF</span>
+            <input id="m-batch-files" type="file" accept="image/*" multiple class="hidden" onchange="handleMistakeBatchFiles(event)" />
+          </label>
+          <div id="m-batch-thumbs" class="hidden flex flex-wrap gap-2.5"></div>
+          <div id="m-batch-status" class="hidden text-xs font-mono p-3 rounded-xl bg-slate-950/70 border border-cyan-500/30 text-cyan-200"></div>
         </div>
-        <form id="mistake-add-form" onsubmit="saveNewMistake(event)" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="space-y-3">
-            <div class="grid grid-cols-3 gap-2.5">
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1">学科</label>
-                <select id="m-subject" class="w-full px-2.5 py-2 rounded-xl text-xs aq-subpanel">
-                  <option value="数学">数学</option>
-                  <option value="物理">物理</option>
-                  <option value="化学">化学</option>
-                  <option value="生物">生物</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1">掌握状态</label>
-                <select id="m-status" class="w-full px-2.5 py-2 rounded-xl text-xs aq-subpanel">
-                  <option value="red">🔴 红灯未掌握</option>
-                  <option value="yellow">🟡 黄灯强化中</option>
-                  <option value="green">🟢 绿灯已清零</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1">章节专题</label>
-                <input id="m-topic" required type="text" placeholder="如：电磁复合场" class="w-full px-2.5 py-2 rounded-xl text-xs aq-subpanel" />
-              </div>
-            </div>
+
+        <!-- 手动单题录入台（保留以供精修与手动补录） -->
+        <div class="aq-panel rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">原题题干（支持 `$...$` LaTeX 公式）</label>
-              <textarea id="m-question" required rows="3" oninput="previewMistakeLatex()" placeholder="输入题干，例如：已知椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
+              <h3 class="text-sm font-bold">手动录入单道纯文本错题（KaTeX 实时预览）</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">所有错题均以纯文本与标准公式永久保存在本机</p>
             </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">深度错因分析</label>
-              <textarea id="m-cause" required rows="2" placeholder="剖析漏解原因、思维盲区或计算卡点..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">近10年高考真题 / 优势模考变式</label>
-              <textarea id="m-variant" rows="2" placeholder="附上同源高考真题或名校模考强化题..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">强基计划 / 竞赛桥接升维</label>
-              <textarea id="m-bridge" rows="2" placeholder="指出高阶思维或清北强基笔试衔接点..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
-            </div>
+            <button type="button" onclick="aiFillMistakeTemplate()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1.5">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+              <span>AI 智能补全错因与变式</span>
+            </button>
           </div>
-          <div class="space-y-3 flex flex-col">
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">错题照片（可选，本地持久化存储）</label>
-              <input id="m-photo" type="file" accept="image/*" onchange="handleMistakePhoto(event)" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-cyan-500/15 file:text-cyan-500" />
-              <img id="m-photo-preview" src="" alt="错题照片预览" class="hidden mt-2 max-h-40 rounded-xl border border-slate-700" />
+          <form id="mistake-add-form" onsubmit="saveNewMistake(event)" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="space-y-3">
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">学科</label>
+                  <select id="m-subject" class="w-full px-2.5 py-2 rounded-xl text-xs aq-subpanel">
+                    <option value="数学">数学</option>
+                    <option value="物理">物理</option>
+                    <option value="化学">化学</option>
+                    <option value="生物">生物</option>
+                    <option value="语文">语文</option>
+                    <option value="英语">英语</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">掌握状态</label>
+                  <select id="m-status" class="w-full px-2.5 py-2 rounded-xl text-xs aq-subpanel">
+                    <option value="red">🔴 红灯未掌握</option>
+                    <option value="yellow">🟡 黄灯强化中</option>
+                    <option value="green">🟢 绿灯已清零</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">章节专题</label>
+                  <input id="m-topic" required type="text" placeholder="如：圆锥曲线定点" class="w-full px-2.5 py-2 rounded-xl text-xs aq-subpanel" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">原题完整纯文本（支持 `$...$` LaTeX 公式）</label>
+                <textarea id="m-question" required rows="4" oninput="previewMistakeLatex()" placeholder="输入完整原题文本，例如：已知椭圆 $rac{x^2}{4}+rac{y^2}{3}=1$..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">深度错因分析</label>
+                <textarea id="m-cause" required rows="2" placeholder="剖析漏解原因、思维盲区或计算卡点..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">近10年高考真题 / 优势模考变式</label>
+                <textarea id="m-variant" rows="2" placeholder="附上同源高考真题或名校模考强化题..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">强基计划 / 竞赛桥接升维</label>
+                <textarea id="m-bridge" rows="2" placeholder="指出高阶思维或清北强基笔试衔接点..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
+              </div>
             </div>
-            <div class="flex-1 aq-subpanel rounded-xl p-4">
-              <div class="text-[11px] font-bold text-cyan-500 mb-2">KaTeX 出版级公式实时预览</div>
-              <div id="m-latex-preview" class="text-xs leading-relaxed text-slate-500 dark:text-slate-300">在左侧输入含 `$...$` 的题干后，此处实时呈现排版效果...</div>
+            <div class="space-y-3 flex flex-col">
+              <div class="flex-1 aq-subpanel rounded-xl p-4">
+                <div class="text-[11px] font-bold text-cyan-500 mb-2">KaTeX 出版级纯文本公式实时预览</div>
+                <div id="m-latex-preview" class="text-xs sm:text-sm leading-relaxed text-slate-500 dark:text-slate-300">在左侧输入含 `$...$` 的原题文本后，此处实时呈现排版效果...</div>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold shadow-lg shadow-cyan-500/15 transition">保存纯文本错题至错题精研库</button>
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold shadow-lg shadow-cyan-500/15 transition">入库至错题精研库</button>
-          </div>
-        </form>
+          </form>
+        </div>
       </div>
 
       <!-- 2.3 AI 讲义对话台 + 30+页《方法全书》全本出版级PDF流水线 -->
@@ -1010,7 +1070,52 @@
         </div>
       </div>
 
-      <!-- 双维度交互筛选栏（完全对齐截图） -->
+      <!-- 清北复交科浙 · 实时最新招生与2035行业动态自动更新雷达 -->
+      <div class="aq-panel rounded-2xl p-5 space-y-3 border-cyan-500/35">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 text-[10px] font-mono font-bold">LIVE AUTO-UPDATE RADAR</span>
+              <h3 class="text-sm font-extrabold">清北复交科浙 · 最新招生政策与 2035 未来高薪专业动态</h3>
+            </div>
+            <p id="majors-live-ts" class="text-[11px] text-slate-400 mt-0.5">支持一键联网检索清华大学、北京大学、复旦、上交、中科大、浙大最新强基/少创/招生与就业动态并自动保存</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="flex items-center gap-1.5 text-xs text-slate-400 cursor-pointer">
+              <input id="cfg-auto-news" type="checkbox" onchange="toggleAutoNews()" class="rounded accent-cyan-500" />
+              <span>启动自动更新</span>
+            </label>
+            <button type="button" id="majors-refresh-btn" onclick="fetchLiveSixUniNews(false)" class="px-3.5 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>立即联网更新动态</span>
+            </button>
+          </div>
+        </div>
+        <div id="majors-live-feed" class="text-xs leading-relaxed aq-subpanel rounded-xl p-4 space-y-2"></div>
+      </div>
+
+      <!-- 面向 2035 研究生毕业的未来高薪潜伏赛道 vs 绝对避坑反例 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="aq-panel rounded-2xl p-4 border-emerald-500/25 space-y-2 text-xs">
+          <div class="font-bold text-emerald-500 text-sm">🚀 面向 2034–2035 研究生毕业：高薪潜伏赛道（含当前偏冷门但高壁垒方向）</div>
+          <ul class="space-y-1.5 text-slate-600 dark:text-slate-300 list-disc pl-4 leading-relaxed">
+            <li><strong>可控核聚变 / 核工程与智能电网电力电子</strong>（目前相对冷门）：AI 算力尽头是电力，清华核研院、中科大核学院、西交/浙大能源电力未来 10 年人才极度紧缺。</li>
+            <li><strong>集成电路设计 / 国产 EDA / 先进封装与半导体装备</strong>：硬科技卡脖子核心，读研后进华为海思/国产 GPU/芯片巨头起薪稳居第一梯队。</li>
+            <li><strong>具身智能 / 机器人运动控制 / 脑机接口</strong>：纯屏幕软件岗渐趋饱和，软硬结合物理控制（清华/上交/浙大/哈工大）才刚起步。</li>
+            <li><strong>AI for Science（计算生物/AI制药、计算材料、量子计算工程）</strong>：用 AI 加速分子与材料研发，北大/复旦/中科大科研与高薪药企双通道。</li>
+          </ul>
+        </div>
+        <div class="aq-panel rounded-2xl p-4 border-rose-500/25 space-y-2 text-xs">
+          <div class="font-bold text-rose-500 text-sm">⚠️ 张雪峰式绝对避坑反例（切忌为名校头衔被调剂进夕阳坑）</div>
+          <ul class="space-y-1.5 text-slate-600 dark:text-slate-300 list-disc pl-4 leading-relaxed">
+            <li><strong>房地产 / 传统土木工程 / 传统建筑学</strong>：周期已彻底见顶，哪怕名校头衔也很难逆转行业萎缩。</li>
+            <li><strong>无硬核数理壁垒的普通经管 / 传统财会 / 初级翻译</strong>：未来 8 年正是被 AI 自动化替代最剧烈的重灾区。</li>
+            <li><strong>纯传统生化环材“天坑”非计算方向</strong>：如果报材料/生物，务必锚定<strong>半导体材料/光刻胶/计算生物/AI制药</strong>等交叉高薪方向，避开传统重化工实验员路线。</li>
+          </ul>
+        </div>
+      </div>
+
+            <!-- 双维度交互筛选栏（完全对齐截图） -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="space-y-2">
           <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">按你感兴趣的方向筛选 C9 王牌</div>
@@ -1024,7 +1129,8 @@
         <div class="space-y-2">
           <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">按考分梯队筛选平替院校</div>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" data-mtier="all" onclick="setMajorTierFilter('all')" class="mtier-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">全部院校 (C9九校+芯片王牌)</button>
+            <button type="button" data-mtier="top6" onclick="setMajorTierFilter('top6')" class="mtier-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">⭐ 重点六校 (清北复交科浙)</button>
+            <button type="button" data-mtier="all" onclick="setMajorTierFilter('all')" class="mtier-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">全部院校 (12校)</button>
             <button type="button" data-mtier="t1" onclick="setMajorTierFilter('t1')" class="mtier-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">第一档：清北冲刺</button>
             <button type="button" data-mtier="t2" onclick="setMajorTierFilter('t2')" class="mtier-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">第二档：华东五校</button>
             <button type="button" data-mtier="t3" onclick="setMajorTierFilter('t3')" class="mtier-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">第三档：C9高性价比工科</button>
@@ -1105,7 +1211,7 @@
             <h3 class="text-sm font-bold">后续自动更新与数据持久化中心</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400">支持配置你的 GitHub Raw JSON 远程更新源一键同步新题库/模型榜，同时支持全量 JSON 备份与桌面 PWA 部署</p>
           </div>
-          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v7.0.0 · 2026.12.05</span>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v8.0.0 · 2026.12.05</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="md:col-span-2">
@@ -1156,7 +1262,7 @@
 
 <script>
 // ===================== 1. 核心持久化状态 =====================
-const STORAGE_KEY = 'aetherquant_scholar_os_v6';
+const STORAGE_KEY = 'aetherquant_scholar_os_v8';
 const THU_LINE = 689;
 const HUA5_LINE = 660;
 const THU_TARGETS = { cn: 132, math: 144, en: 142, phy: 95, chem: 90, bio: 86 };
@@ -1170,7 +1276,10 @@ const DEFAULT_STATE = {
   majorTrack: 'chip',
   c9TierFilter: 'all',
   majorDirFilter: 'all',
-  majorTierFilter: 'all',
+  majorTierFilter: 'top6',
+  autoCheckNews: true,
+  selectedExamId: '',
+  liveMajorNews: null,
   majorBookmarks: ['thu', 'pku', 'fudan'],
   aqLibTab: 'math',
   activeAqPageId: '',
@@ -1186,55 +1295,9 @@ const DEFAULT_STATE = {
     solver: 'Gemini 4 Neon',
     anim: 'Gemini 4 Neon'
   },
-  exams: [
-    { id: 'ex1', name: '高一期末统考', date: '2026-07-05', cn: 115, math: 126, en: 128, phy: 81, chem: 82, bio: 80 },
-    { id: 'ex2', name: '高二上开学摸底', date: '2026-09-08', cn: 118, math: 131, en: 130, phy: 84, chem: 83, bio: 83 },
-    { id: 'ex3', name: '高二上10月江西名校联考', date: '2026-10-18', cn: 119, math: 134, en: 133, phy: 86, chem: 84, bio: 85 },
-    { id: 'ex4', name: '高二上11月期中联考', date: '2026-11-20', cn: 120, math: 135, en: 135, phy: 87, chem: 85, bio: 84 }
-  ],
+  exams: [],
   diagScores: { cn: 120, math: 135, en: 135, phy: 87, chem: 85, bio: 84 },
-  mistakes: [
-    {
-      id: 'm1', subject: '数学', topic: '解析几何·椭圆极点极线', status: 'red', selectedForPaper: true,
-      question: '已知椭圆 $C:\\frac{x^2}{4}+\\frac{y^2}{3}=1$ 的右焦点为 $F$，过 $F$ 的动直线交椭圆于 $A,B$ 两点，过 $A,B$ 分别作椭圆切线交于点 $P$，求证：点 $P$ 恒在定直线 $x=4$ 上。',
-      cause: '硬联立韦达定理计算量失控，漏写切点弦统一方程 $\\frac{x_0 x}{4}+\\frac{y_0 y}{3}=1$，导致考场超时。',
-      variant: '【2022 新高考Ⅰ卷压轴变式】过定点 $T(4,0)$ 作椭圆切线切于 $A,B$，求证切点弦 $AB$ 恒过右焦点 $F(1,0)$。',
-      bridge: '【清北强基桥接】射影几何极点极线对偶定理：焦点 $F(c,0)$ 对应的极线即准线 $x=\\frac{a^2}{c}$。',
-      photo: ''
-    },
-    {
-      id: 'm2', subject: '物理', topic: '电磁复合场·磁聚焦临界圆', status: 'red', selectedForPaper: true,
-      question: '半径为 $R$ 的圆形匀强磁场磁感应强度为 $B$，一群质量为 $m$、电荷量为 $q$ 的粒子以相同速率 $v_0=\\frac{qBR}{m}$ 从边缘点 $M$ 沿不同方向射入，求粒子射出后的方向特征。',
-      cause: '忽略轨迹半径 $r=R$ 的核心几何条件，未构造菱形 $O_1 M O_2 P$，陷入繁琐三角讨论。',
-      variant: '【2024 江西物理卷压轴变式】将粒子速率改为 $v_0=\\frac{\\sqrt{3}qBR}{m}$，求磁场中最长运动时间与出射弧长。',
-      bridge: '【物理竞赛桥接】磁聚焦与磁发散互逆原理：当 $r=R$ 时，所有出射速度均垂直于 $O_1 M$ 平行射出。',
-      photo: ''
-    },
-    {
-      id: 'm3', subject: '数学', topic: '导数压轴·指对同构放缩', status: 'red', selectedForPaper: true,
-      question: '若对任意 $x>0$，不等式 $ae^x - x - \\ln x - 1 \\ge 0$ 恒成立，求实数 $a$ 的最小值。',
-      cause: '直接求导陷入超越方程隐零点讨论，未识别 $x+\\ln x = \\ln(xe^x)$ 的同构结构。',
-      variant: '【2023 全国乙卷变式】证明当 $x>0$ 时，$e^x + \\ln x > 2x - \\frac{1}{x}$ 并求切线放缩临界点。',
-      bridge: '【强基凸优化视角】利用 $e^t \\ge t+1$ 与单调函数 $f(t)=e^t+t$ 的保序性一步转化。',
-      photo: ''
-    },
-    {
-      id: 'm4', subject: '物理', topic: '力学综合·板块临界滑移', status: 'yellow', selectedForPaper: false,
-      question: '质量 $M=2\\text{kg}$ 木板置于光滑水平面，其上放质量 $m=1\\text{kg}$ 物块，$\\mu=0.2$，对物块施水平拉力 $F$，求相对滑动临界拉力 $F_c$。',
-      cause: '误将临界加速度当作 $\\mu g$，忽略拉力作用在物块上，木板最大加速度仅为 $a_M=\\frac{\\mu mg}{M}=1\\text{m/s}^2$。',
-      variant: '【名校联考变式】若地面动摩擦因数 $\\mu_2=0.05$，重新求临界拉力并绘制 $v-t$ 图像。',
-      bridge: '【高阶力学】非惯性参考系引入惯性力 $-ma_M$，一步判定相对滑动与摩擦生热 $Q=f\\Delta s$。',
-      photo: ''
-    },
-    {
-      id: 'm5', subject: '化学', topic: '化学平衡·压强平衡常数 Kp', status: 'green', selectedForPaper: false,
-      question: '恒温恒压容器中投入 $1\\text{mol } N_2$ 与 $3\\text{mol } H_2$，总压 $p_0$，$N_2$ 转化率 $40\\%$，求 $K_p$。',
-      cause: '算分压时总物质的量漏算未转化反应物，已用三段式+摩尔分数模板彻底攻克。',
-      variant: '【2024 江西化学适应卷】恒温恒容改恒温恒压后，平衡移动方向与 $K_p$ 是否变化？',
-      bridge: '【强基热力学】从 $\\Delta G^\\ominus = -RT\\ln K^\\ominus$ 理解 $K_p$ 仅取决于温度。',
-      photo: ''
-    }
-  ],
+  mistakes: [],
   todos: [
     { id: 't1', text: '清零 2 道物理磁聚焦红灯错题', done: false },
     { id: 't2', text: '在 AetherQuant 演练椭圆极点极线四维解法', done: true },
@@ -1273,6 +1336,19 @@ function loadState() {
         engines: Object.assign({}, DEFAULT_STATE.engines, p.engines || {})
       });
     }
+    // Migrate API key, engines, and saved animations from v6 without carrying over old dummy exams/mistakes
+    const oldRaw = localStorage.getItem('aetherquant_scholar_os_v6');
+    if (oldRaw) {
+      const oldP = JSON.parse(oldRaw);
+      return Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), {
+        theme: oldP.theme || 'dark',
+        apiConfig: Object.assign({}, DEFAULT_STATE.apiConfig, oldP.apiConfig || {}),
+        engines: Object.assign({}, DEFAULT_STATE.engines, oldP.engines || {}),
+        aqLibrary: Array.isArray(oldP.aqLibrary) ? oldP.aqLibrary : [],
+        majorBookmarks: Array.isArray(oldP.majorBookmarks) ? oldP.majorBookmarks : DEFAULT_STATE.majorBookmarks,
+        todos: Array.isArray(oldP.todos) ? oldP.todos : DEFAULT_STATE.todos
+      });
+    }
   } catch (e) {}
   return JSON.parse(JSON.stringify(DEFAULT_STATE));
 }
@@ -1307,7 +1383,7 @@ function renderMathIn(el) {
 }
 function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
 function getExamTotal(ex) { return Number(ex.cn) + Number(ex.math) + Number(ex.en) + Number(ex.phy) + Number(ex.chem) + Number(ex.bio); }
-function getLatestExam() { return appState.exams[appState.exams.length - 1] || DEFAULT_STATE.exams[0]; }
+function getLatestExam() { return appState.exams.length ? appState.exams[appState.exams.length - 1] : null; }
 function destroyChart(k) { if (chartInstances[k]) { chartInstances[k].destroy(); delete chartInstances[k]; } }
 
 // ===================== 2. 主题与独立板块切换 =====================
@@ -1372,63 +1448,228 @@ function switchGrowthTab(tab) {
 
 function toggleExamForm() { document.getElementById('exam-form').classList.toggle('hidden'); }
 
+function estimateJiangxiRank(score) {
+  if (score >= 695) return 25;
+  if (score >= 689) return 75;
+  if (score >= 680) return 190;
+  if (score >= 670) return 420;
+  if (score >= 660) return 850;
+  if (score >= 650) return 1450;
+  if (score >= 640) return 2200;
+  if (score >= 630) return 3100;
+  if (score >= 617) return 4400;
+  if (score >= 600) return 8900;
+  return Math.round(9000 + (600 - score) * 320);
+}
+
+function getExamRawTotal(ex) {
+  const cRaw = ex.chemRaw != null && ex.chemRaw !== '' ? Number(ex.chemRaw) : Number(ex.chem);
+  const bRaw = ex.bioRaw != null && ex.bioRaw !== '' ? Number(ex.bioRaw) : Number(ex.bio);
+  return Number(ex.cn) + Number(ex.math) + Number(ex.en) + Number(ex.phy) + cRaw + bRaw;
+}
+
 function addExamRecord(e) {
   e.preventDefault();
+  const cn = Number(document.getElementById('ex-cn').value);
+  const math = Number(document.getElementById('ex-math').value);
+  const en = Number(document.getElementById('ex-en').value);
+  const phy = Number(document.getElementById('ex-phy').value);
+  const chem = Number(document.getElementById('ex-chem').value);
+  const bio = Number(document.getElementById('ex-bio').value);
+  const chemRawVal = document.getElementById('ex-chem-raw').value;
+  const bioRawVal = document.getElementById('ex-bio-raw').value;
+  const tot = cn + math + en + phy + chem + bio;
+  const provRankInput = document.getElementById('ex-prov-rank').value;
+  const provRank = provRankInput ? Number(provRankInput) : estimateJiangxiRank(tot);
+
   const rec = {
     id: 'ex_' + Date.now(),
     name: document.getElementById('ex-name').value.trim(),
     date: document.getElementById('ex-date').value,
-    cn: Number(document.getElementById('ex-cn').value),
-    math: Number(document.getElementById('ex-math').value),
-    en: Number(document.getElementById('ex-en').value),
-    phy: Number(document.getElementById('ex-phy').value),
-    chem: Number(document.getElementById('ex-chem').value),
-    bio: Number(document.getElementById('ex-bio').value)
+    schoolRank: document.getElementById('ex-school-rank').value.trim() || '未填',
+    cn, math, en, phy, chem, bio,
+    chemRaw: chemRawVal !== '' ? Number(chemRawVal) : null,
+    bioRaw: bioRawVal !== '' ? Number(bioRawVal) : null,
+    provRank
   };
   appState.exams.push(rec);
-  appState.diagScores = { cn: rec.cn, math: rec.math, en: rec.en, phy: rec.phy, chem: rec.chem, bio: rec.bio };
+  appState.selectedExamId = rec.id;
+  appState.diagScores = { cn, math, en, phy, chem, bio };
   saveState();
+  document.getElementById('exam-form').reset();
   toggleExamForm();
   renderExamTable();
   renderGrowthCharts();
   updateGlobalKpis();
-  showToast(`已录入「${rec.name}」，总分 ${getExamTotal(rec)} 分`, 'success');
+  showToast(`已保存「${rec.name}」（赋分总分 ${tot}，省预估位次约 ${provRank} 名）`, 'success');
 }
 
 function deleteExamRecord(id) {
-  if (appState.exams.length <= 1) { showToast('至少保留 1 条考试记录', 'warn'); return; }
   appState.exams = appState.exams.filter(x => x.id !== id);
+  if (appState.selectedExamId === id) appState.selectedExamId = appState.exams.length ? appState.exams[appState.exams.length - 1].id : '';
   saveState();
   renderExamTable();
   renderGrowthCharts();
   updateGlobalKpis();
+  showToast('已删除该次考试记录', 'info');
+}
+
+function selectExamForMentor(id) {
+  appState.selectedExamId = id;
+  saveState();
+  renderExamTable();
+  renderExamCareerMentor();
+}
+
+function getSelectedExam() {
+  if (!appState.exams.length) return null;
+  return appState.exams.find(x => x.id === appState.selectedExamId) || appState.exams[appState.exams.length - 1];
+}
+
+function getJiangxiTierMatch(score, rank) {
+  if (rank <= 60 || score >= 692) return {
+    tier: '清北热门王牌专业冲刺段（姚班/图灵/信班/集成电路）',
+    schools: '稳冲：清华大学（计算机/通班/集成电路）、北京大学（图灵/信班/智能学院）',
+    strategy: '裸分与强基计划双保险，重点打磨数学/物理压轴满贯与强基校测，高二下可同步关注中科大少创班练手。'
+  };
+  if (rank <= 150 || score >= 682) return {
+    tier: '清北压线 / 复交核心王牌稳录段',
+    schools: '冲刺：清北裸分+强基；稳录：复旦微电子/计算智能、上交ACM/IEEE试点班、中科大少创/计算机',
+    strategy: '切忌为了清北名头去冷门专业调剂！若裸分够不到清北热门组，优先走清北强基或直接拿复旦微电子/上交电院王牌班。'
+  };
+  if (rank <= 600 || score >= 665) return {
+    tier: '复旦/上交/中科大/浙大（华五王牌核心段）',
+    schools: '冲刺：复旦微电子、上交电院；稳录：中科大计算机/微电子/核聚变、浙大计算机/图灵/控制',
+    strategy: '距清北热门线约差 15–28 分，高二高三每科扣出 3–5 分压轴题完全有机会翻盘冲清北；保底华五王牌芯片/AI/电力方向就业一样顶配。'
+  };
+  if (rank <= 1800 || score >= 645) return {
+    tier: '浙大/中科大/南大/东南/哈工大(深圳) 冲稳段',
+    schools: '冲刺：浙大工科/南大AI与集成电路；稳录：东南大学EDA集成电路、哈工大(深圳)计算机/具身智能、北航空天芯片',
+    strategy: '紧盯数理压轴母题清零（单科提分效率最高），先冲进全省前 500 站稳华五，再向清北发起总攻。'
+  };
+  if (rank <= 4800 || score >= 615) return {
+    tier: 'C9高性价比工科（西交/哈工大）与两电一邮王牌段',
+    schools: '冲刺：西安交大钱学森/微电子、哈工大计算机、成电(985)；稳录：西电集成电路(全国A+第一)、华科光电/存储',
+    strategy: '高二阶段还有整整 1.5 年提分红利期！把基础和中档题失分压缩到零，每提 15 分就能跨跃一个大院校梯队。'
+  };
+  return {
+    tier: '强基筑底与中档提速爆发段',
+    schools: '当前位次参考：省内重点211及行业特色工科；每提 20–30 分即可跃升至两电一邮与 C9 门槛',
+    strategy: '优先死磕数学/物理中档题与赋分学科（化学/生物）拉高赋分红利，把红灯错题库清零是提分最快路径。'
+  };
+}
+
+function renderExamCareerMentor() {
+  const ex = getSelectedExam();
+  const card = document.getElementById('exam-career-mentor-card');
+  if (!ex) { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  const tot = getExamTotal(ex);
+  const rawTot = getExamRawTotal(ex);
+  const rank = ex.provRank || estimateJiangxiRank(tot);
+  const gapHot = Math.max(0, 692 - tot);
+  const match = getJiangxiTierMatch(tot, rank);
+  const fufenDelta = tot - rawTot;
+
+  document.getElementById('mentor-exam-title').textContent = `【${ex.name}】赋分 ${tot} 分（原始 ${rawTot} 分，赋分${fufenDelta >= 0 ? '+' + fufenDelta : fufenDelta}） · 省预估第 ${rank} 名`;
+  document.getElementById('mentor-instant-grid').innerHTML = `
+    <div class="p-3.5 rounded-xl aq-subpanel space-y-1.5">
+      <div class="font-bold text-rose-500">① 距清北热门专业差距</div>
+      <p>清北热门专业（姚班/图灵/AI/集成电路）江西物理类参考约 <strong>692+ 分 / 全省前 50 名</strong>。</p>
+      <p>本次距清北热门线差 <strong class="text-rose-500 font-mono">${gapHot} 分</strong>，位次需前进约 <strong class="font-mono">${Math.max(0, rank - 50)} 名</strong>。</p>
+    </div>
+    <div class="p-3.5 rounded-xl aq-subpanel space-y-1.5">
+      <div class="font-bold text-cyan-500">② 当前位次在江西可考院校</div>
+      <p class="font-semibold text-slate-900 dark:text-white">${match.tier}</p>
+      <p>${match.schools}</p>
+    </div>
+    <div class="p-3.5 rounded-xl aq-subpanel space-y-1.5">
+      <div class="font-bold text-emerald-500">③ 2035 高薪就业导向建议</div>
+      <p>${match.strategy}</p>
+      <p class="text-amber-500">避坑铁律：绝不为名校头衔调剂房地产/土木/无壁垒泛商科；优先锁定芯片/EDA、具身智能、可控核聚变/能源电力、AI制药。</p>
+    </div>
+  `;
+}
+
+async function runAiExamCareerDiagnosis() {
+  const ex = getSelectedExam();
+  if (!ex) return;
+  const key = (appState.apiConfig.apiKey || '').trim();
+  if (!key) { showToast('请先在「API与更新」配置 API Key', 'warn'); switchModule('system'); return; }
+  const out = document.getElementById('mentor-ai-output');
+  const btn = document.getElementById('mentor-ai-btn');
+  out.classList.remove('hidden');
+  out.innerHTML = '<span class="text-cyan-500">⏳ 正在按张雪峰式就业视角深度剖析本次成绩、赋分得失与清北复交科浙报考策略...</span>';
+  btn.disabled = true;
+
+  const tot = getExamTotal(ex);
+  const rawTot = getExamRawTotal(ex);
+  const prompt = `我是江西省高二物理类（2028届）考生，刚考完【${ex.name}】：
+- 语文 ${ex.cn}/150、数学 ${ex.math}/150、英语 ${ex.en}/150、物理 ${ex.phy}/100
+- 化学：赋分前 ${ex.chemRaw ?? '未填'} → 赋分后 ${ex.chem}
+- 生物：赋分前 ${ex.bioRaw ?? '未填'} → 赋分后 ${ex.bio}
+- 赋分总分 ${tot}（原始分 ${rawTot}），校/联考排名：${ex.schoolRank}，折算江西省物理类预估位次：约第 ${ex.provRank} 名。
+
+请严格按以下 4 点给出接地气、不讨好、纯就业导向的深度指导：
+1. 距清华大学、北京大学热门专业（AI/集成电路/计算机）还差多少分与哪些单科突破口（含赋分策略分析）；
+2. 按我现在这个位次，在江西目前能稳上和冲刺哪些大学；
+3. 结合我特别关注的【清华、北大、复旦、上交、中科大、浙大】六校，以「2034–2035年研究生毕业后依然高薪」为唯一标准，推荐 3 个现在可能偏冷门但未来高壁垒高薪的专业方向，并点名需要避开的“毕业即失业”反例；
+4. 下一场考试前最具体的单科提分执行方案。`;
+
+  try {
+    await callCloudModelStream({
+      modelLabel: appState.engines.solver,
+      systemPrompt: '你是兼具清北竞赛提分经验与张雪峰式务实就业眼光的江西高考志愿与学业导师，说话直接犀利、一切以研究生毕业后的真实高薪就业壁垒为导向。',
+      userText: prompt,
+      imageDataUrl: '',
+      onChunk: (acc) => { out.innerHTML = formatRichMarkdown(acc); renderMathIn(out); }
+    });
+    showToast('本次成绩深度报考指导已生成', 'success');
+  } catch (err) {
+    out.innerHTML = `<span class="text-rose-500">❌ AI 点评失败：${escapeHtml(err.message)}</span>`;
+  }
+  btn.disabled = false;
 }
 
 function renderExamTable() {
-  document.getElementById('exam-table-body').innerHTML = appState.exams.map(ex => `
-    <tr>
-      <td class="py-2.5 pr-3 font-semibold">${escapeHtml(ex.name)}</td>
-      <td class="py-2.5 px-2 text-slate-400">${escapeHtml(ex.date)}</td>
-      <td class="py-2.5 px-2">${ex.cn}</td>
-      <td class="py-2.5 px-2 font-semibold text-cyan-500">${ex.math}</td>
-      <td class="py-2.5 px-2">${ex.en}</td>
-      <td class="py-2.5 px-2 font-semibold text-indigo-400">${ex.phy}</td>
-      <td class="py-2.5 px-2">${ex.chem}</td>
-      <td class="py-2.5 px-2">${ex.bio}</td>
-      <td class="py-2.5 px-2 font-extrabold">${getExamTotal(ex)}</td>
-      <td class="py-2.5 pl-2 text-right"><button type="button" onclick="deleteExamRecord('${ex.id}')" class="text-rose-500 hover:underline">删除</button></td>
-    </tr>
-  `).join('');
+  const empty = document.getElementById('exam-empty-banner');
+  const charts = document.getElementById('exam-charts-grid');
+  const tblCard = document.getElementById('exam-table-card');
+  const has = appState.exams.length > 0;
+  if (empty) empty.classList.toggle('hidden', has);
+  if (charts) charts.classList.toggle('hidden', !has);
+  if (tblCard) tblCard.classList.toggle('hidden', !has);
+  renderExamCareerMentor();
+  if (!has) return;
+
+  const sel = getSelectedExam();
+  document.getElementById('exam-table-body').innerHTML = appState.exams.map(ex => {
+    const isSel = sel && sel.id === ex.id;
+    return `
+      <tr onclick="selectExamForMentor('${ex.id}')" class="cursor-pointer transition ${isSel ? 'bg-cyan-500/10' : 'hover:bg-slate-50 dark:hover:bg-slate-900/50'}">
+        <td class="py-2.5 pr-3 font-semibold">${escapeHtml(ex.name)} ${isSel ? '<span class="text-[10px] text-cyan-500 font-mono">[当前]</span>' : ''}</td>
+        <td class="py-2.5 px-2 text-slate-400">${escapeHtml(ex.date)}</td>
+        <td class="py-2.5 px-2">${ex.cn} / <strong class="text-cyan-500">${ex.math}</strong> / ${ex.en}</td>
+        <td class="py-2.5 px-2 font-semibold text-indigo-400">${ex.phy}</td>
+        <td class="py-2.5 px-2">${ex.chemRaw != null ? ex.chemRaw + '→' : ''}<strong>${ex.chem}</strong></td>
+        <td class="py-2.5 px-2">${ex.bioRaw != null ? ex.bioRaw + '→' : ''}<strong>${ex.bio}</strong></td>
+        <td class="py-2.5 px-2 font-extrabold">${getExamTotal(ex)}</td>
+        <td class="py-2.5 px-2 font-mono text-emerald-500">约${ex.provRank || estimateJiangxiRank(getExamTotal(ex))}名</td>
+        <td class="py-2.5 pl-2 text-right"><button type="button" onclick="event.stopPropagation(); deleteExamRecord('${ex.id}')" class="text-rose-500 hover:underline">删除</button></td>
+      </tr>
+    `;
+  }).join('');
 }
 
 function renderGrowthCharts() {
-  if (typeof Chart === 'undefined') return;
+  if (typeof Chart === 'undefined' || !appState.exams.length) return;
   const dark = appState.theme === 'dark';
   const grid = dark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.22)';
   const txt = dark ? '#94a3b8' : '#475569';
-  const labels = appState.exams.map(e => e.name.replace(/^高[一二三][上下]?/, ''));
+  const labels = appState.exams.map(e => e.name.slice(0, 10));
   const totals = appState.exams.map(getExamTotal);
-  const latest = getLatestExam();
+  const rawTotals = appState.exams.map(getExamRawTotal);
+  const latest = getSelectedExam() || getLatestExam();
 
   destroyChart('total');
   chartInstances.total = new Chart(document.getElementById('chart-total-trend'), {
@@ -1436,32 +1677,33 @@ function renderGrowthCharts() {
     data: {
       labels,
       datasets: [
-        { label: '我的总分', data: totals, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.14)', fill: true, tension: 0.3, borderWidth: 2.8, pointRadius: 4 },
-        { label: '江西清北线 (689)', data: labels.map(() => THU_LINE), borderColor: '#f43f5e', borderDash: [6, 4], borderWidth: 1.6, pointRadius: 0 },
-        { label: '华五顶流线 (660)', data: labels.map(() => HUA5_LINE), borderColor: '#a78bfa', borderDash: [4, 4], borderWidth: 1.5, pointRadius: 0 }
+        { label: '赋分后总分', data: totals, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.14)', fill: true, tension: 0.3, borderWidth: 2.8, pointRadius: 4 },
+        { label: '赋分前原始分', data: rawTotals, borderColor: '#f59e0b', borderDash: [3, 3], tension: 0.3, borderWidth: 1.8, pointRadius: 3 },
+        { label: '清北热门线 (692)', data: labels.map(() => 692), borderColor: '#f43f5e', borderDash: [6, 4], borderWidth: 1.6, pointRadius: 0 },
+        { label: '华五核心线 (668)', data: labels.map(() => 668), borderColor: '#a78bfa', borderDash: [4, 4], borderWidth: 1.5, pointRadius: 0 }
       ]
     },
-    options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 580, max: 710, grid: { color: grid }, ticks: { color: txt } }, x: { grid: { display: false }, ticks: { color: txt } } }, plugins: { legend: { labels: { color: txt, boxWidth: 11, font: { size: 11 } } } } }
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { suggestedMin: 560, suggestedMax: 710, grid: { color: grid }, ticks: { color: txt } }, x: { grid: { display: false }, ticks: { color: txt } } }, plugins: { legend: { labels: { color: txt, boxWidth: 11, font: { size: 11 } } } } }
   });
 
   destroyChart('radar');
   chartInstances.radar = new Chart(document.getElementById('chart-subject-radar'), {
     type: 'radar',
     data: {
-      labels: ['语文', '数学', '英语', '物理', '化学', '生物'],
+      labels: ['语文', '数学', '英语', '物理', '化学(赋)', '生物(赋)'],
       datasets: [
         { label: '个人得分率(%)', data: [latest.cn/1.5, latest.math/1.5, latest.en/1.5, latest.phy, latest.chem, latest.bio].map(v => +v.toFixed(1)), borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.2)', borderWidth: 2 },
-        { label: '清北均线(%)', data: [THU_TARGETS.cn/1.5, THU_TARGETS.math/1.5, THU_TARGETS.en/1.5, THU_TARGETS.phy, THU_TARGETS.chem, THU_TARGETS.bio].map(v => +v.toFixed(1)), borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.08)', borderDash: [4, 3], borderWidth: 2 }
+        { label: '清北热门基准(%)', data: [133/1.5, 145/1.5, 142/1.5, 96, 92, 90].map(v => +v.toFixed(1)), borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.08)', borderDash: [4, 3], borderWidth: 2 }
       ]
     },
-    options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 65, max: 100, grid: { color: grid }, angleLines: { color: grid }, pointLabels: { color: txt }, ticks: { display: false } } }, plugins: { legend: { labels: { color: txt, boxWidth: 11, font: { size: 11 } } } } }
+    options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 60, max: 100, grid: { color: grid }, angleLines: { color: grid }, pointLabels: { color: txt }, ticks: { display: false } } }, plugins: { legend: { labels: { color: txt, boxWidth: 11, font: { size: 11 } } } } }
   });
 
   destroyChart('gap');
-  const gaps = [THU_TARGETS.cn-latest.cn, THU_TARGETS.math-latest.math, THU_TARGETS.en-latest.en, THU_TARGETS.phy-latest.phy, THU_TARGETS.chem-latest.chem, THU_TARGETS.bio-latest.bio];
+  const gaps = [133-latest.cn, 145-latest.math, 142-latest.en, 96-latest.phy, 92-latest.chem, 90-latest.bio];
   chartInstances.gap = new Chart(document.getElementById('chart-gap-bar'), {
     type: 'bar',
-    data: { labels: ['语文', '数学', '英语', '物理', '化学', '生物'], datasets: [{ label: '距清北单科目标差(分)', data: gaps, backgroundColor: gaps.map(g => g > 8 ? '#f43f5e' : g > 3 ? '#f59e0b' : '#10b981'), borderRadius: 6 }] },
+    data: { labels: ['语文', '数学', '英语', '物理', '化学', '生物'], datasets: [{ label: '距清北热门单科目标差(分)', data: gaps, backgroundColor: gaps.map(g => g > 8 ? '#f43f5e' : g > 3 ? '#f59e0b' : '#10b981'), borderRadius: 6 }] },
     options: { responsive: true, maintainAspectRatio: false, scales: { y: { grid: { color: grid }, ticks: { color: txt } }, x: { grid: { display: false }, ticks: { color: txt } } }, plugins: { legend: { display: false } } }
   });
 
@@ -1470,13 +1712,13 @@ function renderGrowthCharts() {
     type: 'line',
     data: {
       labels,
-      datasets: [
-        { label: '数学(折百)', data: appState.exams.map(e => +(e.math/1.5).toFixed(1)), borderColor: '#38bdf8', tension: 0.3, borderWidth: 2.4 },
-        { label: '物理(满分100)', data: appState.exams.map(e => e.phy), borderColor: '#818cf8', tension: 0.3, borderWidth: 2.4 },
-        { label: '英语(折百)', data: appState.exams.map(e => +(e.en/1.5).toFixed(1)), borderColor: '#10b981', tension: 0.3, borderWidth: 2.4 }
-      ]
+      datasets: [{
+        label: '江西物理类预估位次（越靠上越强）',
+        data: appState.exams.map(e => e.provRank || estimateJiangxiRank(getExamTotal(e))),
+        borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.14)', fill: true, tension: 0.3, borderWidth: 2.5, pointRadius: 4
+      }]
     },
-    options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 70, max: 100, grid: { color: grid }, ticks: { color: txt } }, x: { grid: { display: false }, ticks: { color: txt } } }, plugins: { legend: { labels: { color: txt, boxWidth: 11, font: { size: 11 } } } } }
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { reverse: true, min: 1, grid: { color: grid }, ticks: { color: txt } }, x: { grid: { display: false }, ticks: { color: txt } } }, plugins: { legend: { labels: { color: txt, boxWidth: 11, font: { size: 11 } } } } }
   });
 }
 
@@ -1517,7 +1759,7 @@ function renderDiagnostics() {
 
 function updateDiagScore(k, v) { appState.diagScores[k] = Number(v); saveState(); renderDiagnostics(); }
 function syncDiagFromLatestExam() {
-  const ex = getLatestExam();
+  const ex = getLatestExam(); if (!ex) { showToast("请先录入一次真实考试成绩", "warn"); return; }
   appState.diagScores = { cn: ex.cn, math: ex.math, en: ex.en, phy: ex.phy, chem: ex.chem, bio: ex.bio };
   saveState(); renderDiagnostics(); showToast('已同步最新联考六科分数', 'success');
 }
@@ -1677,12 +1919,127 @@ function previewMistakeLatex() {
   el.innerHTML = escapeHtml(document.getElementById('m-question').value || '在左侧输入含 `$...$` 的题干后，此处实时呈现排版效果...');
   renderMathIn(el);
 }
-function handleMistakePhoto(e) {
-  const f = e.target.files && e.target.files[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = () => { mistakePhotoData = r.result; const i = document.getElementById('m-photo-preview'); i.src = mistakePhotoData; i.classList.remove('hidden'); };
-  r.readAsDataURL(f);
+let mistakeBatchQueue = [];
+
+function compressImageFile(file) {
+  return new Promise((resolve) => {
+    const r = new FileReader();
+    r.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 1280;
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          const sc = maxDim / Math.max(w, h);
+          w = Math.round(w * sc); h = Math.round(h * sc);
+        }
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+async function handleMistakeBatchFiles(e) {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  for (const f of files) {
+    const dataUrl = await compressImageFile(f);
+    mistakeBatchQueue.push({ id: 'bf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: f.name, dataUrl });
+  }
+  e.target.value = '';
+  renderMistakeBatchThumbs();
+  showToast(`已载入 ${mistakeBatchQueue.length} 张照片，点击「⚡ 批量识图转纯文本入库」即可自动建库`, 'success');
+}
+
+function removeBatchThumb(id) {
+  mistakeBatchQueue = mistakeBatchQueue.filter(x => x.id !== id);
+  renderMistakeBatchThumbs();
+}
+
+function renderMistakeBatchThumbs() {
+  const box = document.getElementById('m-batch-thumbs');
+  if (!box) return;
+  if (!mistakeBatchQueue.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+  box.classList.remove('hidden');
+  box.innerHTML = mistakeBatchQueue.map((item, idx) => `
+    <div class="relative w-20 h-20 rounded-xl overflow-hidden border border-cyan-400/40 bg-slate-950">
+      <img src="${item.dataUrl}" alt="待识别${idx+1}" class="w-full h-full object-cover" />
+      <button type="button" onclick="removeBatchThumb('${item.id}')" class="absolute top-0.5 right-0.5 bg-slate-950/85 text-white rounded-full w-4 h-4 text-[10px] leading-none">×</button>
+      <span class="absolute bottom-0 inset-x-0 bg-slate-950/75 text-[9px] text-center text-cyan-300 font-mono">图 ${idx+1}</span>
+    </div>
+  `).join('');
+}
+
+async function runBatchPhotoToMistakes() {
+  if (!mistakeBatchQueue.length) { showToast('请先选择至少 1 张错题照片', 'warn'); return; }
+  const key = (appState.apiConfig.apiKey || '').trim();
+  if (!key) { showToast('请先在「API与更新」配置 API Key', 'warn'); switchModule('system'); return; }
+
+  const btn = document.getElementById('m-batch-run-btn');
+  const st = document.getElementById('m-batch-status');
+  btn.disabled = true;
+  st.classList.remove('hidden');
+  let added = 0;
+
+  const ocrSys = `你是清北高考教研员。请把照片中的每一道错题完整转录为【纯文本 + 规范 LaTeX 公式（行内 $...$）】，绝不要省略原题条件，并严格只输出一个 JSON 数组（不要加多余解释），格式如下：
+[
+  {
+    "subject": "数学或物理或化学或生物",
+    "topic": "精准章节专题名",
+    "question": "完整原题纯文本（所有数学物理符号用 $...$ 规范写出）",
+    "cause": "针对图片中手写错误或该题高频坑点的深度错因分析",
+    "variant": "一道高度同源的近10年高考真题或名校模考变式题（纯文本+LaTeX）",
+    "bridge": "清北强基计划/学科竞赛升维桥接点拨"
+  }
+]`;
+
+  for (let i = 0; i < mistakeBatchQueue.length; i++) {
+    const item = mistakeBatchQueue[i];
+    st.textContent = `⏳ 正在由 ${appState.engines.solver} 识别第 ${i + 1} / ${mistakeBatchQueue.length} 张照片并转录为纯文本...`;
+    try {
+      const raw = await callCloudModelStream({
+        modelLabel: appState.engines.solver,
+        systemPrompt: ocrSys,
+        userText: '请把图片中的原题完整转录成纯文本与标准LaTeX，并输出JSON数组。',
+        imageDataUrl: item.dataUrl
+      });
+      const mJson = raw.match(/\[[\s\S]*\]/);
+      if (mJson) {
+        const arr = JSON.parse(mJson[0]);
+        arr.forEach(obj => {
+          appState.mistakes.unshift({
+            id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            subject: obj.subject || '数学',
+            status: 'red',
+            topic: obj.topic || '批量识图精研',
+            question: obj.question || '',
+            cause: obj.cause || '待补充错因',
+            variant: obj.variant || '',
+            bridge: obj.bridge || '',
+            photo: '', // Pure text only, no bulky photo stored!
+            selectedForPaper: true
+          });
+          added++;
+        });
+      }
+    } catch (err) {
+      st.textContent = `⚠️ 第 ${i + 1} 张识别出错：${err.message}`;
+    }
+  }
+
+  mistakeBatchQueue = [];
+  renderMistakeBatchThumbs();
+  saveState();
+  updateGlobalKpis();
+  btn.disabled = false;
+  st.textContent = `✅ 批量识图完成！已将 ${added} 道原题转为纯文本+LaTeX 并永久保存至「错题精研库」。`;
+  showToast(`成功转录并入库 ${added} 道纯文本错题！`, 'success');
+  if (added > 0) switchMistakeTab('bank');
 }
 function aiFillMistakeTemplate() {
   const t = document.getElementById('m-topic').value.trim() || '压轴专题';
@@ -1697,10 +2054,9 @@ function saveNewMistake(e) {
     id: 'm_' + Date.now(), subject: document.getElementById('m-subject').value, status: document.getElementById('m-status').value,
     topic: document.getElementById('m-topic').value.trim(), question: document.getElementById('m-question').value.trim(),
     cause: document.getElementById('m-cause').value.trim(), variant: document.getElementById('m-variant').value.trim(),
-    bridge: document.getElementById('m-bridge').value.trim(), photo: mistakePhotoData, selectedForPaper: true
+    bridge: document.getElementById('m-bridge').value.trim(), photo: '', selectedForPaper: true
   });
-  saveState(); document.getElementById('mistake-add-form').reset(); mistakePhotoData = '';
-  document.getElementById('m-photo-preview').classList.add('hidden');
+  saveState(); document.getElementById('mistake-add-form').reset(); 
   updateGlobalKpis(); switchMistakeTab('bank'); showToast('已入库至错题精研库', 'success');
 }
 
@@ -2873,8 +3229,10 @@ function renderMajorsHub() {
 
   const dir = appState.majorDirFilter || 'all';
   const tier = appState.majorTierFilter || 'all';
+  const top6Ids = ['thu', 'pku', 'fudan', 'sjtu', 'ustc', 'zju'];
   const rows = MAJORS_DB.filter(u => {
     if (dir !== 'all' && !u.dirs.includes(dir)) return false;
+    if (tier === 'top6') return top6Ids.includes(u.id);
     if (tier === 'fav') return favs.includes(u.id);
     if (tier !== 'all' && u.tier !== tier) return false;
     return true;
@@ -2927,7 +3285,93 @@ function renderMajorsHub() {
       </article>
     `;
   }).join('');
+  renderLiveMajorNewsBox();
   refreshIcons();
+}
+
+function toggleAutoNews() {
+  appState.autoCheckNews = document.getElementById('cfg-auto-news').checked;
+  saveState();
+  showToast(appState.autoCheckNews ? '已开启启动时自动更新清北复交科浙动态' : '已改为手动点击更新', 'info');
+}
+
+function renderLiveMajorNewsBox() {
+  const cb = document.getElementById('cfg-auto-news');
+  if (cb) cb.checked = appState.autoCheckNews !== false;
+  const feed = document.getElementById('majors-live-feed');
+  const ts = document.getElementById('majors-live-ts');
+  if (!feed) return;
+  if (appState.liveMajorNews && appState.liveMajorNews.text) {
+    ts.textContent = `上次实时同步：${appState.liveMajorNews.time}（来源：${appState.liveMajorNews.engine} · 已本地保存）`;
+    feed.innerHTML = formatRichMarkdown(appState.liveMajorNews.text);
+    renderMathIn(feed);
+  } else {
+    feed.innerHTML = `
+      <div class="font-semibold text-cyan-500">📌 点击右上角「立即联网更新动态」实时拉取 2026–2027 最新招生简章与高薪赛道信号</div>
+      <p class="text-slate-400">将自动通过你的 Gemini API（启用 Google Search 实时联网检索）汇总<strong>清华、北大、复旦、上交、中科大、浙大</strong>最新强基计划、中科大少创班（高二即可报考！）、芯片/具身智能/可控核聚变新设拔尖班与江西投档风向。</p>
+    `;
+  }
+}
+
+async function fetchLiveSixUniNews(silent = false) {
+  const key = (appState.apiConfig.apiKey || '').trim();
+  if (!key) {
+    if (!silent) { showToast('请先在「API与更新」配置 API Key 才能联网自动拉取最新动态', 'warn'); switchModule('system'); }
+    return;
+  }
+  const btn = document.getElementById('majors-refresh-btn');
+  const feed = document.getElementById('majors-live-feed');
+  if (btn) btn.disabled = true;
+  if (feed && !silent) feed.innerHTML = '<span class="text-cyan-500">⏳ 正在实时联网检索清华、北大、复旦、上交、中科大、浙大最新招生政策、强基/少创动态与高薪就业趋势...</span>';
+
+  const today = new Date().toLocaleDateString('zh-CN');
+  const gw = appState.apiConfig.gateway || 'gemini';
+  const baseUrl = (appState.apiConfig.baseUrl || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/$/, '');
+  const prompt = `今天是 ${today}。请为江西省 2028 届高二物理类尖子生，联网检索并整理【清华大学、北京大学、复旦大学、上海交通大学、中国科学技术大学、浙江大学】六所高校的最新实用动态：
+1. 最新强基计划、拔尖班、中科大少年班/少创班（高二可报）及新设交叉专业（AI/芯片/具身智能/可控核聚变/AI制药）动态；
+2. 面向 2034–2035 研究生毕业后的最新高薪就业与行业趋势信号（含当前偏冷门但高壁垒赛道）；
+3. 每条用简洁加粗标题 + 2 句张雪峰式务实建议。`;
+
+  try {
+    let text = '';
+    if (gw === 'gemini') {
+      // Enable Gemini Google Search Grounding for true real-time web updates!
+      const modelId = mapModelId(appState.engines.solver, 'gemini');
+      const url = `${baseUrl}/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(key)}`;
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          tools: [{ google_search: {} }]
+        })
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      text = data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+    } else {
+      text = await callCloudModelStream({
+        modelLabel: appState.engines.solver,
+        systemPrompt: '你是中国顶尖高校招生与未来十年就业趋势首席研究员。',
+        userText: prompt,
+        imageDataUrl: ''
+      });
+    }
+    if (text) {
+      appState.liveMajorNews = {
+        time: new Date().toLocaleString('zh-CN'),
+        timestamp: Date.now(),
+        engine: gw === 'gemini' ? `${appState.engines.solver} + Google 实时搜索` : appState.engines.solver,
+        text
+      };
+      saveState();
+      renderLiveMajorNewsBox();
+      if (!silent) showToast('清北复交科浙最新动态已联网同步并保存！', 'success');
+    }
+  } catch (err) {
+    if (!silent) showToast(`动态拉取失败：${err.message}`, 'warn');
+  }
+  if (btn) btn.disabled = false;
 }
 
 // ===================== 6. 板块四：API 网关、待办与自动更新 =====================
@@ -3045,9 +3489,16 @@ function updateApiBadges() {
 }
 
 function updateGlobalKpis() {
-  const tot = getExamTotal(getLatestExam()), red = appState.mistakes.filter(m => m.status === 'red').length;
-  document.getElementById('kpi-score').textContent = tot;
-  document.getElementById('kpi-gap').textContent = tot >= THU_LINE ? '已达江西清北参考线！' : `距江西清北线 (689) 差 ${THU_LINE - tot} 分`;
+  const latest = getLatestExam();
+  const red = appState.mistakes.filter(m => m.status === 'red').length;
+  if (latest) {
+    const tot = getExamTotal(latest);
+    document.getElementById('kpi-score').textContent = tot;
+    document.getElementById('kpi-gap').textContent = tot >= 692 ? '已达清北热门专业参考线！' : `距清北热门线 (692) 差 ${(692 - tot).toFixed(1).replace(/\.0$/, '')} 分`;
+  } else {
+    document.getElementById('kpi-score').textContent = '--';
+    document.getElementById('kpi-gap').textContent = '请先在「清北成长录」录入真实成绩';
+  }
   document.getElementById('kpi-red').textContent = red;
   document.getElementById('kpi-total-m').textContent = `共 ${appState.mistakes.length} 题`;
   document.getElementById('hdr-red-pill').textContent = red;
@@ -3069,6 +3520,10 @@ window.addEventListener('DOMContentLoaded', () => {
   updateCountdown();
   setInterval(updateCountdown, 60000);
   switchModule(appState.currentMod || 'growth');
+  if (appState.autoCheckNews !== false && (appState.apiConfig.apiKey || '').trim()) {
+    const lastTs = appState.liveMajorNews?.timestamp || 0;
+    if (Date.now() - lastTs > 12 * 3600 * 1000) fetchLiveSixUniNews(true);
+  }
   refreshIcons();
 });
 </script>
