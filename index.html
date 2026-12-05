@@ -174,7 +174,7 @@
             <span>AetherQuant Scholar</span>
             <span class="hidden sm:inline-block text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30">ENTERPRISE</span>
           </div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400">清北全栈精研套件 · 江西物理类 2028</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">清北全栈精研套件 · 赣州厚外精品奖学金班 2028</div>
         </div>
       </div>
 
@@ -269,7 +269,7 @@
           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">C9 目标与版本</div>
           <div class="mt-1 text-sm font-bold truncate">AI · 芯片设计 · 计算机</div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
-            <span class="font-mono">v8.0</span>
+            <span class="font-mono">v8.2</span>
             <button type="button" onclick="checkRemoteUpdates()" class="text-cyan-500 hover:underline font-semibold">检查同步 →</button>
           </div>
         </div>
@@ -310,18 +310,38 @@
           </div>
 
           <form id="exam-form" onsubmit="addExamRecord(event)" class="hidden space-y-3 mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-6 gap-3">
               <div class="col-span-2">
-                <label class="block text-[11px] font-semibold mb-1 text-slate-400">考试名称</label>
-                <input id="ex-name" required type="text" placeholder="如：高二上12月江西重点校联考" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel" />
+                <label class="block text-[11px] font-semibold mb-1 text-slate-400">考试名称（填全称方便AI查规模）</label>
+                <input id="ex-name" required type="text" placeholder="如：赣州市高二上期末统考 / 江西十校联考" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel" />
+              </div>
+              <div class="col-span-2">
+                <label class="block text-[11px] font-semibold mb-1 text-cyan-400">联考规模 / 考试范围</label>
+                <select id="ex-scope" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel">
+                  <option value="unknown">不清楚规模（不强行估算省位次）</option>
+                  <option value="school">校内考试（厚德外国语·精品奖学金班/年级）</option>
+                  <option value="city">赣州市统考 / 市重点联考</option>
+                  <option value="province">江西省重点中学联考 / 盟校/十校联考</option>
+                  <option value="multi">跨省大联考（如金太阳/名校联盟等）</option>
+                </select>
               </div>
               <div>
                 <label class="block text-[11px] font-semibold mb-1 text-slate-400">考试日期</label>
                 <input id="ex-date" required type="date" value="2026-12-05" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold mb-1 text-slate-400">校/联考排名（备注）</label>
-                <input id="ex-school-rank" type="text" placeholder="如：年级第8 / 联考第45" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel" />
+                <label class="block text-[11px] font-semibold mb-1 text-slate-400">参考总人数(选填)</label>
+                <input id="ex-cohort-size" type="number" min="1" placeholder="不清楚留空" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="col-span-2">
+                <label class="block text-[11px] font-semibold mb-1 text-slate-400">本次排名（不清楚可留空）</label>
+                <input id="ex-school-rank" type="text" placeholder="如：班第3 / 年级第12 / 联考第120" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel" />
+              </div>
+              <div class="col-span-2">
+                <label class="block text-[11px] font-semibold mb-1 text-emerald-400">江西省预估位次（不清楚务必留空，绝不瞎编）</label>
+                <input id="ex-prov-rank" type="number" min="1" placeholder="留空表示待核实" class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel" />
               </div>
             </div>
 
@@ -332,12 +352,11 @@
               <div><label class="block text-[11px] mb-1 text-slate-400">物理（原始/100）</label><input id="ex-phy" type="number" step="0.5" min="0" max="100" required placeholder="如 90" class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 p-3 rounded-xl bg-cyan-500/5 border border-cyan-500/20">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 rounded-xl bg-cyan-500/5 border border-cyan-500/20">
               <div><label class="block text-[11px] mb-1 text-amber-500">化学·赋分前原始</label><input id="ex-chem-raw" type="number" step="0.5" min="0" max="100" placeholder="选填" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
               <div><label class="block text-[11px] mb-1 text-cyan-400 font-bold">化学·赋分后 *</label><input id="ex-chem" type="number" step="0.5" min="0" max="100" required placeholder="如 91" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
               <div><label class="block text-[11px] mb-1 text-amber-500">生物·赋分前原始</label><input id="ex-bio-raw" type="number" step="0.5" min="0" max="100" placeholder="选填" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
               <div><label class="block text-[11px] mb-1 text-cyan-400 font-bold">生物·赋分后 *</label><input id="ex-bio" type="number" step="0.5" min="0" max="100" required placeholder="如 89" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
-              <div class="col-span-2 sm:col-span-1"><label class="block text-[11px] mb-1 text-emerald-400 font-bold">江西省预估位次(名)</label><input id="ex-prov-rank" type="number" min="1" placeholder="留空自动估" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
             </div>
 
             <div class="flex justify-end gap-2">
@@ -1211,7 +1230,7 @@
             <h3 class="text-sm font-bold">后续自动更新与数据持久化中心</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400">支持配置你的 GitHub Raw JSON 远程更新源一键同步新题库/模型榜，同时支持全量 JSON 备份与桌面 PWA 部署</p>
           </div>
-          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v8.0.0 · 2026.12.05</span>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v8.2.0 · 2026.12.05</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="md:col-span-2">
@@ -1448,18 +1467,43 @@ function switchGrowthTab(tab) {
 
 function toggleExamForm() { document.getElementById('exam-form').classList.toggle('hidden'); }
 
+// 基于 2026 届高分实绩样本（698→31, 690→96, 689→101, 684→179, 680→300, 677→386, 670→684, 664→1064, 656→1855, 645→3113, 634→4990, 626→6660, 605→13037）线性插值
+const HOUDE_2026_CURVE = [
+  [698, 31], [690, 96], [689, 101], [684, 179], [680, 300],
+  [677, 386], [670, 684], [668, 825], [664, 1064], [660, 1421],
+  [656, 1855], [653, 2100], [645, 3113], [641, 3616], [634, 4990],
+  [626, 6660], [605, 13037]
+];
+
 function estimateJiangxiRank(score) {
-  if (score >= 695) return 25;
-  if (score >= 689) return 75;
-  if (score >= 680) return 190;
-  if (score >= 670) return 420;
-  if (score >= 660) return 850;
-  if (score >= 650) return 1450;
-  if (score >= 640) return 2200;
-  if (score >= 630) return 3100;
-  if (score >= 617) return 4400;
-  if (score >= 600) return 8900;
-  return Math.round(9000 + (600 - score) * 320);
+  if (score >= HOUDE_2026_CURVE[0][0]) return Math.max(1, Math.round(31 - (score - 698) * 3));
+  for (let i = 0; i < HOUDE_2026_CURVE.length - 1; i++) {
+    const [s1, r1] = HOUDE_2026_CURVE[i];
+    const [s2, r2] = HOUDE_2026_CURVE[i + 1];
+    if (score <= s1 && score >= s2) {
+      const ratio = (s1 - score) / (s1 - s2);
+      return Math.round(r1 + ratio * (r2 - r1));
+    }
+  }
+  return Math.round(13037 + (605 - score) * 360);
+}
+
+// 厚外精高 2026 届校内/精品班校准标尺：全校清北 14 人（7清华+7北大）；单精品班前3名清北、前7名华五、前11名C9
+function getHoudeBenchmarkHint(ex) {
+  const rankStr = String(ex.schoolRank || '');
+  const m = rankStr.match(/(\d+)/);
+  if (!m) return '提示：如填入「年级第X名」或「精品班第X名」，可自动对照厚外 2026 届全校 14 人清北实绩定位。';
+  const n = Number(m[1]);
+  const isClass = /班/.test(rankStr);
+  if (isClass) {
+    if (n <= 3) return `对照厚外 2026 届精品班实绩（单班 3 人清北）：班第 ${n} 名已进入【清北稳冲区】（参考 698/省31 北大电子信息、690/省96 清华物理）！`;
+    if (n <= 7) return `对照厚外 2026 届精品班实绩：班第 ${n} 名稳居【浙大竺可桢 / 复旦工科 / 上交 / 中科大】核心梯队（省排约 100–400 名），距清北仅差临门一脚！`;
+    if (n <= 15) return `对照厚外 2026 届精品班实绩：班第 ${n} 名处于【哈工大(深圳)自主智能 / 西交计算机 / 华科电气】C9与顶尖985梯队（省排约 400–1100 名）。`;
+    return `对照厚外 2026 届精品班实绩：班第 ${n} 名对应【港科大(广州)AI / 中山计算机 / 武大智能科学 / 东南】等优质 985 梯队，高二冲进班前 7 即可触摸华五清北！`;
+  }
+  if (n <= 14) return `对照厚外 2026 届全校 14 人清北（7清华+7北大）历史突破：年级第 ${n} 名已落入【清北实绩录取圈】！`;
+  if (n <= 40) return `对照厚外 2026 届实绩：年级第 ${n} 名稳居【复交科浙（华五）王牌专业区】，再向前追赶 ${n - 14} 个位次即可冲入全校清北线！`;
+  return `对照厚外 2026 届实绩：年级第 ${n} 名处于【C9 尾段与头部 985 工科区】，重点抓数理压轴提分向年级前 30 突围。`;
 }
 
 function getExamRawTotal(ex) {
@@ -1467,6 +1511,14 @@ function getExamRawTotal(ex) {
   const bRaw = ex.bioRaw != null && ex.bioRaw !== '' ? Number(ex.bioRaw) : Number(ex.bio);
   return Number(ex.cn) + Number(ex.math) + Number(ex.en) + Number(ex.phy) + cRaw + bRaw;
 }
+
+const EXAM_SCOPES = {
+  unknown: '不清楚规模（不强行估位次）',
+  school: '校内考试（厚德外国语·精品奖学金班/年级）',
+  city: '赣州市统考 / 市重点联考',
+  province: '江西省重点中学联考 / 盟校/十校联考',
+  multi: '跨省大联考（金太阳/名校联盟等）'
+};
 
 function addExamRecord(e) {
   e.preventDefault();
@@ -1479,14 +1531,19 @@ function addExamRecord(e) {
   const chemRawVal = document.getElementById('ex-chem-raw').value;
   const bioRawVal = document.getElementById('ex-bio-raw').value;
   const tot = cn + math + en + phy + chem + bio;
+  const scope = document.getElementById('ex-scope').value;
+  const cohortVal = document.getElementById('ex-cohort-size').value;
   const provRankInput = document.getElementById('ex-prov-rank').value;
-  const provRank = provRankInput ? Number(provRankInput) : estimateJiangxiRank(tot);
+  // Never fabricate a provincial rank if user left it blank!
+  const provRank = provRankInput !== '' ? Number(provRankInput) : null;
 
   const rec = {
     id: 'ex_' + Date.now(),
     name: document.getElementById('ex-name').value.trim(),
     date: document.getElementById('ex-date').value,
-    schoolRank: document.getElementById('ex-school-rank').value.trim() || '未填',
+    scope,
+    cohortSize: cohortVal !== '' ? Number(cohortVal) : null,
+    schoolRank: document.getElementById('ex-school-rank').value.trim() || '',
     cn, math, en, phy, chem, bio,
     chemRaw: chemRawVal !== '' ? Number(chemRawVal) : null,
     bioRaw: bioRawVal !== '' ? Number(bioRawVal) : null,
@@ -1501,7 +1558,7 @@ function addExamRecord(e) {
   renderExamTable();
   renderGrowthCharts();
   updateGlobalKpis();
-  showToast(`已保存「${rec.name}」（赋分总分 ${tot}，省预估位次约 ${provRank} 名）`, 'success');
+  showToast(`已保存「${rec.name}」（赋分总分 ${tot}${provRank ? '，省位次 ' + provRank : ''}）`, 'success');
 }
 
 function deleteExamRecord(id) {
@@ -1527,35 +1584,40 @@ function getSelectedExam() {
 }
 
 function getJiangxiTierMatch(score, rank) {
-  if (rank <= 60 || score >= 692) return {
-    tier: '清北热门王牌专业冲刺段（姚班/图灵/信班/集成电路）',
-    schools: '稳冲：清华大学（计算机/通班/集成电路）、北京大学（图灵/信班/智能学院）',
-    strategy: '裸分与强基计划双保险，重点打磨数学/物理压轴满贯与强基校测，高二下可同步关注中科大少创班练手。'
+  if (rank <= 50 || score >= 695) return {
+    tier: '清北热门王牌专业稳录区（参考：698分/省31名 → 北大电子信息）',
+    schools: '稳冲：清华大学（姚班/通班/集成电路）、北京大学（电子信息/图灵/信班）',
+    strategy: '已具备冲清北顶流热门专业实力！保持数学物理满分统治力，同步锁定清北强基计划做双保险。'
   };
-  if (rank <= 150 || score >= 682) return {
-    tier: '清北压线 / 复交核心王牌稳录段',
-    schools: '冲刺：清北裸分+强基；稳录：复旦微电子/计算智能、上交ACM/IEEE试点班、中科大少创/计算机',
-    strategy: '切忌为了清北名头去冷门专业调剂！若裸分够不到清北热门组，优先走清北强基或直接拿复旦微电子/上交电院王牌班。'
+  if (rank <= 105 || score >= 689) return {
+    tier: '清北压线 / 浙大竺可桢顶流区（参考：690分/省96 清华物理；689分/省101 浙大竺可桢）',
+    schools: '冲刺：清北裸分+强基；稳录：浙大竺可桢学院、复旦工科试验班、上交电院、中科大',
+    strategy: '距清北最热门专业仅一步之遥！切忌为清北冷门专业调剂，若裸分卡在 689–691，优先走清北强基或直接拿浙大竺可桢/复旦微电子/上交ACM。'
   };
-  if (rank <= 600 || score >= 665) return {
-    tier: '复旦/上交/中科大/浙大（华五王牌核心段）',
-    schools: '冲刺：复旦微电子、上交电院；稳录：中科大计算机/微电子/核聚变、浙大计算机/图灵/控制',
-    strategy: '距清北热门线约差 15–28 分，高二高三每科扣出 3–5 分压轴题完全有机会翻盘冲清北；保底华五王牌芯片/AI/电力方向就业一样顶配。'
+  if (rank <= 400 || score >= 677) return {
+    tier: '复旦/上交/中科大/浙大/港大AI 华五核心区（参考：684/省179 复旦工科；680/省300 港大AI；677/省386 南大电子）',
+    schools: '冲刺：复旦微电子/工科、上交电院、中科大计算机；稳录：浙大工科、港大计算机/AI、南大电子信息、北航工科',
+    strategy: '高二阶段距清北线仅差 10–18 分，把红灯压轴母题清零完全有冲清北实力；保底华五王牌芯片/AI专业未来起薪极高。'
   };
-  if (rank <= 1800 || score >= 645) return {
-    tier: '浙大/中科大/南大/东南/哈工大(深圳) 冲稳段',
-    schools: '冲刺：浙大工科/南大AI与集成电路；稳录：东南大学EDA集成电路、哈工大(深圳)计算机/具身智能、北航空天芯片',
-    strategy: '紧盯数理压轴母题清零（单科提分效率最高），先冲进全省前 500 站稳华五，再向清北发起总攻。'
+  if (rank <= 1100 || score >= 664) return {
+    tier: '哈工大(深圳)/西交计算机/华科电气 顶尖工科区（参考：670/省684 哈工深自主智能；664/省1064 西交计算机）',
+    schools: '冲刺：中科大/浙大/南大；稳录：哈工大(深圳)自主智能、北理工工科、西安交大计算机、华科电气',
+    strategy: '距离厚外全校清北线（前14名）约差 20–26 分，紧抓数学解析几何/导数与物理电磁场压轴，先冲进省前 300 站稳华五！'
   };
-  if (rank <= 4800 || score >= 615) return {
-    tier: 'C9高性价比工科（西交/哈工大）与两电一邮王牌段',
-    schools: '冲刺：西安交大钱学森/微电子、哈工大计算机、成电(985)；稳录：西电集成电路(全国A+第一)、华科光电/存储',
-    strategy: '高二阶段还有整整 1.5 年提分红利期！把基础和中档题失分压缩到零，每提 15 分就能跨跃一个大院校梯队。'
+  if (rank <= 3650 || score >= 641) return {
+    tier: '港科大(广州)/中山计算机/武大智能科学/南科大 强985区（参考：660/省1421 港科广AI；645/省3113 武大智能科学）',
+    schools: '冲刺：西交/哈工大/华科；稳录：港科大(广州)新能源或AI、中山大学计算机、武大智能科学、南方科技大学',
+    strategy: '这个区间的就业王牌是「硬核计算机/AI/微电子/电气」，绝对避开同校的传统建筑/土木/冷门文商调剂。'
+  };
+  if (rank <= 6700 || score >= 626) return {
+    tier: '东南/川大/成电/西电 行业王牌区（参考：634/省4990 东南工科；626/省6660 上大电子信息）',
+    schools: '冲刺：东南大学集成电路、电子科技大学、武大/中山；稳录：西安电子科技大学(集成电路全国A+第一)、上海大学电子信息',
+    strategy: '重点抓中档题零失误与化学/生物赋分提档，在厚外精品班环境下高二高三完全具备跃升 30–50 分冲华五的潜力！'
   };
   return {
-    tier: '强基筑底与中档提速爆发段',
-    schools: '当前位次参考：省内重点211及行业特色工科；每提 20–30 分即可跃升至两电一邮与 C9 门槛',
-    strategy: '优先死磕数学/物理中档题与赋分学科（化学/生物）拉高赋分红利，把红灯错题库清零是提分最快路径。'
+    tier: '筑底冲刺爆发区（参考：605分/省13037 → 优质211双一流）',
+    schools: '当前分位参考：行业特色 211/双一流；每提 25 分即可跨越进入成电/西电/中上游 985 梯队',
+    strategy: '先把基础题和常规中档题失分压缩至零，每周清零红灯错题卷，利用高二下到高三一轮实现段位跃迁。'
   };
 }
 
@@ -1566,20 +1628,22 @@ function renderExamCareerMentor() {
   card.classList.remove('hidden');
   const tot = getExamTotal(ex);
   const rawTot = getExamRawTotal(ex);
-  const rank = ex.provRank || estimateJiangxiRank(tot);
+  const hasRank = ex.provRank != null;
+  const scopeLabel = EXAM_SCOPES[ex.scope || 'unknown'] || '未注明规模';
   const gapHot = Math.max(0, 692 - tot);
-  const match = getJiangxiTierMatch(tot, rank);
+  const match = getJiangxiTierMatch(tot, hasRank ? ex.provRank : estimateJiangxiRank(tot));
   const fufenDelta = tot - rawTot;
 
-  document.getElementById('mentor-exam-title').textContent = `【${ex.name}】赋分 ${tot} 分（原始 ${rawTot} 分，赋分${fufenDelta >= 0 ? '+' + fufenDelta : fufenDelta}） · 省预估第 ${rank} 名`;
+  document.getElementById('mentor-exam-title').textContent = `【${ex.name}】赋分 ${tot} 分（原始 ${rawTot}，赋分${fufenDelta >= 0 ? '+' + fufenDelta : fufenDelta}） · ${hasRank ? '省位次 ' + ex.provRank + ' 名' : '省位次待核实'}`;
   document.getElementById('mentor-instant-grid').innerHTML = `
     <div class="p-3.5 rounded-xl aq-subpanel space-y-1.5">
-      <div class="font-bold text-rose-500">① 距清北热门专业差距</div>
-      <p>清北热门专业（姚班/图灵/AI/集成电路）江西物理类参考约 <strong>692+ 分 / 全省前 50 名</strong>。</p>
-      <p>本次距清北热门线差 <strong class="text-rose-500 font-mono">${gapHot} 分</strong>，位次需前进约 <strong class="font-mono">${Math.max(0, rank - 50)} 名</strong>。</p>
+      <div class="font-bold text-rose-500">① 考试规模与清北热门专业差距</div>
+      <p>规模：<strong>${escapeHtml(scopeLabel)}</strong>${ex.cohortSize ? `（参考 ${ex.cohortSize} 人）` : ''}${ex.schoolRank ? ` · 排名：${escapeHtml(ex.schoolRank)}` : ''}。</p>
+      <p class="text-cyan-400 font-medium">${escapeHtml(getHoudeBenchmarkHint(ex))}</p>
+      <p>距清北热门专业线（参考：2026实绩 698/省31 北大电子、690/省96 清华物理）分差 <strong class="text-rose-500 font-mono">${gapHot} 分</strong>${hasRank ? `，省位次需前进约 <strong class="font-mono">${Math.max(0, ex.provRank - 50)} 名</strong>` : '（未填省位次，不强行臆造；可点右上角让 AI 联网查本次联考规模换算）'}。</p>
     </div>
     <div class="p-3.5 rounded-xl aq-subpanel space-y-1.5">
-      <div class="font-bold text-cyan-500">② 当前位次在江西可考院校</div>
+      <div class="font-bold text-cyan-500">② 江西物理类大致落位参考${hasRank ? '' : '（仅按分数段粗参）'}</div>
       <p class="font-semibold text-slate-900 dark:text-white">${match.tier}</p>
       <p>${match.schools}</p>
     </div>
@@ -1604,11 +1668,13 @@ async function runAiExamCareerDiagnosis() {
 
   const tot = getExamTotal(ex);
   const rawTot = getExamRawTotal(ex);
-  const prompt = `我是江西省高二物理类（2028届）考生，刚考完【${ex.name}】：
+  const scopeLabel = EXAM_SCOPES[ex.scope || 'unknown'] || '未注明规模';
+  const prompt = `我是江西省赣州市厚德外国语学校精品奖学金班的高二物理类（2028届）考生，刚考完【${ex.name}】：
+- 联考规模：${scopeLabel}${ex.cohortSize ? '（参考总人数约 ' + ex.cohortSize + ' 人）' : '（参考总人数未填）'}
 - 语文 ${ex.cn}/150、数学 ${ex.math}/150、英语 ${ex.en}/150、物理 ${ex.phy}/100
 - 化学：赋分前 ${ex.chemRaw ?? '未填'} → 赋分后 ${ex.chem}
 - 生物：赋分前 ${ex.bioRaw ?? '未填'} → 赋分后 ${ex.bio}
-- 赋分总分 ${tot}（原始分 ${rawTot}），校/联考排名：${ex.schoolRank}，折算江西省物理类预估位次：约第 ${ex.provRank} 名。
+- 赋分总分 ${tot}（原始分 ${rawTot}），本次排名：${ex.schoolRank || '未填'}，江西省预估位次：${ex.provRank != null ? '第 ' + ex.provRank + ' 名' : '未填（请勿瞎编，若可联网查到本次联考难度/一分一段再结合说明）'}。
 
 请严格按以下 4 点给出接地气、不讨好、纯就业导向的深度指导：
 1. 距清华大学、北京大学热门专业（AI/集成电路/计算机）还差多少分与哪些单科突破口（含赋分策略分析）；
@@ -1619,7 +1685,7 @@ async function runAiExamCareerDiagnosis() {
   try {
     await callCloudModelStream({
       modelLabel: appState.engines.solver,
-      systemPrompt: '你是兼具清北竞赛提分经验与张雪峰式务实就业眼光的江西高考志愿与学业导师，说话直接犀利、一切以研究生毕业后的真实高薪就业壁垒为导向。',
+      systemPrompt: '你是兼具清北竞赛提分经验与张雪峰式务实就业眼光的江西高考志愿与学业导师。已知该生所在学校【赣州市厚德外国语学校】2026届高考实现14人清北（7清华+7北大），其单个精品班31人真实录取标尺为：班第1名698分(省31)北大电子信息、班第2名690分(省96)清华物理、班第3名689分(省101)浙大竺可桢、班第4名684分(省179)复旦工科、班第5名680分(省300)港大AI、677分(省386)南大电子、670分(省684)哈工深自主智能、664分(省1064)西交计算机、645分(省3113)武大智能科学。请直接结合这套真实本校标尺为该生精准定标，并一切以2035年研究生毕业后的高薪就业壁垒为导向给建议。',
       userText: prompt,
       imageDataUrl: '',
       onChunk: (acc) => { out.innerHTML = formatRichMarkdown(acc); renderMathIn(out); }
@@ -1654,7 +1720,7 @@ function renderExamTable() {
         <td class="py-2.5 px-2">${ex.chemRaw != null ? ex.chemRaw + '→' : ''}<strong>${ex.chem}</strong></td>
         <td class="py-2.5 px-2">${ex.bioRaw != null ? ex.bioRaw + '→' : ''}<strong>${ex.bio}</strong></td>
         <td class="py-2.5 px-2 font-extrabold">${getExamTotal(ex)}</td>
-        <td class="py-2.5 px-2 font-mono text-emerald-500">约${ex.provRank || estimateJiangxiRank(getExamTotal(ex))}名</td>
+        <td class="py-2.5 px-2 font-mono text-emerald-500">${ex.provRank != null ? '第' + ex.provRank + '名' : '<span class="text-slate-400">待核实</span>'}</td>
         <td class="py-2.5 pl-2 text-right"><button type="button" onclick="event.stopPropagation(); deleteExamRecord('${ex.id}')" class="text-rose-500 hover:underline">删除</button></td>
       </tr>
     `;
@@ -1714,7 +1780,7 @@ function renderGrowthCharts() {
       labels,
       datasets: [{
         label: '江西物理类预估位次（越靠上越强）',
-        data: appState.exams.map(e => e.provRank || estimateJiangxiRank(getExamTotal(e))),
+        data: appState.exams.map(e => e.provRank != null ? e.provRank : null), spanGaps: true,
         borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.14)', fill: true, tension: 0.3, borderWidth: 2.5, pointRadius: 4
       }]
     },
