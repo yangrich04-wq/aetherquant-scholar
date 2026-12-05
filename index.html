@@ -3416,9 +3416,9 @@ function saveUpdateUrl() { appState.apiConfig.updateUrl = document.getElementByI
 async function checkRemoteUpdates() {
   const url = (appState.apiConfig.updateUrl || '').trim();
   if (!url) {
-    openModal('版本与自动更新机制（Build v6.0.0）', `
+    openModal('版本与自动更新机制（Build v8.0.0）', `
       <div class="space-y-3">
-        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 font-semibold">✅ 当前 AetherQuant Scholar v6.0.0 已是最新内置版本。</div>
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 font-semibold">✅ 当前 AetherQuant Scholar v8.0.0（零虚构数据实战版）已是最新内置版本。</div>
         <p><strong>后续永久自动更新方式：</strong></p>
         <ol class="list-decimal pl-5 space-y-1.5 text-xs">
           <li><strong>界面与新板块更新：</strong>托管于 GitHub Pages（覆盖 <code>index.html</code>），桌面与 iPad PWA 重启即自动拉取新版。</li>
