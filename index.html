@@ -269,7 +269,7 @@
           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">C9 目标与版本</div>
           <div class="mt-1 text-sm font-bold truncate">AI · 芯片设计 · 计算机</div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
-            <span class="font-mono">v6.6</span>
+            <span class="font-mono">v7.0</span>
             <button type="button" onclick="checkRemoteUpdates()" class="text-cyan-500 hover:underline font-semibold">检查同步 →</button>
           </div>
         </div>
@@ -713,27 +713,27 @@
         </div>
       </div>
 
-      <!-- 3.1 AetherQuant 双引擎工作台 -->
+      <!-- 3.1 AetherQuant 双引擎工作台（数学/物理独立动画馆 · 并行同步生成 · 本地永久保存） -->
       <div id="aqpanel-lab" class="space-y-4">
         <!-- 旗舰双引擎独立路由控制台 -->
         <div class="rounded-2xl p-4 bg-gradient-to-r from-[#0a1226] via-[#111c3d] to-[#0a1226] border border-cyan-500/25 text-white shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2">
-                <span class="text-xs font-mono font-bold text-cyan-400 tracking-wide">DUAL-ENGINE ROUTER</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">解答与动画解耦</span>
+                <span class="text-xs font-mono font-bold text-cyan-400 tracking-wide">DUAL-ENGINE PARALLEL ROUTER</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">动画与解析并行同步 · 数学/物理独立存档</span>
               </div>
-              <p class="text-[11px] text-slate-300 mt-1">解题深度推理独立调用旗舰模型，交互动画生成独立路由至免费层模型，支持全系列 Google 模型与跨厂商网关</p>
+              <p class="text-[11px] text-slate-300 mt-1">每次提问自动创建独立动画页并永久保存到本地，切换任何板块或重启 App 均不丢失</p>
             </div>
             <div class="flex flex-wrap gap-2.5">
               <div class="bg-slate-950/70 border border-cyan-500/30 rounded-xl px-3 py-1.5">
-                <label class="block text-[10px] text-cyan-400 font-mono">① SOLVER ENGINE（解答推理）</label>
+                <label class="block text-[10px] text-cyan-400 font-mono">① SOLVER ENGINE（四维解答引擎）</label>
                 <select id="aq-solver-model" onchange="saveEngineSelection()" class="bg-transparent text-xs font-bold text-white focus:outline-none mt-0.5">
-                  <option class="text-slate-900" value="Gemini 4 Carbon" selected>Gemini 4 Carbon（旗舰深推）</option>
-                  <option class="text-slate-900" value="Gemini 4 Neon">Gemini 4 Neon（理科性价比王）</option>
+                  <option class="text-slate-900" value="Gemini 4 Neon" selected>Gemini 4 Neon（理科性价比王）</option>
+                  <option class="text-slate-900" value="Gemini 4 Carbon">Gemini 4 Carbon（旗舰压轴深推）</option>
                   <option class="text-slate-900" value="Gemini 4 Argon">Gemini 4 Argon</option>
-                  <option class="text-slate-900" value="Gemini 4 Neon Cyber">Gemini 4 Neon Cyber</option>
                   <option class="text-slate-900" value="Gemini 3.1 Pro Preview">Gemini 3.1 Pro Preview</option>
+                  <option class="text-slate-900" value="Gemini 4 Hydrogen (免费层)">Gemini 4 Hydrogen（免费层）</option>
                   <option class="text-slate-900" value="Claude Fable 5.2">Claude Fable 5.2（OpenRouter）</option>
                   <option class="text-slate-900" value="Claude Opus 5.5">Claude Opus 5.5（OpenRouter）</option>
                   <option class="text-slate-900" value="GPT-6.2 Astra">GPT-6.2 Astra（OpenRouter）</option>
@@ -741,106 +741,122 @@
                 </select>
               </div>
               <div class="bg-slate-950/70 border border-emerald-500/30 rounded-xl px-3 py-1.5">
-                <label class="block text-[10px] text-emerald-400 font-mono">② ANIMATION ENGINE（动画引擎·全模型可选）</label>
+                <label class="block text-[10px] text-emerald-400 font-mono">② ANIMATION ENGINE（同步动画引擎）</label>
                 <select id="aq-anim-model" onchange="saveEngineSelection()" class="bg-transparent text-xs font-bold text-white focus:outline-none mt-0.5">
-                  <option class="text-slate-900" value="Gemini 4 Neon">Gemini 4 Neon（付费·动画代码王）</option>
-                  <option class="text-slate-900" value="Gemini 4 Carbon">Gemini 4 Carbon（付费·旗舰深推）</option>
-                  <option class="text-slate-900" value="Gemini 4 Argon">Gemini 4 Argon（付费）</option>
-                  <option class="text-slate-900" value="Gemini 4 Neon Cyber">Gemini 4 Neon Cyber（付费）</option>
-                  <option class="text-slate-900" value="Gemini 3.1 Pro Preview">Gemini 3.1 Pro Preview（付费）</option>
-                  <option class="text-slate-900" value="Gemini 4 Hydrogen (免费层)" selected>Gemini 4 Hydrogen（免费层）</option>
-                  <option class="text-slate-900" value="Gemini 3.8 Flash">Gemini 3.8 Flash（低价极速）</option>
+                  <option class="text-slate-900" value="Gemini 4 Neon" selected>Gemini 4 Neon（动画代码王）</option>
+                  <option class="text-slate-900" value="Gemini 4 Carbon">Gemini 4 Carbon（旗舰深推）</option>
+                  <option class="text-slate-900" value="Gemini 4 Argon">Gemini 4 Argon</option>
+                  <option class="text-slate-900" value="Gemini 3.1 Pro Preview">Gemini 3.1 Pro Preview</option>
+                  <option class="text-slate-900" value="Gemini 4 Hydrogen (免费层)">Gemini 4 Hydrogen（免费层）</option>
+                  <option class="text-slate-900" value="Gemini 3.8 Flash">Gemini 3.8 Flash（极速省钱）</option>
                   <option class="text-slate-900" value="Gemini 3.6 Flash">Gemini 3.6 Flash（免费层）</option>
                   <option class="text-slate-900" value="Gemini 3.5 Flash-Lite">Gemini 3.5 Flash-Lite（免费层）</option>
-                  <option class="text-slate-900" value="Claude Fable 5.2">Claude Fable 5.2（OpenRouter 付费）</option>
-                  <option class="text-slate-900" value="Claude Opus 5.5">Claude Opus 5.5（OpenRouter 付费）</option>
-                  <option class="text-slate-900" value="GPT-6.2 Astra">GPT-6.2 Astra（OpenRouter 付费）</option>
-                  <option class="text-slate-900" value="DeepSeek V4.1-Flash">DeepSeek V4.1-Flash（地板价）</option>
+                  <option class="text-slate-900" value="Claude Fable 5.2">Claude Fable 5.2（OpenRouter）</option>
+                  <option class="text-slate-900" value="Claude Opus 5.5">Claude Opus 5.5（OpenRouter）</option>
+                  <option class="text-slate-900" value="GPT-6.2 Astra">GPT-6.2 Astra（OpenRouter）</option>
+                  <option class="text-slate-900" value="DeepSeek V4.1-Flash">DeepSeek V4.1-Flash</option>
                 </select>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <!-- 左侧案例与拍题对话区 -->
-          <div class="lg:col-span-4 space-y-4">
-            <div class="aq-panel rounded-2xl p-4 space-y-2.5">
-              <div class="text-[11px] font-mono font-bold text-cyan-500 uppercase tracking-wider">INTERACTIVE STEM MODELS</div>
-              <div id="aq-case-list" class="space-y-2"></div>
-            </div>
+        <div id="aq-workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- 左栏：新建拍题 + 数学/物理独立动画馆 -->
+          <div id="aq-left-rail" class="lg:col-span-3 space-y-4">
+            <!-- 拍题发起卡 -->
             <div class="aq-panel rounded-2xl p-4 space-y-3">
-              <div class="text-xs font-bold flex items-center gap-1.5">
-                <i data-lucide="scan-line" class="w-4 h-4 text-cyan-500"></i>
-                <span>拍题上传与双引擎实时求解</span>
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="scan-line" class="w-4 h-4 text-cyan-500"></i>
+                  <span>新建拍题专属页</span>
+                </div>
+                <div class="flex rounded-lg p-0.5 aq-subpanel text-[11px] font-bold">
+                  <button type="button" data-aqsubj="math" onclick="setAqComposerSubject('math')" class="aq-subj-btn px-2 py-0.5 rounded-md transition">📐 数学</button>
+                  <button type="button" data-aqsubj="physics" onclick="setAqComposerSubject('physics')" class="aq-subj-btn px-2 py-0.5 rounded-md transition">⚡ 物理</button>
+                </div>
               </div>
-              <label class="block border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-3 text-center cursor-pointer hover:border-cyan-500 transition">
-                <i data-lucide="camera" class="w-5 h-5 mx-auto text-cyan-500 mb-1"></i>
-                <span class="text-xs text-slate-500 dark:text-slate-400 block">上传数学/物理题目照片</span>
+              <input id="aq-custom-title" type="text" placeholder="页面标题（选填，如：椭圆弦长最值）" class="w-full px-3 py-1.5 rounded-xl text-xs aq-subpanel focus:outline-none focus:border-cyan-500" />
+              <label class="block border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-2.5 text-center cursor-pointer hover:border-cyan-500 transition">
+                <i data-lucide="camera" class="w-4 h-4 mx-auto text-cyan-500 mb-1"></i>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400 block">上传/拍摄题目与手写过程</span>
                 <input id="aq-photo-input" type="file" accept="image/*" class="hidden" onchange="handleAqPhoto(event)" />
               </label>
-              <img id="aq-photo-preview" src="" alt="拍题预览" class="hidden max-h-32 mx-auto rounded-lg border border-slate-700" />
-              <textarea id="aq-custom-prompt" rows="2" placeholder="输入题目或追问（如：补充射影几何极点极线证明）..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
-              <button type="button" onclick="runAqCustomAnalysis()" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:opacity-95 text-white text-xs font-bold transition">启动双引擎四维解析</button>
-              <div id="aq-custom-output" class="hidden text-xs p-3 rounded-xl aq-subpanel leading-relaxed"></div>
+              <div id="aq-photo-wrap" class="hidden relative">
+                <img id="aq-photo-preview" src="" alt="拍题预览" class="max-h-28 mx-auto rounded-lg border border-slate-700" />
+                <button type="button" onclick="clearAqPhoto()" class="absolute top-1 right-1 bg-slate-900/80 text-white rounded-full px-1.5 text-[10px]">×</button>
+              </div>
+              <textarea id="aq-custom-prompt" rows="2" placeholder="输入题目或追问（如：给我更简洁的方法，并指出我的错因）..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
+              <button type="button" id="aq-run-btn" onclick="runAqCustomAnalysis()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-cyan-500/20 transition">⚡ 同步生成动画与四维解析</button>
+              <div id="aq-custom-output" class="hidden text-[11px] p-2.5 rounded-xl aq-subpanel leading-relaxed"></div>
+            </div>
+
+            <!-- 数学 / 物理独立本地动画馆 -->
+            <div class="aq-panel rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="text-[11px] font-mono font-bold text-cyan-500 uppercase tracking-wider">本地动画馆（永久保存）</div>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl aq-subpanel">
+                <button type="button" data-libtab="math" onclick="switchAqLibTab('math')" class="aq-lib-tab py-1.5 rounded-lg text-xs font-bold transition">📐 数学 (<span id="aq-count-math">0</span>)</button>
+                <button type="button" data-libtab="physics" onclick="switchAqLibTab('physics')" class="aq-lib-tab py-1.5 rounded-lg text-xs font-bold transition">⚡ 物理 (<span id="aq-count-physics">0</span>)</button>
+              </div>
+              <div id="aq-saved-list" class="space-y-2 max-h-[380px] overflow-y-auto no-scrollbar"></div>
             </div>
           </div>
 
-          <!-- 右侧交互画布 + 四维一题多解 -->
-          <div class="lg:col-span-8 space-y-4">
+          <!-- 右栏（占 9/12 宽屏）：超大交互动画画布 + 同步直写四维一题多解 -->
+          <div id="aq-main-stage" class="lg:col-span-9 space-y-4">
+            <!-- 超大专属交互动画区（>= 1/3 屏幕高度，支持一键放大全屏） -->
             <div class="aq-panel rounded-2xl p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 id="aq-sim-title" class="text-sm font-bold">椭圆焦点弦与极点极线不变性</h3>
-                    <span id="aq-anim-mode-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">内置演示</span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span id="aq-page-subj-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">📐 数学独立页</span>
+                    <h3 id="aq-sim-title" class="text-sm sm:text-base font-bold truncate">尚未选择或新建拍题动画页</h3>
+                    <span id="aq-anim-status-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-500">待机</span>
                   </div>
-                  <p id="aq-sim-desc" class="text-[11px] text-slate-500 dark:text-slate-400">实时调节参数，动态验证几何不变量</p>
+                  <p id="aq-sim-desc" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">在左侧上传数学或物理题目后，动画与四维解析将并行同步生成并永久保存至此独立页面</p>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" id="aq-regen-anim-btn" onclick="regenerateAqAnimation()" class="hidden px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">🔄 重生成动画</button>
-                  <button type="button" id="aq-back-preset-btn" onclick="selectAqCase(currentAqCaseId)" class="hidden px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs">↩ 切回内置演示</button>
-                  <button type="button" id="aq-play-btn" onclick="toggleAqPlay()" class="px-3 py-1 rounded-lg bg-cyan-600 text-white text-xs font-semibold">暂停动画</button>
-                  <button type="button" id="aq-reset-btn" onclick="resetAqParams()" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs">重置</button>
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <button type="button" id="aq-regen-anim-btn" onclick="regenerateAqAnimation()" class="hidden px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">🔄 重绘动画</button>
+                  <button type="button" onclick="toggleAqExpand()" id="aq-expand-btn" class="px-2.5 py-1.5 rounded-lg aq-subpanel hover:border-cyan-500 text-xs font-semibold">⤢ 放大画布</button>
+                  <button type="button" id="aq-save-mistake-btn" onclick="sendAqAnswerToMistakes()" class="hidden px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold">收入错题库</button>
+                  <button type="button" id="aq-export-pdf-btn" onclick="exportAqAnswerPDF()" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold">导出 A4 PDF</button>
                 </div>
               </div>
-              <div class="relative w-full h-80 sm:h-[400px] rounded-xl overflow-hidden bg-[#050811] border border-slate-800">
-                <canvas id="aq-canvas" class="w-full h-full block"></canvas>
+
+              <!-- 至少占 1/3~1/2 屏幕的超大独立动画视口 -->
+              <div id="aq-viewport-box" class="relative w-full min-h-[440px] lg:h-[52vh] rounded-xl overflow-hidden bg-[#050811] border border-slate-800 flex items-center justify-center">
+                <div id="aq-empty-stage" class="text-center p-8 max-w-md space-y-3">
+                  <div class="w-14 h-14 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                    <i data-lucide="sparkles" class="w-7 h-7"></i>
+                  </div>
+                  <div class="text-sm font-bold text-slate-200">专属数理交互动画独立视口</div>
+                  <p class="text-xs text-slate-400 leading-relaxed">已移除所有占位演示模板。在左侧选择「数学」或「物理」并上传你的真实题目，AI 将并行同步生成<strong>本题专属可拖动交互动画</strong>与<strong>四维一题多解</strong>，并独立存档供随时回看。</p>
+                </div>
                 <iframe id="aq-ai-anim-frame" sandbox="allow-scripts" class="hidden w-full h-full border-0 bg-[#050811]"></iframe>
               </div>
-              <div id="aq-controls" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
-              <div id="aq-readout" class="text-xs font-mono aq-subpanel rounded-xl px-3.5 py-2 text-cyan-600 dark:text-cyan-300"></div>
             </div>
 
-            <div id="aq-live-answer-card" class="hidden aq-panel rounded-2xl p-5 space-y-3 border-cyan-500/40">
+            <!-- 同步直写式：错因诊断 + 四维一题多解工作台（无中转复制，直接流式写入各栏目） -->
+            <div class="aq-panel rounded-2xl p-4 sm:p-5 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded bg-cyan-600 text-white text-[11px] font-bold">云端实时识图解答</span>
-                  <span id="aq-live-model-tag" class="text-xs font-mono text-cyan-500"></span>
+                  <h3 class="text-sm font-bold">同步实时四维一题多解工作台</h3>
+                  <span id="aq-4d-source-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-500">等待拍题</span>
                 </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="sendAqAnswerToMistakes()" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold">一键收入错题库</button>
-                  <button type="button" onclick="exportAqAnswerPDF()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-semibold">导出 A4 PDF</button>
-                </div>
+                <span class="text-[11px] font-mono text-indigo-500 dark:text-indigo-400">直接同步流式写入各栏目 · 切页不丢失</span>
               </div>
-              <div id="aq-live-answer-body" class="text-xs sm:text-sm leading-relaxed space-y-2 whitespace-pre-wrap"></div>
-            </div>
-
-            <div class="aq-panel rounded-2xl p-4 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <h3 class="text-sm font-bold">四维一题多解工作台</h3>
-                  <span id="aq-4d-source-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">内置案例</span>
-                </div>
-                <span class="text-[11px] font-mono text-indigo-500 dark:text-indigo-400">FOUNDATION → ELEGANT → OLYMPIAD → HIGHER-DIM</span>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                <button type="button" data-dim="diag" onclick="selectAqDimension('diag')" class="aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition">🎯 错因诊断 <span id="dim-dot-diag"></span></button>
+                <button type="button" data-dim="0" onclick="selectAqDimension(0)" class="aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition">① 课内基础 <span id="dim-dot-0"></span></button>
+                <button type="button" data-dim="1" onclick="selectAqDimension(1)" class="aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition">② 创新巧解 <span id="dim-dot-1"></span></button>
+                <button type="button" data-dim="2" onclick="selectAqDimension(2)" class="aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition">③ 竞赛强基 <span id="dim-dot-2"></span></button>
+                <button type="button" data-dim="3" onclick="selectAqDimension(3)" class="aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition">④ 更高维度 <span id="dim-dot-3"></span></button>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                <button type="button" data-dim="0" onclick="selectAqDimension(0)" class="aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition">① 高中课内基础</button>
-                <button type="button" data-dim="1" onclick="selectAqDimension(1)" class="aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition">② 创新简洁巧解</button>
-                <button type="button" data-dim="2" onclick="selectAqDimension(2)" class="aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition">③ 高阶竞赛/强基</button>
-                <button type="button" data-dim="3" onclick="selectAqDimension(3)" class="aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition">④ 更高维度视角</button>
+              <div id="aq-dim-content" class="p-4 sm:p-5 rounded-xl aq-subpanel text-xs sm:text-sm leading-relaxed min-h-[180px]">
+                <span class="text-slate-400">上传题目并点击「⚡ 同步生成动画与四维解析」后，五个栏目将直接同步流式生成并自动保存至本机。</span>
               </div>
-              <div id="aq-dim-content" class="p-4 rounded-xl aq-subpanel text-xs sm:text-sm leading-relaxed"></div>
             </div>
           </div>
         </div>
@@ -1089,7 +1105,7 @@
             <h3 class="text-sm font-bold">后续自动更新与数据持久化中心</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400">支持配置你的 GitHub Raw JSON 远程更新源一键同步新题库/模型榜，同时支持全量 JSON 备份与桌面 PWA 部署</p>
           </div>
-          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v6.6.0 · 2026.12.05</span>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v7.0.0 · 2026.12.05</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="md:col-span-2">
@@ -1156,6 +1172,9 @@ const DEFAULT_STATE = {
   majorDirFilter: 'all',
   majorTierFilter: 'all',
   majorBookmarks: ['thu', 'pku', 'fudan'],
+  aqLibTab: 'math',
+  activeAqPageId: '',
+  aqLibrary: [],
   apiConfig: {
     gateway: 'gemini',
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
@@ -1164,8 +1183,8 @@ const DEFAULT_STATE = {
     connected: false
   },
   engines: {
-    solver: 'Gemini 4 Carbon',
-    anim: 'Gemini 4 Hydrogen (免费层)'
+    solver: 'Gemini 4 Neon',
+    anim: 'Gemini 4 Neon'
   },
   exams: [
     { id: 'ex1', name: '高一期末统考', date: '2026-07-05', cn: 115, math: 126, en: 128, phy: 81, chem: 82, bio: 80 },
@@ -1811,53 +1830,12 @@ function renderPaperPreview() {
 }
 function printExamPaperPDF() { const s = document.getElementById('print-stage'); s.innerHTML = document.getElementById('paper-preview-content').innerHTML; renderMathIn(s); window.print(); }
 
-// ===================== 5. 板块三：AetherQuant 数理台 + 智潮模型对比 =====================
-const AQ_CASES = [
-  {
-    id: 'ellipse', subject: '数学 · 解析几何', title: '椭圆焦点弦与极点极线不变性',
-    desc: '调节离心率 e 与焦点弦倾角 θ，观察 A、B 两端切线交点 P 恒落在准线 x = a²/c 上',
-    params: [{ k: 'e', label: '离心率 e', min: 0.35, max: 0.85, step: 0.01, val: 0.60 }, { k: 'theta', label: '焦点弦倾角 θ (°)', min: 15, max: 165, step: 1, val: 52 }],
-    dims: [
-      '<strong>① 高中课内基础法（设而不求 + 韦达定理）：</strong>设焦点弦 $AB: x=my+c$，与椭圆联立得 $(b^2 m^2+a^2)y^2+2b^2 mcy-b^4=0$，联立 $A,B$ 切线消去 $y_1,y_2$ 算得 $x_P=\\frac{a^2}{c}$。',
-      '<strong>② 创新简洁巧解（切点弦反推法）：</strong>设两切线交于 $P(x_0,y_0)$，则切点弦方程为 $\\frac{x_0 x}{a^2}+\\frac{y_0 y}{b^2}=1$；代入右焦点 $F(c,0)$ 立即得 $x_0=\\frac{a^2}{c}$。',
-      '<strong>③ 高阶竞赛/强基法（极坐标焦点弦）：</strong>以 $F$ 为极点，结合阿基米德三角形性质瞬间得 $\\angle PFA=\\angle PFB$ 且 $PF \\perp AB$。',
-      '<strong>④ 更高维度视角（射影几何极点极线对偶）：</strong>在实射影平面 $\\mathbb{RP}^2$ 中，右焦点 $F$ 的极线即右准线 $x=a^2/c$，由拉海尔定理过 $F$ 的任意弦切线交点必共线于极线。'
-    ]
-  },
-  {
-    id: 'mag', subject: '物理 · 电磁场', title: '带电粒子在圆形磁场中的磁聚焦',
-    desc: '调节轨迹半径比 r/R，观察当 r = R 时所有方向粒子均水平平行射出',
-    params: [{ k: 'ratio', label: '半径比 r / R', min: 0.6, max: 1.6, step: 0.05, val: 1.0 }, { k: 'spread', label: '发散角范围 (°)', min: 15, max: 60, step: 5, val: 35 }],
-    dims: [
-      '<strong>① 高中课内基础法：</strong>由 $qv_0 B=m\\frac{v_0^2}{r}$ 得 $r=\\frac{mv_0}{qB}$，逐条作垂线找圆心 $O_2$ 并解三角形求偏转角。',
-      '<strong>② 创新简洁巧解（动态菱形平移法）：</strong>当 $r=R$ 时，四边形 $O_1 M O_2 P$ 四边相等必为菱形，故 $O_2 P \\parallel O_1 M$，速度垂直于 $O_2 P$ 全部平行射出！',
-      '<strong>③ 高阶竞赛/强基法（复平面矢量）：</strong>以入射点为原点，轨迹圆心矢量为 $re^{i(\\alpha+\\pi/2)}$，联立边界 $|z-Ri|=R$ 一步出解析偏转角。',
-      '<strong>④ 更高维度视角（哈密顿力学与正则动量）：</strong>引入磁矢势 $\\vec{A}=\\frac{1}{2}\\vec{B}\\times\\vec{r}$，利用广义角动量守恒映射相空间聚焦条件。'
-    ]
-  },
-  {
-    id: 'exp', subject: '数学 · 导数与不等式', title: '指数切线放缩与参变分离临界相切',
-    desc: '调节系数 a 与观察点 x₀，直观观察 y = a·eˣ 与切线 y = x + 1 的临界相切',
-    params: [{ k: 'a', label: '指数系数 a', min: 0.3, max: 2.0, step: 0.05, val: 1.0 }, { k: 'x0', label: '观察点 x₀', min: -1.5, max: 1.8, step: 0.05, val: 0.0 }],
-    dims: [
-      '<strong>① 高中课内基础法：</strong>设 $g(x)=ae^x-x-1$，由 $g\'(x)=0$ 得极小值点 $x_0=-\\ln a$，代入 $g(x_0)=\\ln a \\ge 0 \\Rightarrow a \\ge 1$。',
-      '<strong>② 创新简洁巧解（平移同构法）：</strong>写为 $e^{x+\\ln a} \\ge x+\\ln a+1$，当且仅当 $\\ln a \\ge 0$ 即 $a \\ge 1$ 恒成立。',
-      '<strong>③ 高阶竞赛/强基法（勒让德共轭）：</strong>求 $f(x)=e^x$ 的共轭凸函数 $f^*(k)=k\\ln k-k$，一步通杀任意斜率截距恒成立。',
-      '<strong>④ 更高维度视角（凸优化强对偶）：</strong>直线即凸泛函的支撑超平面，临界相切点对应 KKT 鞍点条件。'
-    ]
-  },
-  {
-    id: 'block', subject: '物理 · 力学综合', title: '板块模型临界滑移与能量耗散',
-    desc: '调节动摩擦因数 μ 与拉力 F，实时观测黏着共速与相对滑移分岔',
-    params: [{ k: 'mu', label: '动摩擦因数 μ', min: 0.1, max: 0.6, step: 0.05, val: 0.25 }, { k: 'F', label: '拉力 F (N)', min: 2, max: 16, step: 0.5, val: 8 }],
-    dims: [
-      '<strong>① 高中课内基础法：</strong>先假设共速 $a_共=\\frac{F}{m+M}$，检验静摩擦力 $f=Ma_共 \\le \\mu mg$，超限后隔离列牛二。',
-      '<strong>② 创新简洁巧解（临界公式）：</strong>木板最大加速度 $a_{M,\\max}=\\frac{\\mu mg}{M}$，临界拉力 $F_c=\\mu mg(1+\\frac{m}{M})$。',
-      '<strong>③ 高阶竞赛/强基法（非惯性系）：</strong>以木板为参考系引入惯性力 $-ma_M$，摩擦生热 $Q=\\mu mg\\cdot\\Delta s_{相}$。',
-      '<strong>④ 更高维度视角（含瑞利耗散的拉格朗日方程）：</strong>以广义坐标 $(x_1,x_2)$ 刻画 Stick-Slip 分岔相图。'
-    ]
-  }
-];
+// ===================== 5. 板块三：AetherQuant 独立动画馆（数学/物理分馆 · 并行同步流式 · 本地永久保存） =====================
+let aqComposerSubject = 'math';
+let aqUploadedDataUrl = '';
+let aqActiveDim = 'diag';
+let aqExpanded = false;
+let aqIframeLoadedId = '';
 
 function switchAqTab(tab) {
   appState.aqTab = tab;
@@ -1868,10 +1846,13 @@ function switchAqTab(tab) {
     btn.className = `aqtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${a ? 'bg-cyan-600 text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`;
   });
   if (tab === 'lab') {
-    document.getElementById('aq-solver-model').value = appState.engines.solver;
-    document.getElementById('aq-anim-model').value = appState.engines.anim;
-    renderAqCaseList();
-    selectAqCase(currentAqCaseId);
+    const sm = document.getElementById('aq-solver-model');
+    const am = document.getElementById('aq-anim-model');
+    if (sm && [...sm.options].some(o => o.value === appState.engines.solver)) sm.value = appState.engines.solver;
+    if (am && [...am.options].some(o => o.value === appState.engines.anim)) am.value = appState.engines.anim;
+    setAqComposerSubject(aqComposerSubject);
+    renderAqLibraryList();
+    renderActiveAqPage(false);
   }
   if (tab === 'models') { updateModelRecommendation(); renderAiRadarChart(); }
 }
@@ -1882,161 +1863,195 @@ function saveEngineSelection() {
   saveState(); updateGlobalKpis(); showToast('已更新 AetherQuant 双引擎路由', 'success');
 }
 
-function renderAqCaseList() {
-  document.getElementById('aq-case-list').innerHTML = AQ_CASES.map(c => `
-    <button type="button" onclick="selectAqCase('${c.id}')" class="w-full text-left p-3 rounded-xl border transition ${
-      c.id === currentAqCaseId ? 'border-cyan-500 bg-cyan-500/10' : 'border-slate-200 dark:border-slate-800 hover:border-cyan-500/40'
-    }">
-      <div class="text-[10px] font-mono font-bold text-cyan-500">${c.subject}</div>
-      <div class="text-xs font-bold mt-0.5">${c.title}</div>
-    </button>
-  `).join('');
+function setAqComposerSubject(subj) {
+  aqComposerSubject = subj;
+  document.querySelectorAll('.aq-subj-btn').forEach(b => {
+    const a = b.dataset.aqsubj === subj;
+    b.className = `aq-subj-btn px-2 py-0.5 rounded-md transition ${a ? 'bg-cyan-600 text-white' : 'text-slate-500 dark:text-slate-400'}`;
+  });
 }
 
-function selectAqCase(id) {
-  currentAqCaseId = id;
-  aqCustomDims = null;
-  const fr = document.getElementById('aq-ai-anim-frame');
-  const cv = document.getElementById('aq-canvas');
-  if (fr) { fr.classList.add('hidden'); fr.srcdoc = ''; }
-  if (cv) cv.classList.remove('hidden');
-  ['aq-controls', 'aq-readout', 'aq-play-btn', 'aq-reset-btn'].forEach(elId => {
-    const x = document.getElementById(elId); if (x) x.classList.remove('hidden');
-  });
-  ['aq-regen-anim-btn', 'aq-back-preset-btn'].forEach(elId => {
-    const x = document.getElementById(elId); if (x) x.classList.add('hidden');
-  });
-  const bdg = document.getElementById('aq-anim-mode-badge');
-  if (bdg) { bdg.textContent = '内置演示'; bdg.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'; }
-  update4DSourceBadge(false);
-  const c = AQ_CASES.find(x => x.id === id) || AQ_CASES[0];
-  aqParams = {}; c.params.forEach(p => { aqParams[p.k] = p.val; });
-  document.getElementById('aq-sim-title').textContent = c.title;
-  document.getElementById('aq-sim-desc').textContent = c.desc;
-  document.getElementById('aq-controls').innerHTML = c.params.map(p => `
-    <div>
-      <div class="flex justify-between text-xs mb-1"><span>${p.label}</span><span id="aq-val-${p.k}" class="font-mono font-bold text-cyan-500">${p.val}</span></div>
-      <input type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.val}" oninput="updateAqParam('${p.k}', this.value)" class="w-full accent-cyan-500" />
-    </div>
-  `).join('');
-  renderAqCaseList(); selectAqDimension(0); startAqLoop();
+function switchAqLibTab(tab) {
+  appState.aqLibTab = tab;
+  saveState();
+  renderAqLibraryList();
 }
-function updateAqParam(k, v) { aqParams[k] = Number(v); const e = document.getElementById(`aq-val-${k}`); if (e) e.textContent = v; }
-function resetAqParams() { selectAqCase(currentAqCaseId); }
-function toggleAqPlay() { aqAnimRunning = !aqAnimRunning; document.getElementById('aq-play-btn').textContent = aqAnimRunning ? '暂停动画' : '继续动画'; }
 
-function selectAqDimension(idx) {
-  const c = AQ_CASES.find(x => x.id === currentAqCaseId) || AQ_CASES[0];
+function getActiveAqPage() {
+  appState.aqLibrary = appState.aqLibrary || [];
+  return appState.aqLibrary.find(p => p.id === appState.activeAqPageId) || null;
+}
+
+function renderAqLibraryList() {
+  appState.aqLibrary = appState.aqLibrary || [];
+  const mathList = appState.aqLibrary.filter(p => p.subject === 'math');
+  const phyList = appState.aqLibrary.filter(p => p.subject === 'physics');
+  const cm = document.getElementById('aq-count-math');
+  const cp = document.getElementById('aq-count-physics');
+  if (cm) cm.textContent = mathList.length;
+  if (cp) cp.textContent = phyList.length;
+
+  const tab = appState.aqLibTab || 'math';
+  document.querySelectorAll('.aq-lib-tab').forEach(b => {
+    const a = b.dataset.libtab === tab;
+    b.className = `aq-lib-tab py-1.5 rounded-lg text-xs font-bold transition ${a ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-500 dark:text-slate-400'}`;
+  });
+
+  const rows = tab === 'math' ? mathList : phyList;
+  const box = document.getElementById('aq-saved-list');
+  if (!box) return;
+  if (!rows.length) {
+    box.innerHTML = `<div class="text-[11px] text-slate-400 text-center py-6 px-2 aq-subpanel rounded-xl">暂无已保存的${tab === 'math' ? '数学' : '物理'}动画页。<br/>在上方拍照提问即自动独立建页并永久保存在本机。</div>`;
+    return;
+  }
+  box.innerHTML = rows.map(p => {
+    const active = p.id === appState.activeAqPageId;
+    return `
+      <div onclick="openAqPage('${p.id}')" class="cursor-pointer p-3 rounded-xl border transition group ${
+        active ? 'border-cyan-500 bg-cyan-500/10' : 'border-slate-200 dark:border-slate-800 hover:border-cyan-500/40'
+      }">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">${escapeHtml(p.title)}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1.5">
+              <span>${escapeHtml(p.createdAt)}</span>
+              <span>${p.animHtml ? '🎬 动画已存' : '⏳ 待绘'}</span>
+            </div>
+          </div>
+          <button type="button" onclick="event.stopPropagation(); deleteAqPage('${p.id}')" title="删除该独立页" class="text-slate-400 hover:text-rose-500 text-xs px-1">×</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openAqPage(id) {
+  appState.activeAqPageId = id;
+  saveState();
+  renderAqLibraryList();
+  renderActiveAqPage(true);
+}
+
+function deleteAqPage(id) {
+  appState.aqLibrary = (appState.aqLibrary || []).filter(p => p.id !== id);
+  if (appState.activeAqPageId === id) {
+    appState.activeAqPageId = appState.aqLibrary[0] ? appState.aqLibrary[0].id : '';
+    aqIframeLoadedId = '';
+  }
+  saveState();
+  renderAqLibraryList();
+  renderActiveAqPage(true);
+  showToast('已删除该动画独立页', 'info');
+}
+
+function toggleAqExpand() {
+  aqExpanded = !aqExpanded;
+  const left = document.getElementById('aq-left-rail');
+  const main = document.getElementById('aq-main-stage');
+  const vp = document.getElementById('aq-viewport-box');
+  const btn = document.getElementById('aq-expand-btn');
+  if (aqExpanded) {
+    left.classList.add('hidden');
+    main.className = 'lg:col-span-12 space-y-4';
+    vp.className = 'relative w-full min-h-[540px] lg:h-[68vh] rounded-xl overflow-hidden bg-[#050811] border border-slate-800 flex items-center justify-center';
+    btn.textContent = '⤡ 还原布局';
+  } else {
+    left.classList.remove('hidden');
+    main.className = 'lg:col-span-9 space-y-4';
+    vp.className = 'relative w-full min-h-[440px] lg:h-[52vh] rounded-xl overflow-hidden bg-[#050811] border border-slate-800 flex items-center justify-center';
+    btn.textContent = '⤢ 放大画布';
+  }
+}
+
+function renderActiveAqPage(forceReloadIframe) {
+  const page = getActiveAqPage();
+  const emptyEl = document.getElementById('aq-empty-stage');
+  const frame = document.getElementById('aq-ai-anim-frame');
+  const titleEl = document.getElementById('aq-sim-title');
+  const descEl = document.getElementById('aq-sim-desc');
+  const subjBadge = document.getElementById('aq-page-subj-badge');
+  const animBadge = document.getElementById('aq-anim-status-badge');
+  const regenBtn = document.getElementById('aq-regen-anim-btn');
+  const saveMBtn = document.getElementById('aq-save-mistake-btn');
+  const pdfBtn = document.getElementById('aq-export-pdf-btn');
+  const srcBadge = document.getElementById('aq-4d-source-badge');
+
+  if (!page) {
+    emptyEl.classList.remove('hidden');
+    frame.classList.add('hidden');
+    titleEl.textContent = '尚未选择或新建拍题动画页';
+    descEl.textContent = '在左侧上传数学或物理题目后，动画与四维解析将并行同步生成并永久保存至此独立页面';
+    if (regenBtn) regenBtn.classList.add('hidden');
+    if (saveMBtn) saveMBtn.classList.add('hidden');
+    if (pdfBtn) pdfBtn.classList.add('hidden');
+    if (animBadge) animBadge.textContent = '待机';
+    if (srcBadge) srcBadge.textContent = '等待拍题';
+    selectAqDimension('diag');
+    return;
+  }
+
+  subjBadge.textContent = page.subject === 'physics' ? '⚡ 物理独立页' : '📐 数学独立页';
+  titleEl.textContent = page.title;
+  descEl.textContent = `创建于 ${page.createdAt} · 解题: ${page.solverModel || appState.engines.solver} · 动画: ${page.animModel || appState.engines.anim}`;
+  if (regenBtn) regenBtn.classList.remove('hidden');
+  if (saveMBtn) saveMBtn.classList.remove('hidden');
+  if (pdfBtn) pdfBtn.classList.remove('hidden');
+  if (srcBadge) {
+    srcBadge.textContent = '✅ 已永久存档 · 切页不丢失';
+    srcBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+  }
+
+  if (page.animHtml) {
+    emptyEl.classList.add('hidden');
+    frame.classList.remove('hidden');
+    // Only reassign srcdoc when switching pages or regenerating so switching top modules NEVER resets running animation!
+    if (forceReloadIframe || aqIframeLoadedId !== page.id) {
+      const safeHtml = page.animHtml.includes('</head>')
+        ? page.animHtml.replace('</head>', '<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#050811;color:#e2e8f0;font-family:sans-serif;}</style></head>')
+        : page.animHtml;
+      frame.srcdoc = safeHtml;
+      aqIframeLoadedId = page.id;
+    }
+    animBadge.textContent = '🎬 交互动画运行中';
+    animBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+  } else {
+    frame.classList.add('hidden');
+    emptyEl.classList.remove('hidden');
+    animBadge.textContent = page.animGenerating ? '⚡ 动画同步生成中...' : '未生成动画';
+    animBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300';
+  }
+  updateDimDots(page);
+  selectAqDimension(aqActiveDim);
+}
+
+function updateDimDots(page) {
+  const keys = [['diag', page.diag], ['0', page.dims?.[0]], ['1', page.dims?.[1]], ['2', page.dims?.[2]], ['3', page.dims?.[3]]];
+  keys.forEach(([k, val]) => {
+    const d = document.getElementById(`dim-dot-${k}`);
+    if (!d) return;
+    d.textContent = (val && val.trim().length > 10) ? '●' : '';
+    d.className = 'text-emerald-400 ml-0.5';
+  });
+}
+
+function selectAqDimension(dim) {
+  aqActiveDim = dim;
   document.querySelectorAll('.aq-dim-btn').forEach(b => {
-    const a = Number(b.dataset.dim) === idx;
-    b.className = `aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition ${a ? 'bg-cyan-600 text-white' : 'aq-subpanel text-slate-500 dark:text-slate-300'}`;
+    const a = String(b.dataset.dim) === String(dim);
+    b.className = `aq-dim-btn py-2 px-2 rounded-xl text-xs font-semibold transition ${a ? 'bg-cyan-600 text-white shadow-sm' : 'aq-subpanel text-slate-500 dark:text-slate-300'}`;
   });
   const el = document.getElementById('aq-dim-content');
-  el.innerHTML = (aqCustomDims && aqCustomDims[idx]) ? aqCustomDims[idx] : c.dims[idx];
+  const page = getActiveAqPage();
+  if (!page) {
+    el.innerHTML = '<span class="text-slate-400">上传题目并点击「⚡ 同步生成动画与四维解析」后，五个栏目将直接同步流式生成并自动保存至本机。</span>';
+    return;
+  }
+  let raw = '';
+  if (dim === 'diag') raw = page.diag || (page.solverRunning ? '⏳ 正在实时识别手写步骤并诊断错因...' : '暂无错因诊断内容');
+  else raw = (page.dims && page.dims[Number(dim)]) || (page.solverRunning ? '⏳ 正在同步流式推导本维度解法，稍候即现...' : '本维度内容尚未生成');
+  el.innerHTML = formatRichMarkdown(raw);
   renderMathIn(el);
 }
-
-function startAqLoop() {
-  if (aqAnimFrame) cancelAnimationFrame(aqAnimFrame);
-  const loop = () => {
-    if (appState.currentMod === 'aetherquant' && appState.aqTab === 'lab') {
-      if (aqAnimRunning) aqTime += 0.018;
-      drawAqCanvas();
-    }
-    aqAnimFrame = requestAnimationFrame(loop);
-  };
-  aqAnimFrame = requestAnimationFrame(loop);
-}
-
-function drawAqCanvas() {
-  const canvas = document.getElementById('aq-canvas');
-  if (!canvas) return;
-  const rect = canvas.parentElement.getBoundingClientRect();
-  if (rect.width < 10 || rect.height < 10) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
-    canvas.width = Math.floor(rect.width * dpr); canvas.height = Math.floor(rect.height * dpr);
-  }
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const W = rect.width, H = rect.height;
-  ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = 'rgba(148,163,184,0.10)'; ctx.lineWidth = 1;
-  for (let x = 0; x < W; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-  for (let y = 0; y < H; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-
-  const readout = document.getElementById('aq-readout');
-  if (currentAqCaseId === 'ellipse') {
-    const cx = W * 0.42, cy = H * 0.52, a = Math.min(W * 0.24, H * 0.36);
-    const e = aqParams.e || 0.6, b = a * Math.sqrt(1 - e * e), c = a * e;
-    const theta = ((aqParams.theta || 52) + Math.sin(aqTime) * 14) * Math.PI / 180;
-    ctx.strokeStyle = 'rgba(148,163,184,0.3)';
-    ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(W - 20, cy); ctx.moveTo(cx, 15); ctx.lineTo(cx, H - 15); ctx.stroke();
-    const dirX = cx + (a * a) / c;
-    ctx.strokeStyle = '#f59e0b'; ctx.setLineDash([5, 4]);
-    ctx.beginPath(); ctx.moveTo(dirX, 16); ctx.lineTo(dirX, H - 16); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = '#fbbf24'; ctx.font = '11px monospace'; ctx.fillText('准线 x = a²/c', Math.min(dirX + 6, W - 92), 28);
-    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.ellipse(cx, cy, a, b, 0, 0, Math.PI * 2); ctx.stroke();
-    const fx = cx + c, fy = cy;
-    ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(fx, fy, 4.5, 0, Math.PI * 2); ctx.fill();
-    const p = (b * b) / a, r1 = p / (1 - e * Math.cos(theta)), r2 = p / (1 + e * Math.cos(theta));
-    const ax = fx + r1 * Math.cos(theta), ay = fy - r1 * Math.sin(theta), bx = fx - r2 * Math.cos(theta), by = fy + r2 * Math.sin(theta);
-    ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
-    const x1n = ax - cx, y1n = -(ay - cy), xP = (a * a) / c, yP = (1 - (x1n * xP) / (a * a)) * (b * b) / (y1n || 0.001);
-    const px = cx + xP, py = cy - yP;
-    ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(px, py); ctx.lineTo(bx, by); ctx.stroke();
-    [[ax, ay, '#38bdf8', 'A'], [bx, by, '#38bdf8', 'B'], [px, py, '#fbbf24', 'P']].forEach(([x, y, col, lbl]) => {
-      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.fillText(lbl, x + 6, y - 6);
-    });
-    readout.textContent = `e = ${e.toFixed(2)} | θ = ${(theta*180/Math.PI).toFixed(1)}° | 切线交点 P 恒落在准线 x = ${(1/e).toFixed(2)}a`;
-  } else if (currentAqCaseId === 'mag') {
-    const cx = W * 0.44, cy = H * 0.5, R = Math.min(W, H) * 0.34, ratio = aqParams.ratio || 1.0, r = R * ratio, sp = (aqParams.spread || 35) * Math.PI / 180;
-    ctx.fillStyle = 'rgba(56,189,248,0.08)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    const mx = cx, my = cy + R; ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(mx, my, 5, 0, Math.PI * 2); ctx.fill();
-    [-sp, -sp/2, 0, sp/2, sp].forEach((ang, i) => {
-      const vx = Math.sin(ang), vy = -Math.cos(ang), o2x = mx + r * (-vy), o2y = my + r * vx;
-      const sA = Math.atan2(my - o2y, mx - o2x), sw = Math.min(Math.PI * 0.85, (Math.PI / 2 - ang) * (1 / Math.max(0.55, ratio * 0.95))), eA = sA + sw;
-      ctx.strokeStyle = ['#fbbf24', '#34d399', '#a78bfa', '#38bdf8', '#fb7185'][i]; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(o2x, o2y, r, sA, eA); ctx.stroke();
-      const ex = o2x + r * Math.cos(eA), ey = o2y + r * Math.sin(eA), tx = -Math.sin(eA), ty = Math.cos(eA);
-      ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + tx * 90, ey + ty * 90); ctx.stroke(); ctx.setLineDash([]);
-      const pa = sA + sw * ((aqTime * 0.8 + i * 0.15) % 1);
-      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(o2x + r * Math.cos(pa), o2y + r * Math.sin(pa), 3.2, 0, Math.PI * 2); ctx.fill();
-    });
-    readout.textContent = `r/R = ${ratio.toFixed(2)} | ${Math.abs(ratio - 1) < 0.03 ? '✅ r = R 精确磁聚焦：全部粒子平行射出' : '调至 r/R = 1.00 观察完美菱形磁聚焦'}`;
-  } else if (currentAqCaseId === 'exp') {
-    const ox = W * 0.45, oy = H * 0.68, sc = Math.min(W, H) * 0.18, a = aqParams.a || 1.0, x0 = aqParams.x0 || 0;
-    ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.beginPath(); ctx.moveTo(20, oy); ctx.lineTo(W - 20, oy); ctx.moveTo(ox, 16); ctx.lineTo(ox, H - 16); ctx.stroke();
-    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.beginPath();
-    for (let px = -3; px <= 3; px += 0.1) { const sx = ox + px * sc, sy = oy - (px + 1) * sc; if (px === -3) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy); }
-    ctx.stroke();
-    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.beginPath();
-    for (let px = -3; px <= 2.4; px += 0.05) { const sx = ox + px * sc, sy = oy - a * Math.exp(px) * sc; if (px === -3) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy); }
-    ctx.stroke();
-    const yc = a * Math.exp(x0), yl = x0 + 1, sx0 = ox + x0 * sc;
-    ctx.strokeStyle = yc >= yl ? '#34d399' : '#f43f5e'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sx0, oy - yc * sc); ctx.lineTo(sx0, oy - yl * sc); ctx.stroke();
-    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(sx0, oy - yc * sc, 4, 0, Math.PI * 2); ctx.fill();
-    readout.textContent = `a = ${a.toFixed(2)} | x₀ = ${x0.toFixed(2)} | a·e^(x₀)-(x₀+1) = ${(yc - yl).toFixed(3)} ${a >= 1 ? '(恒 ≥ 0)' : '(存在穿刺负区)'}`;
-  } else {
-    const mu = aqParams.mu || 0.25, F = aqParams.F || 8, m = 1, M = 2, g = 10, Fc = mu * m * g * (1 + m / M), slip = F > Fc;
-    const aM = slip ? (mu * m * g) / M : F / (m + M), am = slip ? (F - mu * m * g) / m : aM, t = (aqTime * 1.1) % 3.2;
-    const bx = Math.min(36 + 0.5 * aM * t * t * 18, W - 190), mx = Math.min(52 + 0.5 * am * t * t * 18, W - 70);
-    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(20, H * 0.76); ctx.lineTo(W - 20, H * 0.76); ctx.stroke();
-    ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = '#38bdf8'; ctx.fillRect(bx, H * 0.62, 160, 28); ctx.strokeRect(bx, H * 0.62, 160, 28);
-    ctx.fillStyle = '#fff'; ctx.font = '11px sans-serif'; ctx.fillText(`木板 M=2kg (a=${aM.toFixed(2)})`, bx + 10, H * 0.62 + 18);
-    ctx.fillStyle = slip ? '#e11d48' : '#10b981'; ctx.fillRect(mx, H * 0.46, 52, 32);
-    ctx.fillStyle = '#fff'; ctx.fillText('m=1kg', mx + 8, H * 0.46 + 20);
-    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(mx + 52, H * 0.52); ctx.lineTo(mx + 52 + F * 3.5, H * 0.52); ctx.stroke();
-    readout.textContent = `临界拉力 Fc = ${Fc.toFixed(2)}N | ${slip ? '🔴 相对滑动' : '🟢 共速静摩擦'} | a_m=${am.toFixed(2)}, a_M=${aM.toFixed(2)} m/s²`;
-  }
-}
-
-let aqUploadedDataUrl = '';
-let aqLastQuestionText = '';
-let aqLastAnswerText = '';
-let aqCustomDims = null;
 
 function mapModelId(label, gateway) {
   const raw = String(label || '').trim();
@@ -2044,7 +2059,6 @@ function mapModelId(label, gateway) {
     'Gemini 4 Carbon': 'gemini-4-carbon',
     'Gemini 4 Neon': 'gemini-4-neon',
     'Gemini 4 Argon': 'gemini-4-argon',
-    'Gemini 4 Neon Cyber': 'gemini-4-neon-cyber',
     'Gemini 3.1 Pro Preview': 'gemini-3.1-pro-preview',
     'Gemini 4 Hydrogen (免费层)': 'gemini-4-hydrogen',
     'Gemini 3.8 Flash': 'gemini-3.8-flash',
@@ -2078,6 +2092,7 @@ function formatRichMarkdown(md) {
   html = html.replace(/^### (.+)$/gm, '<h4 class="font-bold text-sm text-cyan-500 mt-3 mb-1">$1</h4>');
   html = html.replace(/^## (.+)$/gm, '<h3 class="font-bold text-base text-cyan-400 mt-3 mb-1">$1</h3>');
   html = html.replace(/\*\*(.+?)\*\*/g, '<strong class="text-slate-900 dark:text-white">$1</strong>');
+  html = html.replace(/\n/g, '<br/>');
   return html;
 }
 
@@ -2175,242 +2190,262 @@ async function callCloudModelStream({ modelLabel, systemPrompt, userText, imageD
   }
 }
 
+// Compress uploaded image (max 1024px JPEG 0.78) for 3x faster upload + safe localStorage persistence
 function handleAqPhoto(e) {
   const f = e.target.files && e.target.files[0]; if (!f) return;
   const r = new FileReader();
   r.onload = () => {
-    aqUploadedDataUrl = r.result;
-    const i = document.getElementById('aq-photo-preview');
-    i.src = aqUploadedDataUrl;
-    i.classList.remove('hidden');
-    showToast('题目照片已载入，点击「启动双引擎四维解析」将真实上传识图求解', 'success');
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 1024;
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        const s = maxDim / Math.max(w, h);
+        w = Math.round(w * s); h = Math.round(h * s);
+      }
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      aqUploadedDataUrl = c.toDataURL('image/jpeg', 0.78);
+      document.getElementById('aq-photo-preview').src = aqUploadedDataUrl;
+      document.getElementById('aq-photo-wrap').classList.remove('hidden');
+      showToast('照片已智能压缩载入（极速上传 + 永久存档）', 'success');
+    };
+    img.src = r.result;
   };
   r.readAsDataURL(f);
 }
 
-function parseFourDimensions(text) {
-  const sections = ['', '', '', ''];
-  // 1) Try explicit machine tags [[DIM1]]..[[DIM4]] first
-  const tagPairs = [
-    [/\[\[DIM1\]\]([\s\S]*?)(?=\[\[DIM2\]\]|\[\[DIM3\]\]|\[\[DIM4\]\]|$)/i, 0],
-    [/\[\[DIM2\]\]([\s\S]*?)(?=\[\[DIM3\]\]|\[\[DIM4\]\]|$)/i, 1],
-    [/\[\[DIM3\]\]([\s\S]*?)(?=\[\[DIM4\]\]|$)/i, 2],
-    [/\[\[DIM4\]\]([\s\S]*?)$/i, 3]
+function clearAqPhoto() {
+  aqUploadedDataUrl = '';
+  document.getElementById('aq-photo-input').value = '';
+  document.getElementById('aq-photo-wrap').classList.add('hidden');
+}
+
+function splitLiveFiveSections(text) {
+  const res = { diag: '', dims: ['', '', '', ''] };
+  const tags = [
+    ['diag', /\[\[DIAG\]\]([\s\S]*?)(?=\[\[DIM1\]\]|\[\[DIM2\]\]|\[\[DIM3\]\]|\[\[DIM4\]\]|$)/i],
+    ['0', /\[\[DIM1\]\]([\s\S]*?)(?=\[\[DIM2\]\]|\[\[DIM3\]\]|\[\[DIM4\]\]|$)/i],
+    ['1', /\[\[DIM2\]\]([\s\S]*?)(?=\[\[DIM3\]\]|\[\[DIM4\]\]|$)/i],
+    ['2', /\[\[DIM3\]\]([\s\S]*?)(?=\[\[DIM4\]\]|$)/i],
+    ['3', /\[\[DIM4\]\]([\s\S]*?)$/i]
   ];
-  let matched = 0;
-  for (const [re, idx] of tagPairs) {
+  let hit = false;
+  tags.forEach(([k, re]) => {
     const m = text.match(re);
-    if (m && m[1] && m[1].trim()) {
-      sections[idx] = formatRichMarkdown(m[1].trim());
-      matched++;
+    if (m && m[1]) {
+      hit = true;
+      if (k === 'diag') res.diag = m[1].trim();
+      else res.dims[Number(k)] = m[1].trim();
     }
-  }
-  if (matched >= 2) return sections;
-
-  // 2) Fallback: split cleanly on circled numbers ① ② ③ ④ headings
-  const pos = ['①', '②', '③', '④'].map(sym => {
-    const re = new RegExp('(?:^|\\n)\\s*(?:#{1,4}\\s*|\\*\\*\\s*)?' + sym, 'm');
-    const m = text.match(re);
-    return m ? m.index : -1;
   });
-  let found = 0;
-  for (let i = 0; i < 4; i++) {
-    if (pos[i] < 0) continue;
-    let end = text.length;
-    for (let j = i + 1; j < 4; j++) {
-      if (pos[j] > pos[i]) { end = pos[j]; break; }
-    }
-    const chunk = text.slice(pos[i], end).trim();
-    if (chunk) { sections[i] = formatRichMarkdown(chunk); found++; }
-  }
-  return found >= 2 ? sections : null;
+  if (!hit) res.diag = text;
+  return res;
 }
 
-function extractDiagnosisPart(text) {
-  const m = text.match(/\[\[DIAG\]\]([\s\S]*?)(?=\[\[DIM1\]\]|$)/i);
-  if (m && m[1] && m[1].trim()) return m[1].trim();
-  const idx = text.search(/(?:^|\n)\s*(?:#{1,4}\s*|\*\*\s*)?①/);
-  return idx > 20 ? text.slice(0, idx).trim() : text;
+function extractAnimHtml(raw) {
+  const mFence = raw.match(/```(?:html)?\s*([\s\S]*?)```/i);
+  if (mFence && mFence[1]) return mFence[1].trim();
+  const mDoc = raw.match(/(<!DOCTYPE html[\s\S]*<\/html>)/i) || raw.match(/(<html[\s\S]*<\/html>)/i);
+  return mDoc && mDoc[1] ? mDoc[1].trim() : '';
 }
 
-function activateAiAnimationHtml(htmlCode) {
-  const frame = document.getElementById('aq-ai-anim-frame');
-  const cnv = document.getElementById('aq-canvas');
-  const ctrls = document.getElementById('aq-controls');
-  const rdo = document.getElementById('aq-readout');
-  const badge = document.getElementById('aq-anim-mode-badge');
-  const regenBtn = document.getElementById('aq-regen-anim-btn');
-  const backBtn = document.getElementById('aq-back-preset-btn');
-  const playBtn = document.getElementById('aq-play-btn');
-  const resetBtn = document.getElementById('aq-reset-btn');
-
-  // Inject resize & error guard into generated animation HTML so it never renders blank
-  const safeHtml = htmlCode.includes('</head>')
-    ? htmlCode.replace('</head>', '<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#050811;color:#e2e8f0;font-family:sans-serif;}</style></head>')
-    : htmlCode;
-
-  frame.srcdoc = safeHtml;
-  frame.classList.remove('hidden');
-  cnv.classList.add('hidden');
-  if (ctrls) ctrls.classList.add('hidden');
-  if (rdo) rdo.classList.add('hidden');
-  if (playBtn) playBtn.classList.add('hidden');
-  if (resetBtn) resetBtn.classList.add('hidden');
-  if (regenBtn) regenBtn.classList.remove('hidden');
-  if (backBtn) backBtn.classList.remove('hidden');
-  if (badge) {
-    badge.textContent = '🤖 AI 专属拍题动画';
-    badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
-  }
-  document.getElementById('aq-sim-title').textContent = 'AI 实时专属交互数理动画（已绑定你的拍题）';
-  document.getElementById('aq-sim-desc').textContent = `由动画引擎 ${appState.engines.anim} 实时构建 · 可直接拖动动画内参数滑块`;
-}
-
-async function generateAqAnimationFromAnswer(fullText) {
-  const out = document.getElementById('aq-custom-output');
-  const animPrompt = `请根据以下这道真实数理题目与解析，编写一个【100%可运行、无外部依赖】的单文件 HTML5 Canvas 交互动画网页：
+async function generateAnimForPage(page) {
+  page.animGenerating = true;
+  if (appState.activeAqPageId === page.id) renderActiveAqPage(false);
+  const subjName = page.subject === 'physics' ? '高中物理' : '高中数学';
+  const animPrompt = `请直接识别图片与文字中的${subjName}题目，生成一个【100%可运行、零外部依赖】的单文件 HTML5 Canvas 交互动画网页：
 要求：
-1. 深色科技背景 #050811，带淡网格坐标系、青蓝(#38bdf8)/琥珀(#f59e0b)/翠绿(#34d399)/玫红(#f43f5e)高亮配色。
-2. 顶部有一个紧凑的控制栏（height:44px），包含 1-2 个带实时数值显示的参数滑块（例如动点位置、斜率 k、夹角 θ、速度 v 或参数 t）和一个「播放/暂停」按钮。
-3. 下方是一个自适应铺满剩余空间的 <canvas>（用 window.addEventListener('resize', ...) 与 clientWidth/clientHeight 精确设置宽高），动态画出题目中的核心曲线/几何图形/物理轨迹、关键点标注和实时最值或定值公式读数！
-4. 绝对不要引入任何外部 CDN 或图片，只用原生 HTML+CSS+JS 2D Canvas，确保在 iframe srcdoc 中打开即动。
-5. 只输出完整 <!DOCTYPE html> ... </html> 代码，不要任何前后解释文字。
+1. 深色背景 #050811，带淡坐标系网格、青蓝(#38bdf8)/琥珀(#f59e0b)/翠绿(#34d399)/玫红(#f43f5e)高亮配色与清晰中文标注。
+2. 顶部固定紧凑控制栏（height:44px），含 1-2 个实时参数滑块与「播放/暂停」按钮，下方 <canvas> 铺满剩余全部空间（用 ResizeObserver 或 resize 监听精确设置像素尺寸）。
+3. 动画要精准呈现本题的核心几何关系/函数曲线/物理运动轨迹，并实时显示关键数值或最值定值验证。
+4. 禁止引入任何外部 CDN，只输出完整 <!DOCTYPE html>...</html> 代码，不要任何前后解释。
+题目说明：${page.question}`;
 
-题目与解析摘要：
-${fullText.slice(0, 1800)}`;
-
-  const animResp = await callCloudModelStream({
-    modelLabel: appState.engines.anim,
-    systemPrompt: '你是顶尖数理交互可视化工程师，严格只输出完整可运行的 <!DOCTYPE html> 单文件 Canvas 交互动画代码。',
+  const raw = await callCloudModelStream({
+    modelLabel: page.animModel,
+    systemPrompt: '你是顶尖数理交互可视化工程师，直接输出可在 iframe srcdoc 中秒开的完整 <!DOCTYPE html> Canvas 交互动画代码。',
     userText: animPrompt,
-    imageDataUrl: ''
+    imageDataUrl: page.photo || ''
   });
-  let htmlCode = '';
-  const mFence = animResp.match(/```(?:html)?\s*([\s\S]*?)```/i);
-  if (mFence && mFence[1]) htmlCode = mFence[1].trim();
-  else {
-    const mDoc = animResp.match(/(<!DOCTYPE html[\s\S]*<\/html>)/i) || animResp.match(/(<html[\s\S]*<\/html>)/i);
-    if (mDoc && mDoc[1]) htmlCode = mDoc[1].trim();
-  }
+  const htmlCode = extractAnimHtml(raw);
+  page.animGenerating = false;
   if (htmlCode && (htmlCode.includes('<canvas') || htmlCode.includes('<svg'))) {
-    activateAiAnimationHtml(htmlCode);
-    out.innerHTML = `<div class="text-emerald-500 font-semibold">✅ 双引擎全部完成！上方已切换为本题专属交互动画，下方「四维一题多解」4 个标签已同步写入云端解答。</div>`;
+    page.animHtml = htmlCode;
+    aqIframeLoadedId = '';
+    saveState();
+    renderAqLibraryList();
+    if (appState.activeAqPageId === page.id) renderActiveAqPage(true);
     return true;
   }
-  throw new Error('动画引擎未输出有效 HTML 画布代码，可点「🔄 重生成动画」或切换 Gemini 3.8 Flash 重试');
+  throw new Error('动画引擎未输出有效 HTML 画布，可点「🔄 重绘动画」重试');
 }
 
 async function regenerateAqAnimation() {
-  if (!aqLastAnswerText) { showToast('请先拍题求解后再生成动画', 'warn'); return; }
+  const page = getActiveAqPage();
+  if (!page) { showToast('请先选择或新建一个拍题动画页', 'warn'); return; }
+  page.animModel = appState.engines.anim;
   const out = document.getElementById('aq-custom-output');
   out.classList.remove('hidden');
-  out.innerHTML = `<div class="text-cyan-500 font-semibold">⏳ 正在由 ${escapeHtml(appState.engines.anim)} 重新生成本题专属交互动画...</div>`;
+  out.innerHTML = `<div class="text-cyan-500 font-semibold">⏳ 正在用 ${escapeHtml(page.animModel)} 重新绘制本题专属交互动画...</div>`;
   try {
-    await generateAqAnimationFromAnswer(aqLastAnswerText);
-    showToast('已重新生成专属交互动画！', 'success');
+    await generateAnimForPage(page);
+    out.innerHTML = `<div class="text-emerald-500 font-semibold">✅ 新动画已重绘并永久覆盖保存至本页！</div>`;
+    showToast('交互动画已重绘并保存', 'success');
   } catch (err) {
-    out.innerHTML = `<div class="text-amber-500 font-semibold">⚠️ 动画生成未成功：${escapeHtml(err.message)}</div>`;
+    out.innerHTML = `<div class="text-rose-500 font-semibold">❌ 重绘失败：${escapeHtml(err.message)}</div>`;
   }
 }
 
 async function runAqCustomAnalysis() {
   const q = document.getElementById('aq-custom-prompt').value.trim();
-  if (!q && !aqUploadedDataUrl) {
-    showToast('请先上传题目照片或输入题目文字', 'warn');
-    return;
-  }
+  const customTitle = document.getElementById('aq-custom-title').value.trim();
+  if (!q && !aqUploadedDataUrl) { showToast('请先上传题目照片或输入题目描述', 'warn'); return; }
   const key = (appState.apiConfig.apiKey || '').trim();
-  if (!key) {
-    showToast('请先前往顶部「API与更新」填入你的 API Key', 'warn');
-    switchModule('system');
-    return;
-  }
+  if (!key) { showToast('请先前往顶部「API与更新」配置 API Key', 'warn'); switchModule('system'); return; }
+
+  const subj = aqComposerSubject;
+  const nowStr = new Date().toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const title = customTitle || (q ? q.slice(0, 18) + (q.length > 18 ? '...' : '') : `${subj === 'physics' ? '物理' : '数学'}拍题动画 ${nowStr}`);
+
+  const newPage = {
+    id: 'aqp_' + Date.now(),
+    subject: subj,
+    title,
+    createdAt: nowStr,
+    question: q || '识别上传的手写数理题目并给出错因与四维解法',
+    photo: aqUploadedDataUrl,
+    solverModel: appState.engines.solver,
+    animModel: appState.engines.anim,
+    diag: '',
+    dims: ['', '', '', ''],
+    animHtml: '',
+    solverRunning: true,
+    animGenerating: true
+  };
+
+  appState.aqLibrary = appState.aqLibrary || [];
+  appState.aqLibrary.unshift(newPage);
+  appState.aqLibTab = subj;
+  appState.activeAqPageId = newPage.id;
+  aqActiveDim = 'diag';
+  aqIframeLoadedId = '';
+  saveState();
+  renderAqLibraryList();
+  renderActiveAqPage(true);
 
   const out = document.getElementById('aq-custom-output');
+  const btn = document.getElementById('aq-run-btn');
   out.classList.remove('hidden');
-  out.innerHTML = `<div class="text-cyan-500 font-semibold">⏳ ① 解题引擎 (${escapeHtml(appState.engines.solver)}) 正在实时识图并生成四维解答...</div>`;
+  out.innerHTML = `<div class="text-cyan-500 font-semibold">⚡ 双引擎已并行点火！动画与五大解析栏目正在同步高速生成...</div>`;
+  btn.disabled = true;
+  btn.textContent = '⚡ 并行同步生成中...';
 
-  const card = document.getElementById('aq-live-answer-card');
-  const body = document.getElementById('aq-live-answer-body');
-  const tag = document.getElementById('aq-live-model-tag');
-  card.classList.remove('hidden');
-  tag.textContent = `解题: ${appState.engines.solver} · 动画: ${appState.engines.anim}`;
-  body.innerHTML = '<span class="text-slate-400">正在识别手写题目与推导步骤，请稍候（SSE 实时流式输出）...</span>';
-
-  aqLastQuestionText = q || '上传的数理手写题目照片';
-  const solverSys = `你是清北数理竞赛金牌私人导师。请仔细识别用户上传的题目照片（含手写步骤）和文字追问，使用规范 LaTeX 公式（行内 $...$，独立 $$...$$），并严格使用以下 5 个机器分段标签输出（不要漏掉标签）：
+  const solverSys = `你是清北${subj === 'physics' ? '物理' : '数学'}竞赛金牌私人导师。请识别图片与追问，使用规范 LaTeX 公式（$...$ 与 $$...$$），并严格用以下 5 个标签直接分段输出（不要输出多余开场白）：
 [[DIAG]]
-### 错因诊断（针对图片中的手写步骤）
-精准指出照片里手写解法的卡点、跳步或逻辑漏洞。
+精准指出手写步骤的致命错因或本题核心陷阱。
 [[DIM1]]
-### ① 高中课内基础解法
-给出考场规范满分步骤。
+高中课内考场规范满分步骤。
 [[DIM2]]
-### ② 创新简洁巧解
-给出计算量最小、最简洁的秒杀或同构/几何解法。
+计算量最小、最简洁的创新巧解或秒杀思路。
 [[DIM3]]
-### ③ 高阶竞赛/强基视角
-给出清北强基计划/竞赛二级结论与快速证明。
+清北强基计划/学科竞赛二级结论与高阶破法。
 [[DIM4]]
-### ④ 更高维度视角
-从大学微积分/射影几何/线性代数或物理守恒律的高维视角点破本质。`;
+从大学高等数学/射影几何/分析力学等更高维度点破本质。`;
 
-  try {
-    const fullText = await callCloudModelStream({
-      modelLabel: appState.engines.solver,
-      systemPrompt: solverSys,
-      userText: q || '请完整识别图片中的数理题目和我的手写过程，指出我的错误并给出四维一题多解。',
-      imageDataUrl: aqUploadedDataUrl,
-      onChunk: (acc) => {
-        const cleanDisplay = acc.replace(/\[\[(?:DIAG|DIM[1-4])\]\]/g, '');
-        body.innerHTML = formatRichMarkdown(cleanDisplay);
-        renderMathIn(body);
-        const liveDims = parseFourDimensions(acc);
-        if (liveDims) {
-          aqCustomDims = liveDims;
-          update4DSourceBadge(true);
-          selectAqDimension(0);
+  let lastUiTick = 0;
+  const solverPromise = callCloudModelStream({
+    modelLabel: newPage.solverModel,
+    systemPrompt: solverSys,
+    userText: newPage.question,
+    imageDataUrl: newPage.photo,
+    onChunk: (acc) => {
+      const parsed = splitLiveFiveSections(acc);
+      newPage.diag = parsed.diag;
+      newPage.dims = parsed.dims;
+      const now = Date.now();
+      if (now - lastUiTick > 140) {
+        lastUiTick = now;
+        if (appState.activeAqPageId === newPage.id) {
+          updateDimDots(newPage);
+          selectAqDimension(aqActiveDim);
         }
       }
-    });
-    aqLastAnswerText = fullText;
-    const parsed = parseFourDimensions(fullText);
-    if (parsed) {
-      aqCustomDims = parsed;
-      update4DSourceBadge(true);
-      selectAqDimension(0);
-      // Keep the top card focused on 错因诊断 so it doesn't duplicate the 4D tabs below, with a toggle for full text
-      const diagOnly = extractDiagnosisPart(fullText);
-      body.innerHTML = formatRichMarkdown(diagOnly) + `<div class="mt-3 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] text-cyan-500 font-semibold">👇 完整四维一题多解（①课内 / ②巧解 / ③强基 / ④高维）已自动拆解写入下方「四维一题多解工作台」四个标签页！</div>`;
-      renderMathIn(body);
     }
+  }).then((full) => {
+    const parsed = splitLiveFiveSections(full);
+    newPage.diag = parsed.diag;
+    newPage.dims = parsed.dims;
+    newPage.solverRunning = false;
+    saveState();
+    if (appState.activeAqPageId === newPage.id) {
+      updateDimDots(newPage);
+      selectAqDimension(aqActiveDim);
+    }
+    return 'ok';
+  }).catch((err) => {
+    newPage.solverRunning = false;
+    newPage.diag = `❌ 解题引擎请求失败：${err.message}`;
+    saveState();
+    if (appState.activeAqPageId === newPage.id) selectAqDimension('diag');
+    throw err;
+  });
 
-    out.innerHTML = `<div class="text-cyan-500 font-semibold">⏳ ① 四维解答已同步写入下方工作台！正在调度 ② 动画引擎 (${escapeHtml(appState.engines.anim)}) 生成本题专属交互动画...</div>`;
-    try {
-      await generateAqAnimationFromAnswer(fullText);
-      showToast('双引擎全部完成：专属交互动画 + 四维解答已就绪！', 'success');
-    } catch (animErr) {
-      const regenBtn = document.getElementById('aq-regen-anim-btn');
-      if (regenBtn) regenBtn.classList.remove('hidden');
-      out.innerHTML = `<div class="text-amber-500 font-semibold">⚠️ 四维解答已完成并写入下方 4 个标签页，但动画引擎生成失败：${escapeHtml(animErr.message)}</div>`;
-    }
-  } catch (err) {
-    body.innerHTML = `<div class="text-rose-500 font-semibold">❌ 云端求解失败：${escapeHtml(err.message)}</div><div class="text-xs text-slate-400 mt-1">排查建议：① 核对网关与模型匹配；② 如免费 Key 请切 Gemini 4 Hydrogen 或 Gemini 3.8 Flash。</div>`;
-    out.innerHTML = `<div class="text-rose-500 font-semibold">❌ 请求失败：${escapeHtml(err.message)}</div>`;
-    showToast('云端请求失败', 'error');
+  const animPromise = generateAnimForPage(newPage);
+
+  // Run BOTH engines in true parallel!
+  const [sRes, aRes] = await Promise.allSettled([solverPromise, animPromise]);
+  btn.disabled = false;
+  btn.textContent = '⚡ 同步生成动画与四维解析';
+
+  if (sRes.status === 'fulfilled' && aRes.status === 'fulfilled') {
+    out.innerHTML = `<div class="text-emerald-500 font-semibold">✅ 动画与四维解析已全部同步生成，并永久保存至「${subj === 'physics' ? '物理' : '数学'}动画馆」！</div>`;
+    showToast('新独立动画页已生成并永久保存！', 'success');
+  } else {
+    const sMsg = sRes.status === 'fulfilled' ? '解析✅' : `解析❌(${sRes.reason?.message || '失败'})`;
+    const aMsg = aRes.status === 'fulfilled' ? '动画✅' : `动画❌(${aRes.reason?.message || '失败'})`;
+    out.innerHTML = `<div class="text-amber-500 font-semibold">并行结果：${escapeHtml(sMsg)} | ${escapeHtml(aMsg)}</div>`;
   }
 }
 
-function update4DSourceBadge(isLive) {
-  const b = document.getElementById('aq-4d-source-badge');
-  if (!b) return;
-  if (isLive) {
-    b.textContent = '✅ 实时拍题云端四维解';
-    b.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
-  } else {
-    b.textContent = '内置演示案例';
-    b.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-  }
+function sendAqAnswerToMistakes() {
+  const page = getActiveAqPage();
+  if (!page) return;
+  appState.mistakes.unshift({
+    id: 'm_' + Date.now(),
+    subject: page.subject === 'physics' ? '物理' : '数学',
+    topic: page.title,
+    status: 'red',
+    selectedForPaper: true,
+    question: page.question,
+    cause: (page.diag || '').slice(0, 300),
+    variant: '已关联 AetherQuant 专属交互动画页，可在「AI 讲义对话台」继续生成 30+ 页全本讲义',
+    bridge: (page.dims?.[2] || page.dims?.[3] || '').slice(0, 260),
+    photo: page.photo || ''
+  });
+  saveState(); updateGlobalKpis();
+  showToast('已将本题与错因诊断一键收入「错题精研录」', 'success');
+}
+
+function exportAqAnswerPDF() {
+  const page = getActiveAqPage();
+  if (!page) return;
+  const stage = document.getElementById('print-stage');
+  stage.innerHTML = `
+    <div class="handout-banner" style="margin-bottom:14px;">
+      <div style="font-size:10pt;color:#93c5fd;">AETHERQUANT SCHOLAR · ${page.subject === 'physics' ? '物理' : '数学'}专属四维精解</div>
+      <div style="font-size:16pt;font-weight:800;margin-top:4px;color:#fff;">${escapeHtml(page.title)}</div>
+    </div>
+    ${page.photo ? `<img src="${page.photo}" style="max-height:220px;margin:10px 0;border-radius:8px;" />` : ''}
+    <div style="margin-top:10px;"><h3>🎯 错因诊断</h3><div>${formatRichMarkdown(page.diag)}</div></div>
+    <div style="margin-top:12px;"><h3>① 高中课内基础</h3><div>${formatRichMarkdown(page.dims?.[0])}</div></div>
+    <div style="margin-top:12px;"><h3>② 创新简洁巧解</h3><div>${formatRichMarkdown(page.dims?.[1])}</div></div>
+    <div style="margin-top:12px;"><h3>③ 高阶竞赛/强基视角</h3><div>${formatRichMarkdown(page.dims?.[2])}</div></div>
+    <div style="margin-top:12px;"><h3>④ 更高维度视角</h3><div>${formatRichMarkdown(page.dims?.[3])}</div></div>
+  `;
+  renderMathIn(stage);
+  window.print();
 }
 
 // ===================== 30+ 页《方法全书》全本出版级 PDF 流水线引擎 =====================
@@ -2614,34 +2649,6 @@ function printFullBookPDF() {
   });
 
   stage.innerHTML = html;
-  renderMathIn(stage);
-  window.print();
-}
-
-function sendAqAnswerToMistakes() {
-  if (!aqLastAnswerText) return;
-  appState.mistakes.unshift({
-    id: 'm_' + Date.now(),
-    subject: '数学',
-    topic: 'AetherQuant 拍题精研',
-    status: 'red',
-    selectedForPaper: true,
-    question: aqLastQuestionText,
-    cause: aqLastAnswerText.slice(0, 260) + (aqLastAnswerText.length > 260 ? '...' : ''),
-    variant: '可在「AI 讲义对话台」继续追问生成近10年高考同源变式',
-    bridge: '已附四维一题多解（含强基与高维视角）',
-    photo: aqUploadedDataUrl
-  });
-  saveState();
-  updateGlobalKpis();
-  showToast('已将本题与云端解答一键收入「错题精研录」！', 'success');
-}
-
-function exportAqAnswerPDF() {
-  const card = document.getElementById('aq-live-answer-card');
-  if (!card) return;
-  const stage = document.getElementById('print-stage');
-  stage.innerHTML = `<h2>AetherQuant Scholar · 云端拍题四维精解</h2>${aqUploadedDataUrl ? `<img src="${aqUploadedDataUrl}" style="max-height:220px;margin:10px 0;border-radius:8px;" />` : ''}<div>${document.getElementById('aq-live-answer-body').innerHTML}</div>`;
   renderMathIn(stage);
   window.print();
 }
