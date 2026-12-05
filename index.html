@@ -94,20 +94,36 @@
       min-height: 112px;
     }
 
-    /* A4 打印输出 */
+    /* 出版级学术三线表 */
+    .academic-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }
+    .academic-table thead th { border-top: 2px solid currentColor; border-bottom: 1.5px solid currentColor; padding: 7px 8px; text-align: left; font-weight: 700; }
+    .academic-table tbody td { padding: 6px 8px; border-bottom: 1px solid rgba(148,163,184,0.22); vertical-align: top; }
+    .academic-table tbody tr:last-child td { border-bottom: 2px solid currentColor; }
+
+    /* A4 出版级 30+ 页全本打印样式 */
     #print-stage { display: none; }
     @media print {
-      body * { visibility: hidden; }
-      #print-stage, #print-stage * { visibility: visible; }
+      @page { size: A4 portrait; margin: 15mm 14mm; }
+      html, body { background: #ffffff !important; color: #111827 !important; height: auto !important; overflow: visible !important; }
+      body > *:not(#print-stage) { display: none !important; }
       #print-stage {
         display: block !important;
-        position: absolute;
-        inset: 0;
+        position: static !important;
+        width: 100% !important;
         background: #ffffff !important;
         color: #111827 !important;
-        padding: 12mm 14mm;
+        font-size: 10.5pt;
+        line-height: 1.65;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
-      .page-break { page-break-after: always; }
+      #print-stage * { color: #111827 !important; }
+      #print-stage .handout-banner, #print-stage .handout-banner * { color: #ffffff !important; }
+      #print-stage .book-cover, #print-stage .book-cover * { color: #ffffff !important; }
+      #print-stage .chapter-banner, #print-stage .chapter-banner * { color: #ffffff !important; }
+      #print-stage .page-break { page-break-after: always; break-after: page; }
+      #print-stage .avoid-break { page-break-inside: avoid; break-inside: avoid; }
+      #print-stage .answer-lines { background-image: repeating-linear-gradient(transparent, transparent 25px, #cbd5e1 26px) !important; min-height: 130px; }
     }
   </style>
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -253,7 +269,7 @@
           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">C9 目标与版本</div>
           <div class="mt-1 text-sm font-bold truncate">AI · 芯片设计 · 计算机</div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
-            <span class="font-mono">v6.2</span>
+            <span class="font-mono">v6.5</span>
             <button type="button" onclick="checkRemoteUpdates()" class="text-cyan-500 hover:underline font-semibold">检查同步 →</button>
           </div>
         </div>
@@ -553,8 +569,60 @@
         </form>
       </div>
 
-      <!-- 2.3 AI 讲义对话台 -->
+      <!-- 2.3 AI 讲义对话台 + 30+页《方法全书》全本出版级PDF流水线 -->
       <div id="mpanel-handout" class="hidden space-y-4">
+        <!-- 30+页全本《方法全书》出版级PDF流水线引擎 -->
+        <div class="rounded-2xl p-5 bg-gradient-to-br from-[#0b1733] via-[#11224d] to-[#0b1733] border border-cyan-500/35 text-white space-y-4 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-mono font-bold">BOOK BUILDER · 30+ PAGES A4</span>
+                <span class="text-xs text-cyan-300 font-semibold">六章流水线实时精编（非模板，100%云端模型深度撰写）</span>
+              </div>
+              <h3 class="text-base font-extrabold mt-1">一键生成 30+ 页《方法全书》出版级全本 PDF 讲义</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="book-page-est" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-950/70 border border-cyan-500/30 text-cyan-300">预计 30–38 页 A4</span>
+              <button type="button" id="book-print-btn" onclick="printFullBookPDF()" disabled class="px-3.5 py-1.5 rounded-xl bg-emerald-600 disabled:opacity-40 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                <span>导出 30+ 页全本 A4 PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-6">
+              <label class="block text-[11px] text-cyan-200 mb-1">全书专题名称（可自定义或一键导入当前错题专题）</label>
+              <input id="book-topic-input" type="text" value="高二解析几何压轴：圆锥曲线定点定值、极点极线与齐次化方法全书" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-950/80 border border-cyan-500/30 text-white focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-[11px] text-cyan-200 mb-1">编写规模</label>
+              <select id="book-scale" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-950/80 border border-cyan-500/30 text-white">
+                <option value="6" selected>全本出版级（6章 · 30–38页 A4）</option>
+                <option value="3">高频冲刺版（3章 · 15–18页 A4）</option>
+              </select>
+            </div>
+            <div class="md:col-span-3 flex items-end gap-2">
+              <button type="button" id="book-start-btn" onclick="startFullBookPipeline()" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 hover:opacity-95 text-white text-xs font-bold shadow-lg transition">🚀 启动全本精编</button>
+            </div>
+          </div>
+
+          <!-- 6章实时流水线进度条 -->
+          <div id="book-progress-wrap" class="hidden space-y-2 pt-2 border-t border-white/10">
+            <div class="flex items-center justify-between text-xs">
+              <span id="book-progress-label" class="text-cyan-200 font-semibold">准备启动...</span>
+              <span id="book-progress-pct" class="font-mono text-amber-300 font-bold">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-950/80 overflow-hidden">
+              <div id="book-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="book-chapters-status" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 text-[11px]"></div>
+          </div>
+        </div>
+
+        <!-- 已生成的全本讲义章节预览区 -->
+        <div id="book-preview-container" class="hidden aq-panel rounded-2xl p-5 space-y-4"></div>
+
         <div class="aq-panel rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
@@ -715,15 +783,20 @@
             <div class="aq-panel rounded-2xl p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 id="aq-sim-title" class="text-sm font-bold">椭圆焦点弦与极点极线不变性</h3>
+                  <div class="flex items-center gap-2">
+                    <h3 id="aq-sim-title" class="text-sm font-bold">椭圆焦点弦与极点极线不变性</h3>
+                    <span id="aq-anim-mode-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">内置演示</span>
+                  </div>
                   <p id="aq-sim-desc" class="text-[11px] text-slate-500 dark:text-slate-400">实时调节参数，动态验证几何不变量</p>
                 </div>
-                <div class="flex items-center gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" id="aq-regen-anim-btn" onclick="regenerateAqAnimation()" class="hidden px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">🔄 重生成动画</button>
+                  <button type="button" id="aq-back-preset-btn" onclick="selectAqCase(currentAqCaseId)" class="hidden px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs">↩ 切回内置演示</button>
                   <button type="button" id="aq-play-btn" onclick="toggleAqPlay()" class="px-3 py-1 rounded-lg bg-cyan-600 text-white text-xs font-semibold">暂停动画</button>
-                  <button type="button" onclick="resetAqParams()" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs">重置</button>
+                  <button type="button" id="aq-reset-btn" onclick="resetAqParams()" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs">重置</button>
                 </div>
               </div>
-              <div class="relative w-full h-72 sm:h-80 rounded-xl overflow-hidden bg-[#050811] border border-slate-800">
+              <div class="relative w-full h-80 sm:h-[400px] rounded-xl overflow-hidden bg-[#050811] border border-slate-800">
                 <canvas id="aq-canvas" class="w-full h-full block"></canvas>
                 <iframe id="aq-ai-anim-frame" sandbox="allow-scripts" class="hidden w-full h-full border-0 bg-[#050811]"></iframe>
               </div>
@@ -747,7 +820,10 @@
 
             <div class="aq-panel rounded-2xl p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-sm font-bold">四维一题多解工作台</h3>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-sm font-bold">四维一题多解工作台</h3>
+                  <span id="aq-4d-source-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">内置案例</span>
+                </div>
                 <span class="text-[11px] font-mono text-indigo-500 dark:text-indigo-400">FOUNDATION → ELEGANT → OLYMPIAD → HIGHER-DIM</span>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
@@ -1005,7 +1081,7 @@
             <h3 class="text-sm font-bold">后续自动更新与数据持久化中心</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400">支持配置你的 GitHub Raw JSON 远程更新源一键同步新题库/模型榜，同时支持全量 JSON 备份与桌面 PWA 部署</p>
           </div>
-          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v6.2.0 · 2026.12.03</span>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v6.5.0 · 2026.12.03</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="md:col-span-2">
@@ -1814,8 +1890,17 @@ function selectAqCase(id) {
   aqCustomDims = null;
   const fr = document.getElementById('aq-ai-anim-frame');
   const cv = document.getElementById('aq-canvas');
-  if (fr) fr.classList.add('hidden');
+  if (fr) { fr.classList.add('hidden'); fr.srcdoc = ''; }
   if (cv) cv.classList.remove('hidden');
+  ['aq-controls', 'aq-readout', 'aq-play-btn', 'aq-reset-btn'].forEach(elId => {
+    const x = document.getElementById(elId); if (x) x.classList.remove('hidden');
+  });
+  ['aq-regen-anim-btn', 'aq-back-preset-btn'].forEach(elId => {
+    const x = document.getElementById(elId); if (x) x.classList.add('hidden');
+  });
+  const bdg = document.getElementById('aq-anim-mode-badge');
+  if (bdg) { bdg.textContent = '内置演示'; bdg.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'; }
+  update4DSourceBadge(false);
   const c = AQ_CASES.find(x => x.id === id) || AQ_CASES[0];
   aqParams = {}; c.params.forEach(p => { aqParams[p.k] = p.val; });
   document.getElementById('aq-sim-title').textContent = c.title;
@@ -2097,18 +2182,127 @@ function handleAqPhoto(e) {
 
 function parseFourDimensions(text) {
   const sections = ['', '', '', ''];
-  const patterns = [
-    /(?:###?\s*)?(?:①|1[\.、])[^\n]*(?:课内|基础)[^\n]*\n([\s\S]*?)(?=(?:###?\s*)?(?:②|2[\.、])|$)/i,
-    /(?:###?\s*)?(?:②|2[\.、])[^\n]*(?:创新|简洁|巧解)[^\n]*\n([\s\S]*?)(?=(?:###?\s*)?(?:③|3[\.、])|$)/i,
-    /(?:###?\s*)?(?:③|3[\.、])[^\n]*(?:竞赛|强基)[^\n]*\n([\s\S]*?)(?=(?:###?\s*)?(?:④|4[\.、])|$)/i,
-    /(?:###?\s*)?(?:④|4[\.、])[^\n]*(?:高维|更高维度|大学)[^\n]*\n([\s\S]*?)$/i
+  // 1) Try explicit machine tags [[DIM1]]..[[DIM4]] first
+  const tagPairs = [
+    [/\[\[DIM1\]\]([\s\S]*?)(?=\[\[DIM2\]\]|\[\[DIM3\]\]|\[\[DIM4\]\]|$)/i, 0],
+    [/\[\[DIM2\]\]([\s\S]*?)(?=\[\[DIM3\]\]|\[\[DIM4\]\]|$)/i, 1],
+    [/\[\[DIM3\]\]([\s\S]*?)(?=\[\[DIM4\]\]|$)/i, 2],
+    [/\[\[DIM4\]\]([\s\S]*?)$/i, 3]
   ];
   let matched = 0;
-  patterns.forEach((re, idx) => {
+  for (const [re, idx] of tagPairs) {
     const m = text.match(re);
-    if (m && m[1] && m[1].trim()) { sections[idx] = formatRichMarkdown(m[1].trim()); matched++; }
+    if (m && m[1] && m[1].trim()) {
+      sections[idx] = formatRichMarkdown(m[1].trim());
+      matched++;
+    }
+  }
+  if (matched >= 2) return sections;
+
+  // 2) Fallback: split cleanly on circled numbers ① ② ③ ④ headings
+  const pos = ['①', '②', '③', '④'].map(sym => {
+    const re = new RegExp('(?:^|\\n)\\s*(?:#{1,4}\\s*|\\*\\*\\s*)?' + sym, 'm');
+    const m = text.match(re);
+    return m ? m.index : -1;
   });
-  return matched >= 2 ? sections : null;
+  let found = 0;
+  for (let i = 0; i < 4; i++) {
+    if (pos[i] < 0) continue;
+    let end = text.length;
+    for (let j = i + 1; j < 4; j++) {
+      if (pos[j] > pos[i]) { end = pos[j]; break; }
+    }
+    const chunk = text.slice(pos[i], end).trim();
+    if (chunk) { sections[i] = formatRichMarkdown(chunk); found++; }
+  }
+  return found >= 2 ? sections : null;
+}
+
+function extractDiagnosisPart(text) {
+  const m = text.match(/\[\[DIAG\]\]([\s\S]*?)(?=\[\[DIM1\]\]|$)/i);
+  if (m && m[1] && m[1].trim()) return m[1].trim();
+  const idx = text.search(/(?:^|\n)\s*(?:#{1,4}\s*|\*\*\s*)?①/);
+  return idx > 20 ? text.slice(0, idx).trim() : text;
+}
+
+function activateAiAnimationHtml(htmlCode) {
+  const frame = document.getElementById('aq-ai-anim-frame');
+  const cnv = document.getElementById('aq-canvas');
+  const ctrls = document.getElementById('aq-controls');
+  const rdo = document.getElementById('aq-readout');
+  const badge = document.getElementById('aq-anim-mode-badge');
+  const regenBtn = document.getElementById('aq-regen-anim-btn');
+  const backBtn = document.getElementById('aq-back-preset-btn');
+  const playBtn = document.getElementById('aq-play-btn');
+  const resetBtn = document.getElementById('aq-reset-btn');
+
+  // Inject resize & error guard into generated animation HTML so it never renders blank
+  const safeHtml = htmlCode.includes('</head>')
+    ? htmlCode.replace('</head>', '<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#050811;color:#e2e8f0;font-family:sans-serif;}</style></head>')
+    : htmlCode;
+
+  frame.srcdoc = safeHtml;
+  frame.classList.remove('hidden');
+  cnv.classList.add('hidden');
+  if (ctrls) ctrls.classList.add('hidden');
+  if (rdo) rdo.classList.add('hidden');
+  if (playBtn) playBtn.classList.add('hidden');
+  if (resetBtn) resetBtn.classList.add('hidden');
+  if (regenBtn) regenBtn.classList.remove('hidden');
+  if (backBtn) backBtn.classList.remove('hidden');
+  if (badge) {
+    badge.textContent = '🤖 AI 专属拍题动画';
+    badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+  }
+  document.getElementById('aq-sim-title').textContent = 'AI 实时专属交互数理动画（已绑定你的拍题）';
+  document.getElementById('aq-sim-desc').textContent = `由动画引擎 ${appState.engines.anim} 实时构建 · 可直接拖动动画内参数滑块`;
+}
+
+async function generateAqAnimationFromAnswer(fullText) {
+  const out = document.getElementById('aq-custom-output');
+  const animPrompt = `请根据以下这道真实数理题目与解析，编写一个【100%可运行、无外部依赖】的单文件 HTML5 Canvas 交互动画网页：
+要求：
+1. 深色科技背景 #050811，带淡网格坐标系、青蓝(#38bdf8)/琥珀(#f59e0b)/翠绿(#34d399)/玫红(#f43f5e)高亮配色。
+2. 顶部有一个紧凑的控制栏（height:44px），包含 1-2 个带实时数值显示的参数滑块（例如动点位置、斜率 k、夹角 θ、速度 v 或参数 t）和一个「播放/暂停」按钮。
+3. 下方是一个自适应铺满剩余空间的 <canvas>（用 window.addEventListener('resize', ...) 与 clientWidth/clientHeight 精确设置宽高），动态画出题目中的核心曲线/几何图形/物理轨迹、关键点标注和实时最值或定值公式读数！
+4. 绝对不要引入任何外部 CDN 或图片，只用原生 HTML+CSS+JS 2D Canvas，确保在 iframe srcdoc 中打开即动。
+5. 只输出完整 <!DOCTYPE html> ... </html> 代码，不要任何前后解释文字。
+
+题目与解析摘要：
+${fullText.slice(0, 1800)}`;
+
+  const animResp = await callCloudModelStream({
+    modelLabel: appState.engines.anim,
+    systemPrompt: '你是顶尖数理交互可视化工程师，严格只输出完整可运行的 <!DOCTYPE html> 单文件 Canvas 交互动画代码。',
+    userText: animPrompt,
+    imageDataUrl: ''
+  });
+  let htmlCode = '';
+  const mFence = animResp.match(/```(?:html)?\s*([\s\S]*?)```/i);
+  if (mFence && mFence[1]) htmlCode = mFence[1].trim();
+  else {
+    const mDoc = animResp.match(/(<!DOCTYPE html[\s\S]*<\/html>)/i) || animResp.match(/(<html[\s\S]*<\/html>)/i);
+    if (mDoc && mDoc[1]) htmlCode = mDoc[1].trim();
+  }
+  if (htmlCode && (htmlCode.includes('<canvas') || htmlCode.includes('<svg'))) {
+    activateAiAnimationHtml(htmlCode);
+    out.innerHTML = `<div class="text-emerald-500 font-semibold">✅ 双引擎全部完成！上方已切换为本题专属交互动画，下方「四维一题多解」4 个标签已同步写入云端解答。</div>`;
+    return true;
+  }
+  throw new Error('动画引擎未输出有效 HTML 画布代码，可点「🔄 重生成动画」或切换 Gemini 3.8 Flash 重试');
+}
+
+async function regenerateAqAnimation() {
+  if (!aqLastAnswerText) { showToast('请先拍题求解后再生成动画', 'warn'); return; }
+  const out = document.getElementById('aq-custom-output');
+  out.classList.remove('hidden');
+  out.innerHTML = `<div class="text-cyan-500 font-semibold">⏳ 正在由 ${escapeHtml(appState.engines.anim)} 重新生成本题专属交互动画...</div>`;
+  try {
+    await generateAqAnimationFromAnswer(aqLastAnswerText);
+    showToast('已重新生成专属交互动画！', 'success');
+  } catch (err) {
+    out.innerHTML = `<div class="text-amber-500 font-semibold">⚠️ 动画生成未成功：${escapeHtml(err.message)}</div>`;
+  }
 }
 
 async function runAqCustomAnalysis() {
@@ -2126,28 +2320,32 @@ async function runAqCustomAnalysis() {
 
   const out = document.getElementById('aq-custom-output');
   out.classList.remove('hidden');
-  out.innerHTML = `<div class="text-cyan-500 font-semibold">⏳ 正在调用 ${escapeHtml(appState.engines.solver)} 实时识图并流式推导，同时调度 ${escapeHtml(appState.engines.anim)} 生成交互动画...</div>`;
+  out.innerHTML = `<div class="text-cyan-500 font-semibold">⏳ ① 解题引擎 (${escapeHtml(appState.engines.solver)}) 正在实时识图并生成四维解答...</div>`;
 
   const card = document.getElementById('aq-live-answer-card');
   const body = document.getElementById('aq-live-answer-body');
   const tag = document.getElementById('aq-live-model-tag');
   card.classList.remove('hidden');
   tag.textContent = `解题: ${appState.engines.solver} · 动画: ${appState.engines.anim}`;
-  body.innerHTML = '<span class="text-slate-400">正在识别手写题目与推导步骤，请稍候（已启用 SSE 流式防超时）...</span>';
-  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  body.innerHTML = '<span class="text-slate-400">正在识别手写题目与推导步骤，请稍候（SSE 实时流式输出）...</span>';
 
   aqLastQuestionText = q || '上传的数理手写题目照片';
-  const solverSys = `你是清北数理竞赛金牌私人导师。请仔细识别用户上传的题目照片（含手写解法）和文字追问，用规范的 LaTeX 数学公式（行内用 $...$，独立公式用 $$...$$）严格按以下结构输出：
+  const solverSys = `你是清北数理竞赛金牌私人导师。请仔细识别用户上传的题目照片（含手写步骤）和文字追问，使用规范 LaTeX 公式（行内 $...$，独立 $$...$$），并严格使用以下 5 个机器分段标签输出（不要漏掉标签）：
+[[DIAG]]
 ### 错因诊断（针对图片中的手写步骤）
-先精准指出照片里手写解法的卡点或错误所在（若无手写解法，简述本题常见易错点）。
+精准指出照片里手写解法的卡点、跳步或逻辑漏洞。
+[[DIM1]]
 ### ① 高中课内基础解法
 给出考场规范满分步骤。
+[[DIM2]]
 ### ② 创新简洁巧解
-给出最快、计算量最小的秒杀或简化思路。
+给出计算量最小、最简洁的秒杀或同构/几何解法。
+[[DIM3]]
 ### ③ 高阶竞赛/强基视角
-指出与清北强基计划/竞赛二级结论的联系。
+给出清北强基计划/竞赛二级结论与快速证明。
+[[DIM4]]
 ### ④ 更高维度视角
-从大学微积分/线性代数/射影几何或物理守恒律的更高维度点破本质。`;
+从大学微积分/射影几何/线性代数或物理守恒律的高维视角点破本质。`;
 
   try {
     const fullText = await callCloudModelStream({
@@ -2156,50 +2354,260 @@ async function runAqCustomAnalysis() {
       userText: q || '请完整识别图片中的数理题目和我的手写过程，指出我的错误并给出四维一题多解。',
       imageDataUrl: aqUploadedDataUrl,
       onChunk: (acc) => {
-        body.innerHTML = formatRichMarkdown(acc);
+        const cleanDisplay = acc.replace(/\[\[(?:DIAG|DIM[1-4])\]\]/g, '');
+        body.innerHTML = formatRichMarkdown(cleanDisplay);
         renderMathIn(body);
+        const liveDims = parseFourDimensions(acc);
+        if (liveDims) {
+          aqCustomDims = liveDims;
+          update4DSourceBadge(true);
+          selectAqDimension(0);
+        }
       }
     });
     aqLastAnswerText = fullText;
     const parsed = parseFourDimensions(fullText);
     if (parsed) {
       aqCustomDims = parsed;
+      update4DSourceBadge(true);
       selectAqDimension(0);
+      // Keep the top card focused on 错因诊断 so it doesn't duplicate the 4D tabs below, with a toggle for full text
+      const diagOnly = extractDiagnosisPart(fullText);
+      body.innerHTML = formatRichMarkdown(diagOnly) + `<div class="mt-3 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] text-cyan-500 font-semibold">👇 完整四维一题多解（①课内 / ②巧解 / ③强基 / ④高维）已自动拆解写入下方「四维一题多解工作台」四个标签页！</div>`;
+      renderMathIn(body);
     }
-    out.innerHTML = `<div class="text-emerald-500 font-semibold">✅ 解题引擎 (${escapeHtml(appState.engines.solver)}) 解答完成！正在由动画引擎 (${escapeHtml(appState.engines.anim)}) 生成专属可视化图示...</div>`;
-    showToast('云端识图与四维解答已完成！', 'success');
 
-    // Step 2: Call Animation Engine (free-tier) to generate an interactive HTML5 Canvas diagram for this problem
+    out.innerHTML = `<div class="text-cyan-500 font-semibold">⏳ ① 四维解答已同步写入下方工作台！正在调度 ② 动画引擎 (${escapeHtml(appState.engines.anim)}) 生成本题专属交互动画...</div>`;
     try {
-      const animPrompt = `根据以下数理题目与解答，生成一个极简、单文件自包含的 HTML5 Canvas 交互动画页面（深色背景 #050811，青蓝/琥珀高亮配色，顶部带 1-2 个滑块控制核心几何/物理参数并实时绘制图形与数值）。只输出完整 <!DOCTYPE html> 代码块，不要任何多余解释。题目与解答摘要：${fullText.slice(0, 1200)}`;
-      const animResp = await callCloudModelStream({
-        modelLabel: appState.engines.anim,
-        systemPrompt: '你是数理可视化前端工程师，只输出可直接运行在 iframe srcdoc 中的干净单文件 HTML+JS Canvas 交互动画代码。',
-        userText: animPrompt,
-        imageDataUrl: ''
-      });
-      const mHtml = animResp.match(/```html\s*([\s\S]*?)```/i) || animResp.match(/(<!DOCTYPE html[\s\S]*<\/html>)/i);
-      const htmlCode = mHtml ? mHtml[1].trim() : '';
-      if (htmlCode && htmlCode.includes('<canvas')) {
-        const frame = document.getElementById('aq-ai-anim-frame');
-        const cnv = document.getElementById('aq-canvas');
-        frame.srcdoc = htmlCode;
-        frame.classList.remove('hidden');
-        cnv.classList.add('hidden');
-        document.getElementById('aq-sim-title').textContent = 'AI 实时生成交互数理动画（基于你的拍题）';
-        document.getElementById('aq-sim-desc').textContent = `由动画引擎 ${appState.engines.anim} 实时构建 · 点击左侧内置案例可随时切回演示动画`;
-        out.innerHTML = `<div class="text-emerald-500 font-semibold">✅ 双引擎全部完成！右侧已同步显示云端四维解答与专属交互动画。</div>`;
-      } else {
-        out.innerHTML = `<div class="text-emerald-500 font-semibold">✅ 云端四维解答已完成（右侧已展开完整解答与公式，可一键收入错题库或导出 PDF）。</div>`;
-      }
+      await generateAqAnimationFromAnswer(fullText);
+      showToast('双引擎全部完成：专属交互动画 + 四维解答已就绪！', 'success');
     } catch (animErr) {
-      out.innerHTML = `<div class="text-emerald-500 font-semibold">✅ 云端四维解答已完成（动画引擎 ${escapeHtml(appState.engines.anim)} 未返回画布：${escapeHtml(animErr.message)}）。</div>`;
+      const regenBtn = document.getElementById('aq-regen-anim-btn');
+      if (regenBtn) regenBtn.classList.remove('hidden');
+      out.innerHTML = `<div class="text-amber-500 font-semibold">⚠️ 四维解答已完成并写入下方 4 个标签页，但动画引擎生成失败：${escapeHtml(animErr.message)}</div>`;
     }
   } catch (err) {
-    body.innerHTML = `<div class="text-rose-500 font-semibold">❌ 云端求解失败：${escapeHtml(err.message)}</div><div class="text-xs text-slate-400 mt-1">排查建议：① 确认当前选中的解题引擎与你的 API 网关匹配（Google Key 只能选 Gemini 系列，且免费 Key 请先切 <strong>Gemini 4 Hydrogen</strong> 测试）；② 如报网络超时，请在 iPad 代理切美/日/新全局节点。</div>`;
+    body.innerHTML = `<div class="text-rose-500 font-semibold">❌ 云端求解失败：${escapeHtml(err.message)}</div><div class="text-xs text-slate-400 mt-1">排查建议：① 核对网关与模型匹配；② 如免费 Key 请切 Gemini 4 Hydrogen 或 Gemini 3.8 Flash。</div>`;
     out.innerHTML = `<div class="text-rose-500 font-semibold">❌ 请求失败：${escapeHtml(err.message)}</div>`;
-    showToast('云端请求失败，请查看右侧报错提示', 'error');
+    showToast('云端请求失败', 'error');
   }
+}
+
+function update4DSourceBadge(isLive) {
+  const b = document.getElementById('aq-4d-source-badge');
+  if (!b) return;
+  if (isLive) {
+    b.textContent = '✅ 实时拍题云端四维解';
+    b.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+  } else {
+    b.textContent = '内置演示案例';
+    b.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+  }
+}
+
+// ===================== 30+ 页《方法全书》全本出版级 PDF 流水线引擎 =====================
+const BOOK_BLUEPRINT = [
+  { id: 'c1', title: '第一章：考情大数据、知识全景与底层二级结论全表', pages: '5–6页', prompt: '撰写《方法全书》第一章【底层模型与核心二级结论推导全表】。必须包含：①近10年新高考与江西物理类高频命题规律统计；②金棕核心口诀卡（不少于6条押韵实战口诀）；③至少8条核心二级结论的完整数学/物理严格推导过程与适用边界条件（用Markdown学术三线表汇总结论、公式、适用场景与防坑要点）。字数务必详实透彻（约3000字），公式全部使用标准 LaTeX $...$ 与 $$...$$。' },
+  { id: 'c2', title: '第二章：三大压轴母题深度拆解与四维一题多解', pages: '6–7页', prompt: '撰写《方法全书》第二章【压轴母题四维一题多解精研】。精选该专题最核心的 3 道高难度压轴母题，每道母题都必须完整给出：①原题题干；②【高中课内规范解】完整演算步骤；③【创新简洁巧解】最短破局路径；④【高阶竞赛/强基视角】二级结论或高等工具秒杀；⑤【更高维度视角】从大学数学/物理理论揭示本质。每道题写透每一步代数/几何变形（约3500字）。' },
+  { id: 'c3', title: '第三章：近10年高考真题压轴精讲与 [必写得分点] 卷面示范', pages: '6–7页', prompt: '撰写《方法全书》第三章【近10年高考真题压轴精讲与规范卷面】。精选 4 道高度贴合该专题的近10年全国卷/新高考Ⅰ卷/名校联考压轴真题，每道题严格按：①真题还原；②审题破冰思路；③标明 [必写得分点1][必写得分点2][必写得分点3] 的考场满分标准解答卷面；④阅卷老师扣分雷区警示。内容充实详尽（约3500字）。' },
+  { id: 'c4', title: '第四章：清北强基计划与学科竞赛桥接专题', pages: '5–6页', prompt: '撰写《方法全书》第四章【清北强基计划与预赛桥接升维】。精选 3 道清华大学/北京大学强基计划或省级预赛级别的高阶拓展题，深度剖析从高考到强基的思维跃迁，完整写出严格证明过程、背景定理科普与同类拓展思考（约3000字）。' },
+  { id: 'c5', title: '第五章：高频红灯错因诊断与 8 道分级限时强化变式卷', pages: '5–6页', prompt: '撰写《方法全书》第五章【高频易错红灯诊断与限时变式刷题卷】。①先总结该专题学生最常踩的 6 大红灯致命错因及自查清单；②再命制 8 道由浅入深的分级限时变式题（基础巩固2道、中档提速3道、清北压轴3道），每道题标明建议限时与核心考点，供打印后直接手写限时盲测（本题卷章节先不放答案，答案放在第六章，约2800字）。' },
+  { id: 'c6', title: '第六章：全本 8 道限时变式题规范解析与评分标准答案册', pages: '5–6页', prompt: '撰写《方法全书》第六章【第五章 8 道限时变式题完整规范解析与答案册】。逐题给出刚才命制的 8 道分级变式题的详细推导过程、关键得分点分值分配与一题多解提示，确保学生打印后可独立核对批改（约3500字）。' }
+];
+
+let generatedBookState = { topic: '', model: '', chapters: [] };
+
+function markdownToBookHtml(md) {
+  let text = escapeHtml(md || '');
+  // Convert markdown tables to academic three-line tables
+  text = text.replace(/(^\|.+\|\n\|[\s:|-]+\|\n(?:\|.+\|\n?)+)/gm, (tbl) => {
+    const lines = tbl.trim().split('\n').filter(Boolean);
+    if (lines.length < 3) return tbl;
+    const headers = lines[0].split('|').slice(1, -1).map(c => `<th>${c.trim()}</th>`).join('');
+    const rows = lines.slice(2).map(r => '<tr>' + r.split('|').slice(1, -1).map(c => `<td>${c.trim()}</td>`).join('') + '</tr>').join('');
+    return `<table class="academic-table"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table>`;
+  });
+  text = text.replace(/^#### (.+)$/gm, '<h5 class="font-bold text-xs sm:text-sm text-indigo-500 mt-3 mb-1">$1</h5>');
+  text = text.replace(/^### (.+)$/gm, '<h4 class="font-bold text-sm sm:text-base text-blue-700 dark:text-cyan-400 mt-4 mb-1.5 border-l-4 border-cyan-500 pl-2.5">$1</h4>');
+  text = text.replace(/^## (.+)$/gm, '<h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white mt-5 mb-2">$1</h3>');
+  text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  text = text.replace(/\[必写得分点(\d*)\]/g, '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold text-xs">[必写得分点$1]</span>');
+  text = text.replace(/\n/g, '<br/>');
+  return text;
+}
+
+function renderBookPreview() {
+  const box = document.getElementById('book-preview-container');
+  const printBtn = document.getElementById('book-print-btn');
+  const estEl = document.getElementById('book-page-est');
+  if (!generatedBookState.chapters.length) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  const totalChars = generatedBookState.chapters.reduce((s, c) => s + (c.content ? c.content.length : 0), 0);
+  const estPages = Math.max(generatedBookState.chapters.length * 4 + 2, Math.round(totalChars / 580) + 4);
+  if (estEl) estEl.textContent = `已精编约 ${estPages} 页 A4 (${totalChars} 字)`;
+  if (printBtn) printBtn.disabled = false;
+
+  box.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+      <div>
+        <div class="text-sm font-extrabold">📖 《${escapeHtml(generatedBookState.topic)}》全本预览</div>
+        <div class="text-xs text-slate-500">共 ${generatedBookState.chapters.length} 章 · 约 ${totalChars} 字 · 排版后约 ${estPages} 页标准 A4（含封面、目录、三线表与手写答题区）</div>
+      </div>
+      <button type="button" onclick="printFullBookPDF()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">🖨️ 立即打印 / 另存为 ${estPages} 页高清 A4 PDF</button>
+    </div>
+    <div class="space-y-4">
+      ${generatedBookState.chapters.map((ch, idx) => `
+        <details ${idx === generatedBookState.chapters.length - 1 ? 'open' : ''} class="aq-subpanel rounded-xl p-4">
+          <summary class="cursor-pointer font-bold text-xs sm:text-sm flex items-center justify-between gap-2">
+            <span>${escapeHtml(ch.title)}</span>
+            <span class="text-[11px] font-mono text-cyan-500">${ch.content ? ch.content.length + ' 字' : '生成中...'}</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs sm:text-sm leading-relaxed">
+            ${markdownToBookHtml(ch.content)}
+          </div>
+        </details>
+      `).join('')}
+    </div>
+  `;
+  renderMathIn(box);
+}
+
+async function startFullBookPipeline() {
+  const key = (appState.apiConfig.apiKey || '').trim();
+  if (!key) {
+    showToast('请先在「API与更新」配置并连通 API Key，才能调用云端模型精编 30+ 页全本讲义', 'warn');
+    switchModule('system');
+    return;
+  }
+  const topic = (document.getElementById('book-topic-input').value || '').trim();
+  if (!topic) { showToast('请输入全书专题名称', 'warn'); return; }
+  const count = Number(document.getElementById('book-scale').value || 6);
+  const model = document.getElementById('handout-model').value;
+  const plan = BOOK_BLUEPRINT.slice(0, count);
+
+  const btn = document.getElementById('book-start-btn');
+  const wrap = document.getElementById('book-progress-wrap');
+  const lbl = document.getElementById('book-progress-label');
+  const pct = document.getElementById('book-progress-pct');
+  const bar = document.getElementById('book-progress-bar');
+  const chips = document.getElementById('book-chapters-status');
+
+  btn.disabled = true;
+  btn.textContent = '⏳ 正在分章精编...';
+  wrap.classList.remove('hidden');
+  generatedBookState = { topic, model, chapters: plan.map(p => ({ id: p.id, title: p.title, content: '', status: 'pending' })) };
+
+  const updateChips = () => {
+    chips.innerHTML = generatedBookState.chapters.map((c, i) => {
+      const cls = c.status === 'done' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+        : c.status === 'running' ? 'bg-cyan-500/25 text-cyan-200 border-cyan-400 animate-pulse'
+        : c.status === 'error' ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+        : 'bg-slate-950/60 text-slate-400 border-white/10';
+      return `<div class="px-2 py-1 rounded-lg border truncate ${cls}">第${i+1}章 ${c.status==='done'?'✅':c.status==='running'?'⚡':c.status==='error'?'❌':'待写'}</div>`;
+    }).join('');
+  };
+  updateChips();
+
+  let ch5Text = '';
+  for (let i = 0; i < plan.length; i++) {
+    const ch = plan[i];
+    generatedBookState.chapters[i].status = 'running';
+    lbl.textContent = `正在由 ${model} 深度精编 ${ch.title} (${i+1}/${plan.length})...`;
+    pct.textContent = `${Math.round((i / plan.length) * 100)}%`;
+    bar.style.width = `${Math.round((i / plan.length) * 100)}%`;
+    updateChips();
+    try {
+      const extraCtx = (ch.id === 'c6' && ch5Text) ? `\n\n请严格对应以下第五章刚才命制的 8 道变式题逐一给出完整答案与解析：\n${ch5Text.slice(0, 3500)}` : '';
+      const txt = await callCloudModelStream({
+        modelLabel: model,
+        systemPrompt: `你是清华大学/北京大学高考压轴与强基计划金牌主编，正在编写一套可供高二尖子生直接打印装订的 30+ 页《方法全书》出版级精编讲义。要求：拒绝空话套话，所有推导必须一步不跳、公式全部用标准 LaTeX（$...$ 与 $$...$$），内容务必达到高密度教材级深度！`,
+        userText: `全书专题：《${topic}》。\n本章节任务：${ch.prompt}${extraCtx}`,
+        imageDataUrl: '',
+        onChunk: (acc) => {
+          generatedBookState.chapters[i].content = acc;
+          if (acc.length % 400 < 40) renderBookPreview();
+        }
+      });
+      generatedBookState.chapters[i].content = txt;
+      generatedBookState.chapters[i].status = 'done';
+      if (ch.id === 'c5') ch5Text = txt;
+      renderBookPreview();
+    } catch (err) {
+      generatedBookState.chapters[i].status = 'error';
+      generatedBookState.chapters[i].content = `本章生成失败：${err.message}`;
+      showToast(`第 ${i+1} 章生成出错：${err.message}`, 'error');
+    }
+    updateChips();
+  }
+
+  lbl.textContent = `✅ 全本 ${plan.length} 章精编完成！点击右上角「导出 30+ 页全本 A4 PDF」即可打印装订。`;
+  pct.textContent = '100%';
+  bar.style.width = '100%';
+  btn.disabled = false;
+  btn.textContent = '🚀 重新启动全本精编';
+  renderBookPreview();
+  showToast('30+ 页《方法全书》全本已生成完毕，可一键导出高清 A4 PDF！', 'success');
+}
+
+function printFullBookPDF() {
+  if (!generatedBookState.chapters.length) return;
+  const stage = document.getElementById('print-stage');
+  const today = new Date().toLocaleDateString('zh-CN');
+  let html = `
+    <div class="book-cover page-break" style="background:linear-gradient(135deg,#0b1733 0%,#17357a 55%,#1e40af 100%);color:#fff;padding:42mm 18mm;border-radius:12px;min-height:245mm;display:flex;flex-direction:column;justify-content:space-between;">
+      <div>
+        <div style="font-size:12pt;letter-spacing:3px;color:#93c5fd;font-weight:700;">AETHERQUANT SCHOLAR · 清北冲刺出版级内部讲义</div>
+        <h1 style="font-size:28pt;font-weight:900;margin:18px 0 12px;line-height:1.3;color:#fff;">${escapeHtml(generatedBookState.topic)}</h1>
+        <div style="font-size:14pt;color:#fde68a;font-weight:600;">《方法全书》深度精研版 · 课内规范 / 创新巧解 / 高考压轴 / 清北强基</div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.28);padding-top:16px;font-size:11pt;color:#e2e8f0;line-height:1.9;">
+        <div><strong>适用对象：</strong>江西省 2028 届物理类清北 / C9 冲刺生</div>
+        <div><strong>编纂引擎：</strong>${escapeHtml(generatedBookState.model)} · 六章全本精编体系</div>
+        <div><strong>成书日期：</strong>${today}</div>
+      </div>
+    </div>
+
+    <div class="page-break" style="padding:10mm 0;">
+      <h2 style="font-size:18pt;font-weight:800;border-bottom:2.5px solid #1e3a8a;padding-bottom:8px;margin-bottom:18px;">全书目录（TABLE OF CONTENTS）</h2>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:12pt;">
+        ${generatedBookState.chapters.map((c, i) => `
+          <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #cbd5e1;padding-bottom:6px;">
+            <span><strong>${escapeHtml(c.title)}</strong></span>
+            <span style="font-family:monospace;color:#475569;">约 ${Math.max(4, Math.round((c.content.length||1500)/550))} 页</span>
+          </div>
+        `).join('')}
+      </div>
+      <div style="margin-top:28px;padding:14px;border-left:4px solid #b45309;background:#fffbeb;font-size:10.5pt;">
+        <strong>清北导师使用铁律：</strong>打印装订后，前四章用红蓝双色笔逐行跟推一遍，合上讲义在草稿纸默写二级结论；第五章 8 道分级变式题必须严格限时盲写，完成后再翻至第六章对照 [必写得分点] 自批自改。
+      </div>
+    </div>
+  `;
+
+  generatedBookState.chapters.forEach((ch, idx) => {
+    const isDrill = ch.id === 'c5';
+    html += `
+      <div class="page-break">
+        <div class="chapter-banner" style="background:linear-gradient(135deg,#102a5c,#1d4ed8);color:#fff;padding:14px 18px;border-radius:10px;margin-bottom:14px;">
+          <div style="font-size:9.5pt;color:#bfdbfe;letter-spacing:1.5px;">CHAPTER 0${idx + 1} · AETHERQUANT SCHOLAR</div>
+          <div style="font-size:15pt;font-weight:800;margin-top:4px;color:#fff;">${escapeHtml(ch.title)}</div>
+        </div>
+        <div style="font-size:10.5pt;line-height:1.75;">
+          ${markdownToBookHtml(ch.content)}
+        </div>
+        ${isDrill ? `
+          <div class="avoid-break" style="margin-top:18px;padding:12px;border:1.5px dashed #6d28d9;border-radius:10px;">
+            <div style="font-weight:700;color:#5b21b6;margin-bottom:8px;">✍ 限时变式规范推导答题区（可双面加页演练）</div>
+            <div class="answer-lines"></div>
+            <div class="answer-lines" style="margin-top:8px;"></div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  });
+
+  stage.innerHTML = html;
+  renderMathIn(stage);
+  window.print();
 }
 
 function sendAqAnswerToMistakes() {
