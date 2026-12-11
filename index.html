@@ -126,13 +126,6 @@
       #print-stage .answer-lines { background-image: repeating-linear-gradient(transparent, transparent 25px, #cbd5e1 26px) !important; min-height: 130px; }
     }
   </style>
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AetherQuant" />
-  <meta name="theme-color" content="#060911" />
 </head>
 <body class="min-h-screen antialiased selection:bg-cyan-500/30">
 
@@ -269,7 +262,7 @@
           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">C9 目标与版本</div>
           <div class="mt-1 text-sm font-bold truncate">AI · 芯片设计 · 计算机</div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
-            <span class="font-mono">v8.2</span>
+            <span class="font-mono">v8.4</span>
             <button type="button" onclick="checkRemoteUpdates()" class="text-cyan-500 hover:underline font-semibold">检查同步 →</button>
           </div>
         </div>
@@ -359,6 +352,25 @@
               <div><label class="block text-[11px] mb-1 text-cyan-400 font-bold">生物·赋分后 *</label><input id="ex-bio" type="number" step="0.5" min="0" max="100" required placeholder="如 89" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
             </div>
 
+            <div class="p-3 rounded-xl bg-indigo-500/5 border border-indigo-500/20 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-indigo-400">各科单独排名（选填，填纯数字名次，便于追踪单科位次升降）</span>
+                <select id="ex-subrank-type" class="px-2.5 py-1 rounded-lg text-[11px] aq-subpanel">
+                  <option value="校排">口径：年级/校排</option>
+                  <option value="班排">口径：精品班排</option>
+                  <option value="联考排">口径：联考总排</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                <div><label class="block text-[10px] mb-1 text-slate-400">语文排名</label><input id="ex-rk-cn" type="number" min="1" placeholder="选填" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+                <div><label class="block text-[10px] mb-1 text-slate-400">数学排名</label><input id="ex-rk-math" type="number" min="1" placeholder="选填" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+                <div><label class="block text-[10px] mb-1 text-slate-400">英语排名</label><input id="ex-rk-en" type="number" min="1" placeholder="选填" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+                <div><label class="block text-[10px] mb-1 text-slate-400">物理排名</label><input id="ex-rk-phy" type="number" min="1" placeholder="选填" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+                <div><label class="block text-[10px] mb-1 text-slate-400">化学排名</label><input id="ex-rk-chem" type="number" min="1" placeholder="选填" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+                <div><label class="block text-[10px] mb-1 text-slate-400">生物排名</label><input id="ex-rk-bio" type="number" min="1" placeholder="选填" class="w-full px-2.5 py-1.5 rounded-xl text-xs aq-subpanel" /></div>
+              </div>
+            </div>
+
             <div class="flex justify-end gap-2">
               <button type="button" onclick="toggleExamForm()" class="px-3 py-2 rounded-xl text-xs border border-slate-300 dark:border-slate-700">取消</button>
               <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">保存并生成报考诊断</button>
@@ -430,6 +442,44 @@
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">RANK</span>
             </div>
             <div class="relative h-64"><canvas id="chart-core-lines"></canvas></div>
+          </div>
+        </div>
+
+        <!-- 各科成绩与单科排名变化统计表 + 针对性提分指导建议 -->
+        <div id="subject-trend-card" class="hidden aq-panel rounded-2xl p-5 space-y-4 border border-indigo-500/25">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold flex items-center gap-2">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 text-indigo-400"></i>
+                <span>各科成绩与单科排名变化统计表 & 精准提分指导</span>
+              </h4>
+              <p id="subject-trend-subtitle" class="text-[11px] text-slate-400 mt-0.5">自动对比最新考试与上一次考试的分数涨跌、单科排名升降及清北目标差距</p>
+            </div>
+            <span id="subject-trend-scope-badge" class="text-[10px] font-mono px-2.5 py-1 rounded-lg aq-subpanel text-indigo-400">单科趋势追踪</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse tabular-nums">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-400">
+                  <th class="py-2 pr-3">学科</th>
+                  <th class="py-2 px-2">最新分数</th>
+                  <th class="py-2 px-2">分数变化(较上次)</th>
+                  <th class="py-2 px-2">最新单科排名</th>
+                  <th class="py-2 px-2">排名变化(较上次)</th>
+                  <th class="py-2 px-2">历史最佳</th>
+                  <th class="py-2 px-2">距清北目标</th>
+                  <th class="py-2 pl-2">状态诊断</th>
+                </tr>
+              </thead>
+              <tbody id="subject-trend-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+            </table>
+          </div>
+          <div class="p-4 rounded-xl aq-subpanel space-y-2">
+            <div class="text-xs font-bold text-cyan-400 flex items-center gap-1.5">
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+              <span>分科成绩与排名联动诊断 · 下阶段提分指导建议</span>
+            </div>
+            <div id="subject-trend-advice" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs leading-relaxed"></div>
           </div>
         </div>
 
@@ -865,8 +915,16 @@
                 <img id="aq-photo-preview" src="" alt="拍题预览" class="max-h-28 mx-auto rounded-lg border border-slate-700" />
                 <button type="button" onclick="clearAqPhoto()" class="absolute top-1 right-1 bg-slate-900/80 text-white rounded-full px-1.5 text-[10px]">×</button>
               </div>
-              <textarea id="aq-custom-prompt" rows="2" placeholder="输入题目或追问（如：给我更简洁的方法，并指出我的错因）..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
-              <button type="button" id="aq-run-btn" onclick="runAqCustomAnalysis()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-cyan-500/20 transition">⚡ 同步生成动画与四维解析</button>
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-[11px] text-slate-400 font-semibold shrink-0">动画交互维度</label>
+                <select id="aq-anim-dim-mode" class="flex-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold aq-subpanel text-cyan-400">
+                  <option value="auto" selected>✨ 智能判断（立体几何/三维场自动 3D）</option>
+                  <option value="3d">🧊 强制 3D 自由旋转/缩放/平移空间模型</option>
+                  <option value="2d">📐 2D 精密平面交互画布</option>
+                </select>
+              </div>
+              <textarea id="aq-custom-prompt" rows="2" placeholder="输入题目或追问（支持立体几何3D旋转、多变量自由调参、指出手写错因）..." class="w-full px-3 py-2 rounded-xl text-xs aq-subpanel"></textarea>
+              <button type="button" id="aq-run-btn" onclick="runAqCustomAnalysis()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-cyan-500/20 transition">⚡ 同步生成 3D/2D 动画与四维解析</button>
               <div id="aq-custom-output" class="hidden text-[11px] p-2.5 rounded-xl aq-subpanel leading-relaxed"></div>
             </div>
 
@@ -900,7 +958,7 @@
                   <button type="button" id="aq-regen-anim-btn" onclick="regenerateAqAnimation()" class="hidden px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">🔄 重绘动画</button>
                   <button type="button" onclick="toggleAqExpand()" id="aq-expand-btn" class="px-2.5 py-1.5 rounded-lg aq-subpanel hover:border-cyan-500 text-xs font-semibold">⤢ 放大画布</button>
                   <button type="button" id="aq-save-mistake-btn" onclick="sendAqAnswerToMistakes()" class="hidden px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold">收入错题库</button>
-                  <button type="button" id="aq-export-pdf-btn" onclick="exportAqAnswerPDF()" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold">导出 A4 PDF</button>
+                  <button type="button" id="aq-export-pdf-btn" onclick="exportAqAnswerPDF()" class="hidden px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold">📄 导出图文+变式 A4 PDF</button>
                 </div>
               </div>
 
@@ -1223,6 +1281,70 @@
         </div>
       </div>
 
+      <!-- GitHub 私有仓库永久云同步中心（防删防丢 · 多端同步） -->
+      <div class="aq-panel rounded-2xl p-5 space-y-4 border border-cyan-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold flex items-center gap-2">
+              <i data-lucide="cloud" class="w-4 h-4 text-cyan-400"></i>
+              <span>GitHub 私有仓库永久云同步（删 App / 换设备永不丢失）</span>
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">将你的真实成绩、纯文本错题库、数学/物理动画馆自动备份到你自己的 GitHub 私有仓库（仅你本人可见，永久免费且支持历史回滚）</p>
+          </div>
+          <span id="gh-sync-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-500/15 text-slate-400">☁️ 未配置云同步</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">GitHub 用户名</label>
+            <input id="gh-owner" type="text" placeholder="yangrich04-wq" class="w-full px-3 py-2 rounded-xl text-xs font-mono aq-subpanel" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">私有数据仓库名（Private）</label>
+            <input id="gh-repo" type="text" placeholder="aetherquant-data" class="w-full px-3 py-2 rounded-xl text-xs font-mono aq-subpanel" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">分支名（默认 main）</label>
+            <input id="gh-branch" type="text" placeholder="main" class="w-full px-3 py-2 rounded-xl text-xs font-mono aq-subpanel" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">云端数据文件名</label>
+            <input id="gh-filepath" type="text" placeholder="aetherquant_scholar_data.json" class="w-full px-3 py-2 rounded-xl text-xs font-mono aq-subpanel" />
+          </div>
+          <div class="sm:col-span-2 lg:col-span-4">
+            <label class="block text-[11px] text-slate-400 mb-1">GitHub Fine-grained Token（仅需目标私有仓库 Contents: Read and write 权限，不会上传到云端）</label>
+            <div class="flex gap-2">
+              <input id="gh-token" type="password" placeholder="粘贴 github_pat_... 或 ghp_...（保存自动去空格）" class="flex-1 px-3 py-2 rounded-xl text-xs font-mono aq-subpanel" />
+              <button type="button" onclick="toggleGhTokenVisibility()" class="px-3 py-2 rounded-xl text-xs aq-subpanel hover:border-cyan-500">显示/隐藏</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+            <input id="gh-autosync" type="checkbox" onchange="saveGitHubSyncConfig(true)" class="rounded accent-cyan-500" />
+            <span>每次录入成绩、错题或生成动画后，自动在后台静默同步到 GitHub</span>
+          </label>
+          <span id="gh-last-sync-text" class="text-[11px] font-mono text-slate-400">上次同步：尚未同步</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="button" onclick="saveGitHubSyncConfig()" class="px-3.5 py-2 rounded-xl aq-subpanel hover:border-cyan-500 text-xs font-semibold transition">保存云同步配置</button>
+          <button type="button" onclick="pushToGitHubCloud(false)" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+            <span>立即备份到 GitHub</span>
+          </button>
+          <button type="button" onclick="pullFromGitHubCloud(false)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i>
+            <span>从 GitHub 云端恢复</span>
+          </button>
+          <button type="button" onclick="openGitHubSyncGuideModal()" class="text-xs font-semibold text-cyan-400 hover:underline ml-auto">
+            查看 3 分钟配置步骤 →
+          </button>
+        </div>
+        <div id="gh-sync-log" class="hidden text-xs font-mono p-3 rounded-xl aq-subpanel"></div>
+      </div>
+
       <!-- 自动更新引擎与全量备份 -->
       <div class="aq-panel rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1230,7 +1352,7 @@
             <h3 class="text-sm font-bold">后续自动更新与数据持久化中心</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400">支持配置你的 GitHub Raw JSON 远程更新源一键同步新题库/模型榜，同时支持全量 JSON 备份与桌面 PWA 部署</p>
           </div>
-          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v8.2.0 · 2026.12.05</span>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v8.4.0 · 2026.12.11</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="md:col-span-2">
@@ -1310,6 +1432,16 @@ const DEFAULT_STATE = {
     updateUrl: '',
     connected: false
   },
+  githubSync: {
+    owner: 'yangrich04-wq',
+    repo: 'aetherquant-data',
+    branch: 'main',
+    filePath: 'aetherquant_scholar_data.json',
+    token: '',
+    autoSync: true,
+    lastSyncAt: '',
+    lastStatus: ''
+  },
   engines: {
     solver: 'Gemini 4 Neon',
     anim: 'Gemini 4 Neon'
@@ -1352,6 +1484,7 @@ function loadState() {
       const p = JSON.parse(raw);
       return Object.assign({}, DEFAULT_STATE, p, {
         apiConfig: Object.assign({}, DEFAULT_STATE.apiConfig, p.apiConfig || {}),
+        githubSync: Object.assign({}, DEFAULT_STATE.githubSync, p.githubSync || {}),
         engines: Object.assign({}, DEFAULT_STATE.engines, p.engines || {})
       });
     }
@@ -1372,8 +1505,14 @@ function loadState() {
   return JSON.parse(JSON.stringify(DEFAULT_STATE));
 }
 
-function saveState() {
+let ghSyncTimer = null;
+let ghSyncInFlight = false;
+function saveState(skipCloudSync = false) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+  if (!skipCloudSync && appState.githubSync && appState.githubSync.autoSync && (appState.githubSync.token || '').trim() && (appState.githubSync.owner || '').trim() && (appState.githubSync.repo || '').trim()) {
+    clearTimeout(ghSyncTimer);
+    ghSyncTimer = setTimeout(() => { pushToGitHubCloud(true); }, 3500);
+  }
 }
 
 function showToast(msg, type = 'info') {
@@ -1537,6 +1676,17 @@ function addExamRecord(e) {
   // Never fabricate a provincial rank if user left it blank!
   const provRank = provRankInput !== '' ? Number(provRankInput) : null;
 
+  const readOptRank = (id) => { const el = document.getElementById(id); const v = el ? el.value.trim() : ''; return v !== '' ? Number(v) : null; };
+  const subRankTypeEl = document.getElementById('ex-subrank-type');
+  const subRankType = subRankTypeEl ? subRankTypeEl.value : '校排';
+  const subRanks = {
+    cn: readOptRank('ex-rk-cn'),
+    math: readOptRank('ex-rk-math'),
+    en: readOptRank('ex-rk-en'),
+    phy: readOptRank('ex-rk-phy'),
+    chem: readOptRank('ex-rk-chem'),
+    bio: readOptRank('ex-rk-bio')
+  };
   const rec = {
     id: 'ex_' + Date.now(),
     name: document.getElementById('ex-name').value.trim(),
@@ -1547,7 +1697,9 @@ function addExamRecord(e) {
     cn, math, en, phy, chem, bio,
     chemRaw: chemRawVal !== '' ? Number(chemRawVal) : null,
     bioRaw: bioRawVal !== '' ? Number(bioRawVal) : null,
-    provRank
+    provRank,
+    subRankType,
+    subRanks
   };
   appState.exams.push(rec);
   appState.selectedExamId = rec.id;
@@ -1675,6 +1827,7 @@ async function runAiExamCareerDiagnosis() {
 - 化学：赋分前 ${ex.chemRaw ?? '未填'} → 赋分后 ${ex.chem}
 - 生物：赋分前 ${ex.bioRaw ?? '未填'} → 赋分后 ${ex.bio}
 - 赋分总分 ${tot}（原始分 ${rawTot}），本次排名：${ex.schoolRank || '未填'}，江西省预估位次：${ex.provRank != null ? '第 ' + ex.provRank + ' 名' : '未填（请勿瞎编，若可联网查到本次联考难度/一分一段再结合说明）'}。
+- 各科单科排名（${ex.subRankType || '校排'}）：语文 ${ex.subRanks?.cn ?? '未填'}、数学 ${ex.subRanks?.math ?? '未填'}、英语 ${ex.subRanks?.en ?? '未填'}、物理 ${ex.subRanks?.phy ?? '未填'}、化学 ${ex.subRanks?.chem ?? '未填'}、生物 ${ex.subRanks?.bio ?? '未填'}。
 
 请严格按以下 4 点给出接地气、不讨好、纯就业导向的深度指导：
 1. 距清华大学、北京大学热门专业（AI/集成电路/计算机）还差多少分与哪些单科突破口（含赋分策略分析）；
@@ -1697,6 +1850,133 @@ async function runAiExamCareerDiagnosis() {
   btn.disabled = false;
 }
 
+function renderSubjectTrendStats() {
+  const card = document.getElementById('subject-trend-card');
+  const tbody = document.getElementById('subject-trend-tbody');
+  const adviceBox = document.getElementById('subject-trend-advice');
+  if (!card || !tbody || !adviceBox) return;
+  if (!appState.exams.length) { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+
+  const sorted = appState.exams.slice();
+  const curr = sorted[sorted.length - 1];
+  const prev = sorted.length >= 2 ? sorted[sorted.length - 2] : null;
+  const subType = curr.subRankType || '校排';
+  const prevSameType = prev && ((prev.subRankType || '校排') === subType);
+
+  const subTitle = document.getElementById('subject-trend-subtitle');
+  if (subTitle) {
+    subTitle.textContent = prev
+      ? `当前对比：【${curr.name}】 vs 上次【${prev.name}】 · 共追踪 ${sorted.length} 场真实考试`
+      : `当前基准：【${curr.name}】（录入第 2 场考试后将自动解锁各科分数涨跌与排名升降对比）`;
+  }
+  const badge = document.getElementById('subject-trend-scope-badge');
+  if (badge) badge.textContent = `单科排名口径：${subType}`;
+
+  const SUBS = [
+    { key: 'cn', name: '语文', full: 150, target: THU_TARGETS.cn, tip: '强化现代文论述题踩点与高分议论文思辨结构，稳住 128+ 避免拖后腿。' },
+    { key: 'math', name: '数学', full: 150, target: THU_TARGETS.math, tip: '清北最核心拉分盘！主攻圆锥曲线计算提速、导数同构放缩与立体几何动态截面。' },
+    { key: 'en', name: '英语', full: 150, target: THU_TARGETS.en, tip: '锁定七选五与读后续写零失误，冲刺 140+ 为物理/数学压轴腾出容错空间。' },
+    { key: 'phy', name: '物理', full: 100, target: THU_TARGETS.phy, tip: '厚外清北决胜科！重点突破电磁复合场临界圆、动量能量综合与创新实验压轴。' },
+    { key: 'chem', name: '化学(赋分)', full: 100, target: THU_TARGETS.chem, tip: '关注赋分前原始分卡位，工业流程与反应原理大题零漏点，确保稳居前 10% 赋分档。' },
+    { key: 'bio', name: '生物(赋分)', full: 100, target: THU_TARGETS.bio, tip: '遗传推理与实验设计规范作答，用最少时间稳拿高赋分。' }
+  ];
+
+  const advices = [];
+  const rows = SUBS.map(s => {
+    const val = Number(curr[s.key] || 0);
+    const prevVal = prev ? Number(prev[s.key] || 0) : null;
+    const dScore = prevVal !== null ? Number((val - prevVal).toFixed(1)) : null;
+
+    const rk = curr.subRanks && curr.subRanks[s.key] != null ? Number(curr.subRanks[s.key]) : null;
+    const prevRk = prevSameType && prev.subRanks && prev.subRanks[s.key] != null ? Number(prev.subRanks[s.key]) : null;
+    // Rank improvement: smaller number is better, so delta > 0 means improved!
+    const dRank = (rk !== null && prevRk !== null) ? (prevRk - rk) : null;
+
+    const bestScore = Math.max(...sorted.map(x => Number(x[s.key] || 0)));
+    const allRks = sorted.map(x => x.subRanks && x.subRanks[s.key] != null ? Number(x.subRanks[s.key]) : null).filter(v => v !== null);
+    const bestRk = allRks.length ? Math.min(...allRks) : null;
+
+    const gap = Number((s.target - val).toFixed(1));
+    let diagTag = '<span class="px-2 py-0.5 rounded bg-slate-500/15 text-slate-400">平稳基准</span>';
+    let priority = 0;
+
+    if (dScore !== null && dRank !== null) {
+      if (dScore > 0 && dRank < 0) {
+        diagTag = '<span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">分涨位降·警惕卷易</span>';
+        priority = 2;
+        advices.push({ p: 2, title: `${s.name}（分涨 +${dScore} 但排名退 ${Math.abs(dRank)} 名）`, color: 'border-amber-500/30 bg-amber-500/5', text: `本次卷面偏易，实际被同层同学反超。不要被表面涨分麻痹，重点复盘中档题和步骤扣分。${s.tip}` });
+      } else if (dScore < 0 && dRank > 0) {
+        diagTag = '<span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-400 font-semibold">分降位升·抗压拔尖</span>';
+        priority = 1;
+        advices.push({ p: 1, title: `${s.name}（分降 ${dScore} 但排名进 ${dRank} 名）`, color: 'border-cyan-500/30 bg-cyan-500/5', text: `卷子难度大但你的抗压与区分度极强，属于真本事提升！继续巩固压轴模型，保持节奏。` });
+      } else if (dScore < 0 && dRank < 0) {
+        diagTag = '<span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 font-semibold">分位双跌·高优修复</span>';
+        priority = 3;
+        advices.push({ p: 3, title: `${s.name}（分降 ${dScore} · 排名退 ${Math.abs(dRank)} 名 · 距清北差 ${Math.max(0, gap)} 分）`, color: 'border-rose-500/30 bg-rose-500/5', text: `【最高优先级】下阶段首要抢修科目！立刻把本次错题录入错题库清零红灯。${s.tip}` });
+      } else if (dScore >= 0 && dRank >= 0 && (dScore > 0 || dRank > 0)) {
+        diagTag = '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold">分位双升·强势跃迁</span>';
+      }
+    } else if (gap >= 8) {
+      diagTag = '<span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 font-semibold">距清北差大·主攻</span>';
+      advices.push({ p: 3, title: `${s.name}（距清北目标 ${s.target} 差 ${gap} 分）`, color: 'border-rose-500/30 bg-rose-500/5', text: `当前提分空间最大的学科。${s.tip}` });
+    } else if (gap <= 0) {
+      diagTag = '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold">已达清北目标线</span>';
+    }
+
+    const scoreDeltaHtml = dScore === null ? '<span class="text-slate-400">首次基准</span>' : (dScore > 0 ? `<span class="text-emerald-400 font-bold">+${dScore} ↑</span>` : dScore < 0 ? `<span class="text-rose-400 font-bold">${dScore} ↓</span>` : '<span class="text-slate-400">0 持平</span>');
+    const rankDeltaHtml = dRank === null ? (prev && rk !== null && !prevSameType ? '<span class="text-slate-400">口径不同</span>' : '<span class="text-slate-400">--</span>') : (dRank > 0 ? `<span class="text-emerald-400 font-bold">进 ${dRank} 名 ↑</span>` : dRank < 0 ? `<span class="text-rose-400 font-bold">退 ${Math.abs(dRank)} 名 ↓</span>` : '<span class="text-slate-400">持平</span>');
+
+    return `
+      <tr>
+        <td class="py-2.5 pr-3 font-bold">${s.name}</td>
+        <td class="py-2.5 px-2 font-mono font-semibold">${val}<span class="text-slate-400 text-[10px]">/${s.full}</span></td>
+        <td class="py-2.5 px-2 font-mono">${scoreDeltaHtml}</td>
+        <td class="py-2.5 px-2 font-mono text-indigo-400 font-semibold">${rk !== null ? '第 ' + rk + ' 名' : '<span class="text-slate-500">未填</span>'}</td>
+        <td class="py-2.5 px-2 font-mono">${rankDeltaHtml}</td>
+        <td class="py-2.5 px-2 font-mono text-slate-400">${bestScore}分${bestRk !== null ? ' / #' + bestRk : ''}</td>
+        <td class="py-2.5 px-2 font-mono ${gap > 0 ? 'text-rose-400' : 'text-emerald-400'}">${gap > 0 ? '差 ' + gap + ' 分' : '达标 +' + Math.abs(gap)}</td>
+        <td class="py-2.5 pl-2">${diagTag}</td>
+      </tr>
+    `;
+  });
+
+  // Add Total row
+  const curTot = getExamTotal(curr);
+  const prevTot = prev ? getExamTotal(prev) : null;
+  const dTot = prevTot !== null ? Number((curTot - prevTot).toFixed(1)) : null;
+  const bestTot = Math.max(...sorted.map(getExamTotal));
+  const gapTot = Number((692 - curTot).toFixed(1));
+  const dProv = (curr.provRank != null && prev && prev.provRank != null) ? (prev.provRank - curr.provRank) : null;
+  rows.push(`
+    <tr class="bg-cyan-500/5 font-bold">
+      <td class="py-2.5 pr-3 text-cyan-400">总分 (赋分)</td>
+      <td class="py-2.5 px-2 font-mono text-cyan-400">${curTot}/750</td>
+      <td class="py-2.5 px-2 font-mono">${dTot === null ? '<span class="text-slate-400">首次基准</span>' : dTot > 0 ? `<span class="text-emerald-400">+${dTot} ↑</span>` : dTot < 0 ? `<span class="text-rose-400">${dTot} ↓</span>` : '0 持平'}</td>
+      <td class="py-2.5 px-2 font-mono text-emerald-400">${curr.provRank != null ? '省第 ' + curr.provRank + ' 名' : (curr.schoolRank || '<span class="text-slate-500">待核实</span>')}</td>
+      <td class="py-2.5 px-2 font-mono">${dProv === null ? '<span class="text-slate-400">--</span>' : dProv > 0 ? `<span class="text-emerald-400">省进 ${dProv} 名 ↑</span>` : dProv < 0 ? `<span class="text-rose-400">省退 ${Math.abs(dProv)} 名 ↓</span>` : '持平'}</td>
+      <td class="py-2.5 px-2 font-mono text-slate-400">${bestTot}分</td>
+      <td class="py-2.5 px-2 font-mono ${gapTot > 0 ? 'text-rose-400' : 'text-emerald-400'}">${gapTot > 0 ? '差 ' + gapTot + ' 分' : '达标'}</td>
+      <td class="py-2.5 pl-2"><span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-400">清北热门标尺 692</span></td>
+    </tr>
+  `);
+  tbody.innerHTML = rows.join('');
+
+  if (!advices.length) {
+    const worst = SUBS.slice().sort((a, b) => (b.target - Number(curr[b.key] || 0)) - (a.target - Number(curr[a.key] || 0)))[0];
+    const best = SUBS.slice().sort((a, b) => (a.target - Number(curr[a.key] || 0)) - (b.target - Number(curr[b.key] || 0)))[0];
+    advices.push({ p: 2, title: `当前第一提分杠杆：${worst.name}（距目标差 ${Math.max(0, Number((worst.target - curr[worst.key]).toFixed(1)))} 分）`, color: 'border-amber-500/30 bg-amber-500/5', text: worst.tip });
+    advices.push({ p: 1, title: `当前优势压舱石：${best.name}（${curr[best.key]} 分）`, color: 'border-emerald-500/30 bg-emerald-500/5', text: `保持现有做题手感与限时准确率，把每日 60% 刷题精力倾斜给 ${worst.name} 与红灯压轴错题。` });
+  }
+  advices.sort((a, b) => b.p - a.p);
+  adviceBox.innerHTML = advices.slice(0, 4).map(a => `
+    <div class="p-3 rounded-xl border ${a.color} space-y-1">
+      <div class="font-bold text-slate-100">${escapeHtml(a.title)}</div>
+      <p class="text-slate-300 text-[11px] leading-relaxed">${escapeHtml(a.text)}</p>
+    </div>
+  `).join('');
+}
+
 function renderExamTable() {
   const empty = document.getElementById('exam-empty-banner');
   const charts = document.getElementById('exam-charts-grid');
@@ -1706,19 +1986,21 @@ function renderExamTable() {
   if (charts) charts.classList.toggle('hidden', !has);
   if (tblCard) tblCard.classList.toggle('hidden', !has);
   renderExamCareerMentor();
+  renderSubjectTrendStats();
   if (!has) return;
 
   const sel = getSelectedExam();
+  const fmtRk = (ex, k) => (ex.subRanks && ex.subRanks[k] != null) ? `<span class="text-[10px] text-indigo-400 font-mono">(#${ex.subRanks[k]})</span>` : '';
   document.getElementById('exam-table-body').innerHTML = appState.exams.map(ex => {
     const isSel = sel && sel.id === ex.id;
     return `
       <tr onclick="selectExamForMentor('${ex.id}')" class="cursor-pointer transition ${isSel ? 'bg-cyan-500/10' : 'hover:bg-slate-50 dark:hover:bg-slate-900/50'}">
         <td class="py-2.5 pr-3 font-semibold">${escapeHtml(ex.name)} ${isSel ? '<span class="text-[10px] text-cyan-500 font-mono">[当前]</span>' : ''}</td>
         <td class="py-2.5 px-2 text-slate-400">${escapeHtml(ex.date)}</td>
-        <td class="py-2.5 px-2">${ex.cn} / <strong class="text-cyan-500">${ex.math}</strong> / ${ex.en}</td>
-        <td class="py-2.5 px-2 font-semibold text-indigo-400">${ex.phy}</td>
-        <td class="py-2.5 px-2">${ex.chemRaw != null ? ex.chemRaw + '→' : ''}<strong>${ex.chem}</strong></td>
-        <td class="py-2.5 px-2">${ex.bioRaw != null ? ex.bioRaw + '→' : ''}<strong>${ex.bio}</strong></td>
+        <td class="py-2.5 px-2">${ex.cn}${fmtRk(ex,'cn')} / <strong class="text-cyan-500">${ex.math}</strong>${fmtRk(ex,'math')} / ${ex.en}${fmtRk(ex,'en')}</td>
+        <td class="py-2.5 px-2 font-semibold text-indigo-400">${ex.phy}${fmtRk(ex,'phy')}</td>
+        <td class="py-2.5 px-2">${ex.chemRaw != null ? ex.chemRaw + '→' : ''}<strong>${ex.chem}</strong>${fmtRk(ex,'chem')}</td>
+        <td class="py-2.5 px-2">${ex.bioRaw != null ? ex.bioRaw + '→' : ''}<strong>${ex.bio}</strong>${fmtRk(ex,'bio')}</td>
         <td class="py-2.5 px-2 font-extrabold">${getExamTotal(ex)}</td>
         <td class="py-2.5 px-2 font-mono text-emerald-500">${ex.provRank != null ? '第' + ex.provRank + '名' : '<span class="text-slate-400">待核实</span>'}</td>
         <td class="py-2.5 pl-2 text-right"><button type="button" onclick="event.stopPropagation(); deleteExamRecord('${ex.id}')" class="text-rose-500 hover:underline">删除</button></td>
@@ -2677,17 +2959,33 @@ async function generateAnimForPage(page) {
   page.animGenerating = true;
   if (appState.activeAqPageId === page.id) renderActiveAqPage(false);
   const subjName = page.subject === 'physics' ? '高中物理' : '高中数学';
-  const animPrompt = `请直接识别图片与文字中的${subjName}题目，生成一个【100%可运行、零外部依赖】的单文件 HTML5 Canvas 交互动画网页：
-要求：
-1. 深色背景 #050811，带淡坐标系网格、青蓝(#38bdf8)/琥珀(#f59e0b)/翠绿(#34d399)/玫红(#f43f5e)高亮配色与清晰中文标注。
-2. 顶部固定紧凑控制栏（height:44px），含 1-2 个实时参数滑块与「播放/暂停」按钮，下方 <canvas> 铺满剩余全部空间（用 ResizeObserver 或 resize 监听精确设置像素尺寸）。
-3. 动画要精准呈现本题的核心几何关系/函数曲线/物理运动轨迹，并实时显示关键数值或最值定值验证。
-4. 禁止引入任何外部 CDN，只输出完整 <!DOCTYPE html>...</html> 代码，不要任何前后解释。
+  const dimMode = page.dimMode || 'auto';
+  const modeRule = dimMode === '3d'
+    ? '【强制启用 3D 交互空间引擎】本题必须渲染为真实 3D 透视投影立体模型（采用齐次旋转矩阵 + 透视投影 + 深度排序 Painter 算法 + 半透明填充面 + 背面隐藏棱虚线 + 前景实线 + 空间直角坐标系 O-xyz 开关）。'
+    : dimMode === '2d'
+    ? '【启用 2D 精密平面交互引擎】本题渲染为高精 2D 平面画布，但同样必须支持自由拖拽平移与无级放大缩小。'
+    : '【智能 2D/3D 判定】若本题涉及立体几何（正方体/棱柱/棱锥/球体/外接球/内切球/动态截面/翻折/二面角/空间向量）或三维物理（三维电磁场/空间运动轨迹），必须自动启用 3D 透视投影立体模型（带半透明面、虚实遮挡棱线、空间坐标系 O-xyz 开关）；若为平面几何/函数/二维物理，则采用高精 2D 画布。';
+
+  const animPrompt = `请直接识别图片与文字中的${subjName}题目，生成一个【100%可运行、零外部依赖、极强自由交互感】的单文件 HTML5 Canvas 交互动画网页：
+核心架构要求：
+1. ${modeRule}
+2. 【完全自由视角操控（仿佛图形就在面前，绝不锁死视角）】：
+   - 自由旋转（3D 模式）：单指触摸或鼠标左键拖拽，360° 全向无死角自由旋转（不限制俯仰角或支持顺滑全向阻尼旋转）；
+   - 自由放大缩小：支持鼠标滚轮缩放、iPad 双指捏合缩放（touch pinch-to-zoom），且右下角提供「＋」「－」「重置视角」悬浮按钮，支持 0.25x–4.5x 无级缩放；
+   - 自由平移：支持鼠标右键拖拽、双指拖拽平移，且顶部工具栏提供「🔄 旋转 / ✋ 平移」一键切换按钮（方便 iPad 单指随时把图形拖到画布任意位置）；
+   - 3D 快捷视角：若为 3D 模型，提供「等轴测 / 正视 / 俯视 / 侧视 / 坐标系开关」快捷按钮。
+3. 【多变量/未知量全自主改参面板】：
+   - 自动识别本题中所有可变参数或未知量（如有多个参数如棱长 a,b,c、动点 t、半径 R、角度 θ、速度 v₀、场强 B 等，全部提供出来，不限于 1-2 个）；
+   - 顶部保留紧凑控制栏（含播放/暂停、交互模式切换、展开/收起参数面板按钮），参数面板悬浮于右上角且可折叠，每个参数同时提供「实时滑块 + 可手动输入精确数字的输入框」，修改任意参数立即重绘并实时输出关键几何/物理量的精确计算值（如体积、距离、二面角、最值）。
+4. 【视觉与 iPad 适配】：深色背景 #050811，青蓝(#38bdf8)/琥珀(#f59e0b)/翠绿(#34d399)/玫红(#f43f5e)高亮配色与清晰中文标注；canvas 铺满视口并监听 resize / ResizeObserver 适配高清 devicePixelRatio，阻止 canvas 上的 touchmove 默认页面滚动。
+5. 【PDF 截图通信桥接】：在 script 中务必加入以下代码以便一键导出高清 PDF 配图：
+   window.addEventListener('message', (e) => { if (e.data && e.data.type === 'AETHERQUANT_SNAPSHOT') { const c = document.querySelector('canvas'); if (c) window.parent.postMessage({ type: 'AETHERQUANT_SNAPSHOT_RES', dataUrl: c.toDataURL('image/png') }, '*'); } });
+6. 禁止引入任何外部 CDN，只输出完整 <!DOCTYPE html>...</html> 代码，不要任何前后解释。
 题目说明：${page.question}`;
 
   const raw = await callCloudModelStream({
     modelLabel: page.animModel,
-    systemPrompt: '你是顶尖数理交互可视化工程师，直接输出可在 iframe srcdoc 中秒开的完整 <!DOCTYPE html> Canvas 交互动画代码。',
+    systemPrompt: '你是顶尖 3D/2D 数理交互可视化工程师，精通原生 HTML5 Canvas 3D 透视投影、触控手势（旋转/双指缩放/平移）与多参数实时仿真，直接输出可在 iframe srcdoc 中秒开的完整 <!DOCTYPE html> 代码。',
     userText: animPrompt,
     imageDataUrl: page.photo || ''
   });
@@ -2740,6 +3038,7 @@ async function runAqCustomAnalysis() {
     photo: aqUploadedDataUrl,
     solverModel: appState.engines.solver,
     animModel: appState.engines.anim,
+    dimMode: (document.getElementById('aq-anim-dim-mode')?.value || 'auto'),
     diag: '',
     dims: ['', '', '', ''],
     animHtml: '',
@@ -2850,21 +3149,153 @@ function sendAqAnswerToMistakes() {
   showToast('已将本题与错因诊断一键收入「错题精研录」', 'success');
 }
 
-function exportAqAnswerPDF() {
+function captureAqCanvasSnapshot() {
+  return new Promise((resolve) => {
+    const frame = document.getElementById('aq-ai-anim-frame');
+    if (!frame || frame.classList.contains('hidden') || !frame.contentWindow) { resolve(''); return; }
+    let done = false;
+    const onMsg = (e) => {
+      if (e.data && e.data.type === 'AETHERQUANT_SNAPSHOT_RES' && !done) {
+        done = true;
+        window.removeEventListener('message', onMsg);
+        resolve(e.data.dataUrl || '');
+      }
+    };
+    window.addEventListener('message', onMsg);
+    try { frame.contentWindow.postMessage({ type: 'AETHERQUANT_SNAPSHOT' }, '*'); } catch (e) {}
+    setTimeout(() => { if (!done) { done = true; window.removeEventListener('message', onMsg); resolve(''); } }, 700);
+  });
+}
+
+function parsePdfEnhancementPack(raw) {
+  const getTag = (tag, nextTags) => {
+    const idx = raw.indexOf(tag);
+    if (idx === -1) return '';
+    let end = raw.length;
+    for (const nt of nextTags) {
+      const ni = raw.indexOf(nt, idx + tag.length);
+      if (ni !== -1 && ni < end) end = ni;
+    }
+    return raw.slice(idx + tag.length, end).trim();
+  };
+  const extractSvg = (s) => {
+    const m = s.match(/<svg[\s\S]*?<\/svg>/i);
+    return m ? m[0] : '';
+  };
+  return {
+    svgs: [
+      extractSvg(getTag('[[SVG1]]', ['[[SVG2]]', '[[SVG3]]', '[[SVG4]]', '[[VARIANTS]]'])),
+      extractSvg(getTag('[[SVG2]]', ['[[SVG3]]', '[[SVG4]]', '[[VARIANTS]]'])),
+      extractSvg(getTag('[[SVG3]]', ['[[SVG4]]', '[[VARIANTS]]'])),
+      extractSvg(getTag('[[SVG4]]', ['[[VARIANTS]]', '[[ANSWERS]]']))
+    ],
+    variants: getTag('[[VARIANTS]]', ['[[ANSWERS]]']),
+    answers: getTag('[[ANSWERS]]', [])
+  };
+}
+
+async function exportAqAnswerPDF() {
   const page = getActiveAqPage();
   if (!page) return;
+  const btn = document.getElementById('aq-export-pdf-btn');
+  const origLabel = btn ? btn.textContent : '📄 导出图文+变式 A4 PDF';
+
+  // 1. Capture live 3D/2D animation screenshot at user's current camera angle
+  const snapDataUrl = await captureAqCanvasSnapshot();
+
+  // 2. If not yet generated and API key exists, generate per-solution print-ready SVG diagrams + 3-4 variant problems with full answers
+  const hasKey = Boolean((appState.apiConfig.apiKey || '').trim());
+  if (!page.pdfPack && hasKey) {
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ 正在绘制解法配图与变式题...'; }
+    showToast('正在为 4 种解法绘制专属配图并命制变式拓展题与答案...', 'info');
+    try {
+      const subjName = page.subject === 'physics' ? '高中物理' : '高中数学';
+      const pdfPrompt = `你是清北出版级数理教辅主编。针对下面这道${subjName}题及其四维解法，请一次性生成【4 幅白底高清打印配图 SVG】以及【3 道分层变式拓展题 + 完整规范答案】，严格使用以下 6 个标签分隔输出：
+
+[[SVG1]]
+（对应「① 高中课内基础」的清晰白底矢量示意图，完整 <svg viewBox="0 0 520 220" width="100%" xmlns="http://www.w3.org/2000/svg">...</svg>，白底 #ffffff，线条深色 #0f172a，高亮辅助线用 #0284c7/#dc2626/#059669，标清顶点/坐标轴/受力或关键量）
+[[SVG2]]
+（对应「② 创新简洁巧解」的清晰白底矢量示意图，重点突出几何转化/截面/对称/巧解关键构造）
+[[SVG3]]
+（对应「③ 高阶竞赛/强基视角」的清晰白底矢量示意图，突出高阶定理/二级结论/空间或物理模型结构）
+[[SVG4]]
+（对应「④ 更高维度视角」的清晰白底矢量示意图，展示映射/变换/高维结构或推广模型）
+[[VARIANTS]]
+命制 3 道紧密围绕本题核心思想的分层变式拓展题（① 同源母题巩固变式；② 新高考压轴拓展变式；③ 清北强基拔高变式），每道题写出完整题干、建议限时与考查重点（公式全用 $...$ / $$...$$）。本区块只放题目，不放答案。
+[[ANSWERS]]
+逐题给出上面 3 道变式拓展题的完整分步规范解析、关键得分点标注与防坑点评。
+
+原题与四维解法摘要：
+题目：${page.question}
+① 课内基础：${(page.dims?.[0] || '').slice(0, 500)}
+② 创新巧解：${(page.dims?.[1] || '').slice(0, 500)}
+③ 竞赛强基：${(page.dims?.[2] || '').slice(0, 500)}
+④ 更高维度：${(page.dims?.[3] || '').slice(0, 500)}`;
+
+      const raw = await callCloudModelStream({
+        modelLabel: appState.engines.solver,
+        systemPrompt: '你是清北竞赛与新高考压轴题出版主编，擅长绘制白底高清教学 SVG 图解与命制高质量分层变式题。严格按 [[SVG1]] [[SVG2]] [[SVG3]] [[SVG4]] [[VARIANTS]] [[ANSWERS]] 标签输出。',
+        userText: pdfPrompt,
+        imageDataUrl: ''
+      });
+      page.pdfPack = parsePdfEnhancementPack(raw);
+      saveState();
+      showToast('4 种解法配图与变式拓展题已生成并缓存，正在呼出 A4 PDF...', 'success');
+    } catch (err) {
+      showToast(`配图/变式生成跳过 (${err.message})，将直接导出当前图文版 PDF`, 'warn');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = origLabel; }
+    }
+  }
+
+  const pack = page.pdfPack || { svgs: ['', '', '', ''], variants: '', answers: '' };
+  const dimTitles = ['① 高中课内基础', '② 创新简洁巧解', '③ 高阶竞赛/强基视角', '④ 更高维度视角'];
+  const dimsHtml = dimTitles.map((t, i) => `
+    <div style="margin-top:14px;page-break-inside:avoid;">
+      <h3 style="border-left:4px solid #0284c7;padding-left:8px;margin-bottom:8px;font-size:12pt;color:#0f172a;">${t}</h3>
+      ${pack.svgs && pack.svgs[i] ? `<div style="margin:8px 0 10px 0;padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;text-align:center;">${pack.svgs[i]}<div style="font-size:8.5pt;color:#64748b;margin-top:4px;">图 ${i + 1} · ${t} 核心图解</div></div>` : ''}
+      <div>${formatRichMarkdown(page.dims?.[i] || '暂无内容')}</div>
+    </div>
+  `).join('');
+
   const stage = document.getElementById('print-stage');
   stage.innerHTML = `
     <div class="handout-banner" style="margin-bottom:14px;">
-      <div style="font-size:10pt;color:#93c5fd;">AETHERQUANT SCHOLAR · ${page.subject === 'physics' ? '物理' : '数学'}专属四维精解</div>
+      <div style="font-size:10pt;color:#93c5fd;">AETHERQUANT SCHOLAR v8.4 · ${page.subject === 'physics' ? '物理' : '数学'}四维图文精解与变式拓展专册</div>
       <div style="font-size:16pt;font-weight:800;margin-top:4px;color:#fff;">${escapeHtml(page.title)}</div>
     </div>
-    ${page.photo ? `<img src="${page.photo}" style="max-height:220px;margin:10px 0;border-radius:8px;" />` : ''}
-    <div style="margin-top:10px;"><h3>🎯 错因诊断</h3><div>${formatRichMarkdown(page.diag)}</div></div>
-    <div style="margin-top:12px;"><h3>① 高中课内基础</h3><div>${formatRichMarkdown(page.dims?.[0])}</div></div>
-    <div style="margin-top:12px;"><h3>② 创新简洁巧解</h3><div>${formatRichMarkdown(page.dims?.[1])}</div></div>
-    <div style="margin-top:12px;"><h3>③ 高阶竞赛/强基视角</h3><div>${formatRichMarkdown(page.dims?.[2])}</div></div>
-    <div style="margin-top:12px;"><h3>④ 更高维度视角</h3><div>${formatRichMarkdown(page.dims?.[3])}</div></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:12px;">
+      ${page.photo ? `<div style="flex:1;min-width:220px;"><div style="font-size:9pt;color:#475569;margin-bottom:4px;font-weight:700;">原题影像</div><img src="${page.photo}" style="max-height:210px;border-radius:8px;border:1px solid #cbd5e1;" /></div>` : ''}
+      ${snapDataUrl ? `<div style="flex:1;min-width:220px;"><div style="font-size:9pt;color:#475569;margin-bottom:4px;font-weight:700;">3D/2D 交互模型实景快照</div><img src="${snapDataUrl}" style="max-height:210px;border-radius:8px;border:1px solid #cbd5e1;background:#050811;" /></div>` : ''}
+    </div>
+    <div style="margin-top:8px;padding:10px 12px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;">
+      <h3 style="margin:0 0 6px 0;font-size:11.5pt;color:#b91c1c;">🎯 错因诊断与破题切入</h3>
+      <div>${formatRichMarkdown(page.diag)}</div>
+    </div>
+    ${dimsHtml}
+    ${pack.variants ? `
+      <div style="page-break-before:always;margin-top:16px;">
+        <div class="handout-banner" style="margin-bottom:12px;">
+          <div style="font-size:9.5pt;color:#93c5fd;">举一反三 · 分层拓展训练</div>
+          <div style="font-size:14pt;font-weight:800;color:#fff;">变式拓展强化题（限时盲测区）</div>
+        </div>
+        <div>${formatRichMarkdown(pack.variants)}</div>
+        <div style="margin-top:18px;border-top:1px dashed #94a3b8;padding-top:10px;color:#64748b;font-size:9pt;">
+          <div>【作答留白区】</div>
+          <div style="height:120px;border-bottom:1px dashed #cbd5e1;margin-top:8px;"></div>
+          <div style="height:120px;border-bottom:1px dashed #cbd5e1;margin-top:8px;"></div>
+        </div>
+      </div>
+    ` : ''}
+    ${pack.answers ? `
+      <div style="page-break-before:always;margin-top:16px;">
+        <div class="handout-banner" style="margin-bottom:12px;">
+          <div style="font-size:9.5pt;color:#93c5fd;">对标批改 · 规范得分步骤</div>
+          <div style="font-size:14pt;font-weight:800;color:#fff;">变式拓展题参考答案与深度解析</div>
+        </div>
+        <div>${formatRichMarkdown(pack.answers)}</div>
+      </div>
+    ` : ''}
   `;
   renderMathIn(stage);
   window.print();
@@ -3446,6 +3877,7 @@ function hydrateApiForm() {
   document.getElementById('cfg-baseurl').value = appState.apiConfig.baseUrl;
   document.getElementById('cfg-apikey').value = appState.apiConfig.apiKey;
   document.getElementById('cfg-update-url').value = appState.apiConfig.updateUrl || '';
+  hydrateGitHubSyncForm();
   updateApiBadges();
 }
 function updateGatewayDefaults() {
@@ -3482,9 +3914,9 @@ function saveUpdateUrl() { appState.apiConfig.updateUrl = document.getElementByI
 async function checkRemoteUpdates() {
   const url = (appState.apiConfig.updateUrl || '').trim();
   if (!url) {
-    openModal('版本与自动更新机制（Build v8.0.0）', `
+    openModal('版本与自动更新机制（Build v8.4.0）', `
       <div class="space-y-3">
-        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 font-semibold">✅ 当前 AetherQuant Scholar v8.0.0（零虚构数据实战版）已是最新内置版本。</div>
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 font-semibold">✅ 当前 AetherQuant Scholar v8.4.0（3D自由交互 + 图文变式PDF + 单科排名追踪版）已是最新内置版本。</div>
         <p><strong>后续永久自动更新方式：</strong></p>
         <ol class="list-decimal pl-5 space-y-1.5 text-xs">
           <li><strong>界面与新板块更新：</strong>托管于 GitHub Pages（覆盖 <code>index.html</code>），桌面与 iPad PWA 重启即自动拉取新版。</li>
@@ -3500,6 +3932,227 @@ async function checkRemoteUpdates() {
     showToast(`远程更新同步成功！版本：${data.version || '最新'}`, 'success');
   } catch (e) { showToast(`拉取更新源失败 (${e.message})`, 'warn'); }
 }
+// ===================== GitHub 私有仓库永久云同步引擎 =====================
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+function base64ToUtf8(b64) {
+  const bin = atob(b64.replace(/\s/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function toggleGhTokenVisibility() {
+  const i = document.getElementById('gh-token');
+  if (i) i.type = i.type === 'password' ? 'text' : 'password';
+}
+function hydrateGitHubSyncForm() {
+  const g = appState.githubSync || DEFAULT_STATE.githubSync;
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+  setVal('gh-owner', g.owner || 'yangrich04-wq');
+  setVal('gh-repo', g.repo || 'aetherquant-data');
+  setVal('gh-branch', g.branch || 'main');
+  setVal('gh-filepath', g.filePath || 'aetherquant_scholar_data.json');
+  setVal('gh-token', g.token || '');
+  const chk = document.getElementById('gh-autosync');
+  if (chk) chk.checked = g.autoSync !== false;
+  updateGitHubSyncBadge();
+}
+function updateGitHubSyncBadge(stateOverride = '') {
+  const g = appState.githubSync || {};
+  const badge = document.getElementById('gh-sync-badge');
+  const txt = document.getElementById('gh-last-sync-text');
+  if (txt) txt.textContent = g.lastSyncAt ? `上次同步：${g.lastSyncAt}` : '上次同步：尚未同步';
+  if (!badge) return;
+  if (stateOverride === 'syncing') {
+    badge.textContent = '⏳ 正在同步到 GitHub...';
+    badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-400';
+    return;
+  }
+  if (!(g.token || '').trim()) {
+    badge.textContent = '☁️ 未配置云同步';
+    badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-slate-500/15 text-slate-400';
+  } else if (g.lastStatus === 'error') {
+    badge.textContent = '⚠️ 上次同步异常';
+    badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400';
+  } else if (g.lastSyncAt) {
+    badge.textContent = `✅ 云端已保护 (${g.lastSyncAt.slice(5)})`;
+    badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400';
+  } else {
+    badge.textContent = '🔑 已配置待首次备份';
+    badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400';
+  }
+}
+function saveGitHubSyncConfig(silent = false) {
+  const g = appState.githubSync || (appState.githubSync = Object.assign({}, DEFAULT_STATE.githubSync));
+  const getVal = (id, fb) => { const el = document.getElementById(id); return el ? el.value.trim() : fb; };
+  g.owner = getVal('gh-owner', g.owner);
+  g.repo = getVal('gh-repo', g.repo);
+  g.branch = getVal('gh-branch', 'main') || 'main';
+  g.filePath = getVal('gh-filepath', 'aetherquant_scholar_data.json').replace(/^\/+/, '') || 'aetherquant_scholar_data.json';
+  g.token = getVal('gh-token', g.token);
+  const chk = document.getElementById('gh-autosync');
+  if (chk) g.autoSync = chk.checked;
+  saveState(true);
+  updateGitHubSyncBadge();
+  if (!silent) showToast('GitHub 云同步配置已保存到本地', 'success');
+}
+function buildCloudBackupPayload() {
+  const copy = JSON.parse(JSON.stringify(appState));
+  // Strip local secrets before pushing so GitHub Push Protection never blocks commits
+  if (copy.githubSync) copy.githubSync.token = '';
+  if (copy.apiConfig) copy.apiConfig.apiKey = '';
+  copy._cloudMeta = { app: 'AetherQuant Scholar', version: 'v8.4.0', syncedAt: new Date().toISOString() };
+  return copy;
+}
+function setGhSyncLog(msg, show = true) {
+  const el = document.getElementById('gh-sync-log');
+  if (!el) return;
+  if (show) el.classList.remove('hidden');
+  el.textContent = msg;
+}
+async function pushToGitHubCloud(silent = false) {
+  if (!silent) saveGitHubSyncConfig(true);
+  const g = appState.githubSync || {};
+  if (!g.owner || !g.repo || !g.token) {
+    if (!silent) {
+      setGhSyncLog('❌ 请先填写 GitHub 用户名、私有仓库名和 Token。');
+      showToast('请先填写 GitHub 用户名、仓库名和 Token', 'warn');
+    }
+    return;
+  }
+  if (ghSyncInFlight) return;
+  ghSyncInFlight = true;
+  updateGitHubSyncBadge('syncing');
+  if (!silent) setGhSyncLog('⏳ 正在将全量学习数据加密编码并上传至 GitHub 私有仓库...');
+  const apiUrl = `https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}/contents/${g.filePath.split('/').map(encodeURIComponent).join('/')}`;
+  const headers = {
+    'Authorization': `Bearer ${g.token}`,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+  try {
+    let sha = undefined;
+    const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(g.branch || 'main')}&_t=${Date.now()}`, { method: 'GET', headers, cache: 'no-store' });
+    if (getRes.ok) {
+      const existing = await getRes.json();
+      sha = existing.sha;
+    } else if (getRes.status !== 404) {
+      const errTxt = await getRes.text().catch(() => '');
+      throw new Error(`HTTP ${getRes.status}: ${getRes.status === 401 ? 'Token 无效或已过期' : getRes.status === 403 ? '权限不足（请勾选 Contents: Read and write）' : errTxt.slice(0, 120)}`);
+    }
+    const nowStr = new Date().toLocaleString('zh-CN', { hour12: false, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const payload = buildCloudBackupPayload();
+    const body = {
+      message: `sync: AetherQuant Scholar (${nowStr})`,
+      content: utf8ToBase64(JSON.stringify(payload, null, 2)),
+      branch: g.branch || 'main'
+    };
+    if (sha) body.sha = sha;
+    const putRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+      body: JSON.stringify(body)
+    });
+    if (!putRes.ok) {
+      const errTxt = await putRes.text().catch(() => '');
+      let hint = errTxt.slice(0, 140);
+      if (putRes.status === 401) hint = 'Token 无效或已过期，请重新粘贴';
+      else if (putRes.status === 403) hint = '权限不足：生成 Token 时需给该私有仓库勾选 Contents → Read and write';
+      else if (putRes.status === 404) hint = `找不到私有仓库 ${g.owner}/${g.repo}，或分支 ${g.branch} 尚未初始化（建仓库时请勾选 Add a README file）`;
+      throw new Error(`HTTP ${putRes.status}: ${hint}`);
+    }
+    g.lastSyncAt = nowStr;
+    g.lastStatus = 'ok';
+    saveState(true);
+    updateGitHubSyncBadge();
+    const summary = `✅ 云端备份成功（${nowStr}）！已永久保存 ${appState.exams.length} 次成绩 · ${appState.mistakes.length} 道错题 · ${appState.aqLibrary.length} 个数理动画（敏感密钥已自动脱敏不上传）。`;
+    if (!silent) { setGhSyncLog(summary); showToast('已成功备份到 GitHub 私有仓库！', 'success'); }
+  } catch (err) {
+    g.lastStatus = 'error';
+    saveState(true);
+    updateGitHubSyncBadge();
+    if (!silent) { setGhSyncLog(`❌ 备份失败：${err.message}`); showToast('GitHub 云同步失败，请查看日志', 'error'); }
+  } finally {
+    ghSyncInFlight = false;
+  }
+}
+async function pullFromGitHubCloud(silent = false) {
+  if (!silent) saveGitHubSyncConfig(true);
+  const g = appState.githubSync || {};
+  if (!g.owner || !g.repo || !g.token) {
+    if (!silent) {
+      setGhSyncLog('❌ 请先填写 GitHub 用户名、私有仓库名和 Token。');
+      showToast('请先填写 GitHub 用户名、仓库名和 Token', 'warn');
+    }
+    return;
+  }
+  updateGitHubSyncBadge('syncing');
+  if (!silent) setGhSyncLog('⏳ 正在从 GitHub 私有仓库拉取最新学习数据...');
+  const apiUrl = `https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}/contents/${g.filePath.split('/').map(encodeURIComponent).join('/')}`;
+  const headers = {
+    'Authorization': `Bearer ${g.token}`,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+  try {
+    const res = await fetch(`${apiUrl}?ref=${encodeURIComponent(g.branch || 'main')}&_t=${Date.now()}`, { method: 'GET', headers, cache: 'no-store' });
+    if (!res.ok) {
+      const hint = res.status === 404 ? '云端还没有备份文件，请先点一次「立即备份到 GitHub」' : res.status === 401 ? 'Token 无效或已过期' : `HTTP ${res.status}`;
+      throw new Error(hint);
+    }
+    const meta = await res.json();
+    let rawJson = '';
+    if (meta.content) {
+      rawJson = base64ToUtf8(meta.content);
+    } else if (meta.sha) {
+      // Fallback for backup files larger than 1MB via Git Blob API
+      const blobRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}/git/blobs/${meta.sha}`, { method: 'GET', headers, cache: 'no-store' });
+      if (!blobRes.ok) throw new Error(`读取大文件失败 HTTP ${blobRes.status}`);
+      const blobData = await blobRes.json();
+      rawJson = base64ToUtf8(blobData.content || '');
+    }
+    const parsed = JSON.parse(rawJson);
+    const keepToken = g.token;
+    const keepApiKey = appState.apiConfig ? appState.apiConfig.apiKey : '';
+    const keepConnected = appState.apiConfig ? appState.apiConfig.connected : false;
+    const nowStr = new Date().toLocaleString('zh-CN', { hour12: false, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    appState = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed, {
+      apiConfig: Object.assign({}, DEFAULT_STATE.apiConfig, parsed.apiConfig || {}, { apiKey: keepApiKey || (parsed.apiConfig && parsed.apiConfig.apiKey) || '', connected: keepConnected }),
+      githubSync: Object.assign({}, DEFAULT_STATE.githubSync, g, { token: keepToken, lastSyncAt: nowStr, lastStatus: 'ok' }),
+      engines: Object.assign({}, DEFAULT_STATE.engines, parsed.engines || {})
+    });
+    saveState(true);
+    hydrateApiForm();
+    updateGlobalKpis();
+    switchModule(appState.currentMod || 'system');
+    const summary = `✅ 云端恢复成功（${nowStr}）！已找回 ${appState.exams.length} 次成绩 · ${appState.mistakes.length} 道错题 · ${appState.aqLibrary.length} 个数理动画。`;
+    setGhSyncLog(summary);
+    showToast('已从 GitHub 云端完整恢复数据！', 'success');
+  } catch (err) {
+    g.lastStatus = 'error';
+    saveState(true);
+    updateGitHubSyncBadge();
+    if (!silent) { setGhSyncLog(`❌ 恢复失败：${err.message}`); showToast(`云端恢复失败：${err.message}`, 'error'); }
+  }
+}
+function openGitHubSyncGuideModal() {
+  openModal('GitHub 私有仓库永久云同步 · 3 分钟配置指南', `
+    <ol class="list-decimal pl-5 space-y-2.5 text-xs leading-relaxed">
+      <li><strong>新建私有数据仓库：</strong>登录 GitHub 点右上角 <code>+</code> → <code>New repository</code>，仓库名填 <code>aetherquant-data</code>，权限务必选 <strong>Private（私有）</strong>，勾选 <strong>Add a README file</strong>，点 Create。</li>
+      <li><strong>生成专属钥匙（Token）：</strong>点右上角头像 → <code>Settings</code> → 拉到最底点 <code>Developer settings</code> → <code>Personal access tokens</code> → <code>Fine-grained tokens</code> → <code>Generate new token</code>。</li>
+      <li><strong>勾选权限：</strong>Expiration 选最长（如 1 年或 No expiration），Repository access 选 <strong>Only select repositories</strong> 并勾上 <code>aetherquant-data</code>；展开 <code>Repository permissions</code>，把 <strong>Contents</strong> 设为 <strong>Read and write</strong>，滑到底点 Generate token 并立刻复制。</li>
+      <li><strong>粘贴回 App：</strong>把复制的 <code>github_pat_...</code> 贴进本页输入框，点<strong>「立即备份到 GitHub」</strong>即可开启永久自动同步。</li>
+    </ol>
+  `);
+}
+
 function exportAllDataJSON() {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' }));
@@ -3592,13 +4245,6 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   refreshIcons();
 });
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
 </script>
 </body>
 </html>
