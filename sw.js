@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aetherquant-scholar-v17';
+const CACHE_NAME = 'aetherquant-scholar-v18';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (e) => {

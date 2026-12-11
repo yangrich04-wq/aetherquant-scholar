@@ -202,6 +202,10 @@
           <span class="text-slate-400">2028高考</span>
           <span id="hdr-countdown" class="font-bold text-amber-600 dark:text-amber-400">--天</span>
         </div>
+        <button type="button" onclick="handleHeaderSyncClick()" title="点击查看或立即同步到 GitHub 私有仓库" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/80 hover:border-cyan-500/50 transition">
+          <span id="hdr-sync-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span id="hdr-sync-label" class="hidden md:inline">云同步待配</span>
+        </button>
         <button type="button" onclick="switchModule('system')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/80 hover:border-cyan-500/50 transition">
           <span id="hdr-api-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span id="hdr-api-label" class="hidden sm:inline">API 待接入</span>
@@ -262,7 +266,7 @@
           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">C9 目标与版本</div>
           <div class="mt-1 text-sm font-bold truncate">AI · 芯片设计 · 计算机</div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
-            <span class="font-mono">v8.4</span>
+            <span class="font-mono">v8.5</span>
             <button type="button" onclick="checkRemoteUpdates()" class="text-cyan-500 hover:underline font-semibold">检查同步 →</button>
           </div>
         </div>
@@ -303,6 +307,10 @@
           </div>
 
           <form id="exam-form" onsubmit="addExamRecord(event)" class="hidden space-y-3 mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div id="ex-edit-banner" class="hidden flex items-center justify-between px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-400 font-semibold">
+              <span id="ex-edit-banner-text">✏️ 正在修改已有考试成绩（改完点保存即可直接更新）</span>
+              <button type="button" onclick="cancelEditExam()" class="text-[11px] underline hover:text-amber-300">退出修改</button>
+            </div>
             <div class="grid grid-cols-2 sm:grid-cols-6 gap-3">
               <div class="col-span-2">
                 <label class="block text-[11px] font-semibold mb-1 text-slate-400">考试名称（填全称方便AI查规模）</label>
@@ -372,8 +380,8 @@
             </div>
 
             <div class="flex justify-end gap-2">
-              <button type="button" onclick="toggleExamForm()" class="px-3 py-2 rounded-xl text-xs border border-slate-300 dark:border-slate-700">取消</button>
-              <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">保存并生成报考诊断</button>
+              <button type="button" onclick="cancelEditExam()" class="px-3 py-2 rounded-xl text-xs border border-slate-300 dark:border-slate-700">取消</button>
+              <button type="submit" id="ex-submit-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">保存并生成报考诊断</button>
             </div>
           </form>
         </div>
@@ -395,7 +403,10 @@
               </div>
               <p class="text-[11px] text-slate-400 mt-0.5">对标清北热门王牌专业线（~692分/全省前50名）与 2034–2035 研究生毕业后的高薪就业周期</p>
             </div>
-            <button type="button" id="mentor-ai-btn" onclick="runAiExamCareerDiagnosis()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:opacity-95 text-white text-xs font-bold transition">🤖 AI 深度点评本次成绩与选专业</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="editCurrentSelectedExam()" class="px-3 py-2 rounded-xl aq-subpanel hover:border-amber-500 text-amber-400 text-xs font-semibold transition">✏️ 修改本次成绩</button>
+              <button type="button" id="mentor-ai-btn" onclick="runAiExamCareerDiagnosis()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:opacity-95 text-white text-xs font-bold transition">🤖 AI 深度点评本次成绩与选专业</button>
+            </div>
           </div>
           <div id="mentor-instant-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs leading-relaxed"></div>
           <div id="mentor-ai-output" class="hidden p-4 rounded-xl aq-subpanel text-xs sm:text-sm leading-relaxed space-y-2"></div>
@@ -1352,7 +1363,7 @@
             <h3 class="text-sm font-bold">后续自动更新与数据持久化中心</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400">支持配置你的 GitHub Raw JSON 远程更新源一键同步新题库/模型榜，同时支持全量 JSON 备份与桌面 PWA 部署</p>
           </div>
-          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v8.4.0 · 2026.12.11</span>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v8.5.0 · 2026.12.11</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="md:col-span-2">
@@ -1507,11 +1518,25 @@ function loadState() {
 
 let ghSyncTimer = null;
 let ghSyncInFlight = false;
+let ghSyncPending = false;
 function saveState(skipCloudSync = false) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
   if (!skipCloudSync && appState.githubSync && appState.githubSync.autoSync && (appState.githubSync.token || '').trim() && (appState.githubSync.owner || '').trim() && (appState.githubSync.repo || '').trim()) {
+    if (ghSyncInFlight) {
+      ghSyncPending = true;
+      return;
+    }
     clearTimeout(ghSyncTimer);
-    ghSyncTimer = setTimeout(() => { pushToGitHubCloud(true); }, 3500);
+    // Real-time immediate upload (300ms micro-coalesce so burst writes don't clash, virtually instant)
+    ghSyncTimer = setTimeout(() => { pushToGitHubCloud(true); }, 300);
+  }
+}
+function handleHeaderSyncClick() {
+  const g = appState.githubSync || {};
+  if ((g.token || '').trim() && (g.owner || '').trim() && (g.repo || '').trim()) {
+    pushToGitHubCloud(false);
+  } else {
+    switchModule('system');
   }
 }
 
@@ -1604,7 +1629,66 @@ function switchGrowthTab(tab) {
   if (tab === 'c9') renderC9Guide();
 }
 
-function toggleExamForm() { document.getElementById('exam-form').classList.toggle('hidden'); }
+let editingExamId = null;
+function toggleExamForm() {
+  const f = document.getElementById('exam-form');
+  if (!f.classList.contains('hidden') && editingExamId) { cancelEditExam(); return; }
+  editingExamId = null;
+  document.getElementById('ex-edit-banner')?.classList.add('hidden');
+  const sb = document.getElementById('ex-submit-btn');
+  if (sb) sb.textContent = '保存并生成报考诊断';
+  f.reset();
+  f.classList.toggle('hidden');
+}
+function cancelEditExam() {
+  editingExamId = null;
+  const f = document.getElementById('exam-form');
+  if (f) { f.reset(); f.classList.add('hidden'); }
+  document.getElementById('ex-edit-banner')?.classList.add('hidden');
+  const sb = document.getElementById('ex-submit-btn');
+  if (sb) sb.textContent = '保存并生成报考诊断';
+}
+function editCurrentSelectedExam() {
+  const sel = getSelectedExam();
+  if (sel) editExamRecord(sel.id);
+}
+function editExamRecord(id) {
+  const ex = appState.exams.find(x => x.id === id);
+  if (!ex) return;
+  editingExamId = id;
+  const f = document.getElementById('exam-form');
+  f.classList.remove('hidden');
+  const setV = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = (val !== null && val !== undefined) ? val : ''; };
+  setV('ex-name', ex.name);
+  setV('ex-scope', ex.scope || 'unknown');
+  setV('ex-date', ex.date);
+  setV('ex-cohort-size', ex.cohortSize);
+  setV('ex-school-rank', ex.schoolRank || '');
+  setV('ex-prov-rank', ex.provRank);
+  setV('ex-cn', ex.cn);
+  setV('ex-math', ex.math);
+  setV('ex-en', ex.en);
+  setV('ex-phy', ex.phy);
+  setV('ex-chem-raw', ex.chemRaw);
+  setV('ex-chem', ex.chem);
+  setV('ex-bio-raw', ex.bioRaw);
+  setV('ex-bio', ex.bio);
+  setV('ex-subrank-type', ex.subRankType || '校排');
+  const sr = ex.subRanks || {};
+  setV('ex-rk-cn', sr.cn);
+  setV('ex-rk-math', sr.math);
+  setV('ex-rk-en', sr.en);
+  setV('ex-rk-phy', sr.phy);
+  setV('ex-rk-chem', sr.chem);
+  setV('ex-rk-bio', sr.bio);
+  const banner = document.getElementById('ex-edit-banner');
+  const bTxt = document.getElementById('ex-edit-banner-text');
+  if (banner) banner.classList.remove('hidden');
+  if (bTxt) bTxt.textContent = `✏️ 正在修改：【${ex.name}】（直接改需要调整的项，点右侧保存即可原地更新）`;
+  const sb = document.getElementById('ex-submit-btn');
+  if (sb) sb.textContent = '💾 保存修改并更新图表';
+  f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 
 // 基于 2026 届高分实绩样本（698→31, 690→96, 689→101, 684→179, 680→300, 677→386, 670→684, 664→1064, 656→1855, 645→3113, 634→4990, 626→6660, 605→13037）线性插值
 const HOUDE_2026_CURVE = [
@@ -1701,16 +1785,27 @@ function addExamRecord(e) {
     subRankType,
     subRanks
   };
-  appState.exams.push(rec);
+  let isUpdate = false;
+  if (editingExamId) {
+    const idx = appState.exams.findIndex(x => x.id === editingExamId);
+    if (idx !== -1) {
+      rec.id = editingExamId;
+      appState.exams[idx] = rec;
+      isUpdate = true;
+    } else {
+      appState.exams.push(rec);
+    }
+  } else {
+    appState.exams.push(rec);
+  }
   appState.selectedExamId = rec.id;
   appState.diagScores = { cn, math, en, phy, chem, bio };
   saveState();
-  document.getElementById('exam-form').reset();
-  toggleExamForm();
+  cancelEditExam();
   renderExamTable();
   renderGrowthCharts();
   updateGlobalKpis();
-  showToast(`已保存「${rec.name}」（赋分总分 ${tot}${provRank ? '，省位次 ' + provRank : ''}）`, 'success');
+  showToast(`${isUpdate ? '已原地更新' : '已保存'}「${rec.name}」（赋分总分 ${tot}${provRank ? '，省位次 ' + provRank : ''}）`, 'success');
 }
 
 function deleteExamRecord(id) {
@@ -2003,7 +2098,7 @@ function renderExamTable() {
         <td class="py-2.5 px-2">${ex.bioRaw != null ? ex.bioRaw + '→' : ''}<strong>${ex.bio}</strong>${fmtRk(ex,'bio')}</td>
         <td class="py-2.5 px-2 font-extrabold">${getExamTotal(ex)}</td>
         <td class="py-2.5 px-2 font-mono text-emerald-500">${ex.provRank != null ? '第' + ex.provRank + '名' : '<span class="text-slate-400">待核实</span>'}</td>
-        <td class="py-2.5 pl-2 text-right"><button type="button" onclick="event.stopPropagation(); deleteExamRecord('${ex.id}')" class="text-rose-500 hover:underline">删除</button></td>
+        <td class="py-2.5 pl-2 text-right whitespace-nowrap space-x-2"><button type="button" onclick="event.stopPropagation(); editExamRecord('${ex.id}')" class="text-cyan-400 hover:underline font-semibold">编辑</button><button type="button" onclick="event.stopPropagation(); deleteExamRecord('${ex.id}')" class="text-rose-500 hover:underline">删除</button></td>
       </tr>
     `;
   }).join('');
@@ -3914,9 +4009,9 @@ function saveUpdateUrl() { appState.apiConfig.updateUrl = document.getElementByI
 async function checkRemoteUpdates() {
   const url = (appState.apiConfig.updateUrl || '').trim();
   if (!url) {
-    openModal('版本与自动更新机制（Build v8.4.0）', `
+    openModal('版本与自动更新机制（Build v8.5.0）', `
       <div class="space-y-3">
-        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 font-semibold">✅ 当前 AetherQuant Scholar v8.4.0（3D自由交互 + 图文变式PDF + 单科排名追踪版）已是最新内置版本。</div>
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 font-semibold">✅ 当前 AetherQuant Scholar v8.5.0（成绩一键修改 + GitHub 实时即时云同步版）已是最新内置版本。</div>
         <p><strong>后续永久自动更新方式：</strong></p>
         <ol class="list-decimal pl-5 space-y-1.5 text-xs">
           <li><strong>界面与新板块更新：</strong>托管于 GitHub Pages（覆盖 <code>index.html</code>），桌面与 iPad PWA 重启即自动拉取新版。</li>
@@ -3968,25 +4063,31 @@ function updateGitHubSyncBadge(stateOverride = '') {
   const g = appState.githubSync || {};
   const badge = document.getElementById('gh-sync-badge');
   const txt = document.getElementById('gh-last-sync-text');
-  if (txt) txt.textContent = g.lastSyncAt ? `上次同步：${g.lastSyncAt}` : '上次同步：尚未同步';
-  if (!badge) return;
+  const hDot = document.getElementById('hdr-sync-dot');
+  const hLbl = document.getElementById('hdr-sync-label');
+  if (txt) txt.textContent = g.lastSyncAt ? `上次实时同步：${g.lastSyncAt}` : '上次同步：尚未同步';
   if (stateOverride === 'syncing') {
-    badge.textContent = '⏳ 正在同步到 GitHub...';
-    badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-400';
+    if (badge) { badge.textContent = '⏳ 正在实时上传 GitHub...'; badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-400'; }
+    if (hDot) hDot.className = 'w-2 h-2 rounded-full bg-cyan-400 animate-pulse';
+    if (hLbl) hLbl.textContent = '实时上传中...';
     return;
   }
   if (!(g.token || '').trim()) {
-    badge.textContent = '☁️ 未配置云同步';
-    badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-slate-500/15 text-slate-400';
+    if (badge) { badge.textContent = '☁️ 未配置云同步'; badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-slate-500/15 text-slate-400'; }
+    if (hDot) hDot.className = 'w-2 h-2 rounded-full bg-slate-400';
+    if (hLbl) hLbl.textContent = '云同步待配';
   } else if (g.lastStatus === 'error') {
-    badge.textContent = '⚠️ 上次同步异常';
-    badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400';
+    if (badge) { badge.textContent = '⚠️ 上次同步异常（点重试）'; badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400'; }
+    if (hDot) hDot.className = 'w-2 h-2 rounded-full bg-rose-500';
+    if (hLbl) hLbl.textContent = '云同步异常';
   } else if (g.lastSyncAt) {
-    badge.textContent = `✅ 云端已保护 (${g.lastSyncAt.slice(5)})`;
-    badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400';
+    if (badge) { badge.textContent = `✅ 已实时同步 (${g.lastSyncAt.slice(5)})`; badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400'; }
+    if (hDot) hDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+    if (hLbl) hLbl.textContent = `☁️ 已同步 ${g.lastSyncAt.slice(-5)}`;
   } else {
-    badge.textContent = '🔑 已配置待首次备份';
-    badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400';
+    if (badge) { badge.textContent = '🔑 已配置待首次备份'; badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400'; }
+    if (hDot) hDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+    if (hLbl) hLbl.textContent = '待首次同步';
   }
 }
 function saveGitHubSyncConfig(silent = false) {
@@ -4008,7 +4109,7 @@ function buildCloudBackupPayload() {
   // Strip local secrets before pushing so GitHub Push Protection never blocks commits
   if (copy.githubSync) copy.githubSync.token = '';
   if (copy.apiConfig) copy.apiConfig.apiKey = '';
-  copy._cloudMeta = { app: 'AetherQuant Scholar', version: 'v8.4.0', syncedAt: new Date().toISOString() };
+  copy._cloudMeta = { app: 'AetherQuant Scholar', version: 'v8.5.0', syncedAt: new Date().toISOString() };
   return copy;
 }
 function setGhSyncLog(msg, show = true) {
@@ -4081,6 +4182,10 @@ async function pushToGitHubCloud(silent = false) {
     if (!silent) { setGhSyncLog(`❌ 备份失败：${err.message}`); showToast('GitHub 云同步失败，请查看日志', 'error'); }
   } finally {
     ghSyncInFlight = false;
+    if (ghSyncPending) {
+      ghSyncPending = false;
+      setTimeout(() => { pushToGitHubCloud(true); }, 200);
+    }
   }
 }
 async function pullFromGitHubCloud(silent = false) {
@@ -4236,6 +4341,7 @@ window.addEventListener('DOMContentLoaded', () => {
   applyTheme();
   updateGlobalKpis();
   updateApiBadges();
+  updateGitHubSyncBadge();
   updateCountdown();
   setInterval(updateCountdown, 60000);
   switchModule(appState.currentMod || 'growth');
