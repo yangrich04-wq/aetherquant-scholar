@@ -2,7 +2,9 @@
 <html lang="zh-CN" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>AetherQuant Scholar · 清北全栈精研套件 (Enterprise OS)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -40,11 +42,20 @@
       --aq-text: #f1f5f9;
       --aq-muted: #94a3b8;
     }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
     body {
       background-color: var(--aq-bg);
       color: var(--aq-text);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      overflow-x: hidden;
+    }
+    .aq-safe-header {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .aq-safe-bottom-nav {
+      padding-bottom: max(0.375rem, env(safe-area-inset-bottom, 0px));
     }
     html.dark body {
       background-image:
@@ -59,7 +70,7 @@
       border-bottom: 1px solid var(--aq-border);
     }
     html.dark .aq-glass {
-      background: rgba(6, 9, 17, 0.82);
+      background: rgba(6, 9, 17, 0.94);
     }
     .aq-panel {
       background-color: var(--aq-surface);
@@ -149,11 +160,11 @@
   <div id="print-stage"></div>
 
   <!-- 顶部企业级命令栏 (AetherQuant Command Shell) -->
-  <header class="sticky top-0 z-40 aq-glass">
-    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+  <header class="sticky top-0 z-40 aq-glass aq-safe-header">
+    <div class="max-w-[1400px] mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
       <!-- 品牌标识 -->
-      <div class="flex items-center gap-3 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-700 p-[1px] shadow-lg shadow-cyan-500/20">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1 lg:flex-initial lg:shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-700 p-[1px] shadow-lg shadow-cyan-500/20">
           <div class="w-full h-full rounded-[11px] bg-slate-950 flex items-center justify-center">
             <svg class="w-5 h-5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" fill="currentColor" fill-opacity="0.14"/>
@@ -162,12 +173,12 @@
             </svg>
           </div>
         </div>
-        <div class="leading-tight">
-          <div class="font-bold text-sm sm:text-base tracking-tight flex items-center gap-2">
-            <span>AetherQuant Scholar</span>
-            <span class="hidden sm:inline-block text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30">ENTERPRISE</span>
+        <div class="leading-tight min-w-0">
+          <div class="font-bold text-sm sm:text-base tracking-tight flex items-center gap-2 min-w-0">
+            <span class="truncate">AetherQuant Scholar</span>
+            <span class="hidden sm:inline-block shrink-0 text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30">ENTERPRISE</span>
           </div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400">清北全栈精研套件 · 赣州厚外精品奖学金班 2028</div>
+          <div class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 truncate">清北全栈精研套件 · 赣州厚外精品奖学金班 2028</div>
         </div>
       </div>
 
@@ -197,7 +208,7 @@
       </nav>
 
       <!-- 右侧遥测状态栏 -->
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-[11px] font-mono tabular-nums">
           <span class="text-slate-400">2028高考</span>
           <span id="hdr-countdown" class="font-bold text-amber-600 dark:text-amber-400">--天</span>
@@ -266,7 +277,7 @@
           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">C9 目标与版本</div>
           <div class="mt-1 text-sm font-bold truncate">AI · 芯片设计 · 计算机</div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
-            <span class="font-mono">v8.5</span>
+            <span class="font-mono">v8.6</span>
             <button type="button" onclick="checkRemoteUpdates()" class="text-cyan-500 hover:underline font-semibold">检查同步 →</button>
           </div>
         </div>
@@ -903,7 +914,7 @@
 
         <div id="aq-workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <!-- 左栏：新建拍题 + 数学/物理独立动画馆 -->
-          <div id="aq-left-rail" class="lg:col-span-3 space-y-4">
+          <div id="aq-left-rail" class="lg:col-span-3 space-y-4 min-w-0">
             <!-- 拍题发起卡 -->
             <div class="aq-panel rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between">
@@ -953,7 +964,7 @@
           </div>
 
           <!-- 右栏（占 9/12 宽屏）：超大交互动画画布 + 同步直写四维一题多解 -->
-          <div id="aq-main-stage" class="lg:col-span-9 space-y-4">
+          <div id="aq-main-stage" class="lg:col-span-9 space-y-4 min-w-0">
             <!-- 超大专属交互动画区（>= 1/3 屏幕高度，支持一键放大全屏） -->
             <div class="aq-panel rounded-2xl p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -965,24 +976,24 @@
                   </div>
                   <p id="aq-sim-desc" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">在左侧上传数学或物理题目后，动画与四维解析将并行同步生成并永久保存至此独立页面</p>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                  <button type="button" id="aq-regen-anim-btn" onclick="regenerateAqAnimation()" class="hidden px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">🔄 重绘动画</button>
-                  <button type="button" onclick="toggleAqExpand()" id="aq-expand-btn" class="px-2.5 py-1.5 rounded-lg aq-subpanel hover:border-cyan-500 text-xs font-semibold">⤢ 放大画布</button>
-                  <button type="button" id="aq-save-mistake-btn" onclick="sendAqAnswerToMistakes()" class="hidden px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold">收入错题库</button>
-                  <button type="button" id="aq-export-pdf-btn" onclick="exportAqAnswerPDF()" class="hidden px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold">📄 导出图文+变式 A4 PDF</button>
+                <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+                  <button type="button" id="aq-regen-anim-btn" onclick="regenerateAqAnimation()" class="hidden px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] sm:text-xs font-semibold whitespace-nowrap">🔄 重绘动画</button>
+                  <button type="button" onclick="toggleAqExpand()" id="aq-expand-btn" class="px-2.5 py-1.5 rounded-lg aq-subpanel hover:border-cyan-500 text-[11px] sm:text-xs font-semibold whitespace-nowrap">⤢ 放大画布</button>
+                  <button type="button" id="aq-save-mistake-btn" onclick="sendAqAnswerToMistakes()" class="hidden px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] sm:text-xs font-semibold whitespace-nowrap">收入错题库</button>
+                  <button type="button" id="aq-export-pdf-btn" onclick="exportAqAnswerPDF()" class="hidden px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] sm:text-xs font-semibold whitespace-nowrap">📄 图文+变式 PDF</button>
                 </div>
               </div>
 
               <!-- 至少占 1/3~1/2 屏幕的超大独立动画视口 -->
-              <div id="aq-viewport-box" class="relative w-full min-h-[440px] lg:h-[52vh] rounded-xl overflow-hidden bg-[#050811] border border-slate-800 flex items-center justify-center">
-                <div id="aq-empty-stage" class="text-center p-8 max-w-md space-y-3">
+              <div id="aq-viewport-box" class="relative w-full h-[460px] sm:h-[500px] lg:h-[54vh] rounded-xl overflow-hidden bg-[#050811] border border-slate-800 flex items-center justify-center">
+                <div id="aq-empty-stage" class="text-center p-6 sm:p-8 max-w-md space-y-3">
                   <div class="w-14 h-14 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
                     <i data-lucide="sparkles" class="w-7 h-7"></i>
                   </div>
                   <div class="text-sm font-bold text-slate-200">专属数理交互动画独立视口</div>
                   <p class="text-xs text-slate-400 leading-relaxed">已移除所有占位演示模板。在左侧选择「数学」或「物理」并上传你的真实题目，AI 将并行同步生成<strong>本题专属可拖动交互动画</strong>与<strong>四维一题多解</strong>，并独立存档供随时回看。</p>
                 </div>
-                <iframe id="aq-ai-anim-frame" sandbox="allow-scripts" class="hidden w-full h-full border-0 bg-[#050811]"></iframe>
+                <iframe id="aq-ai-anim-frame" sandbox="allow-scripts" class="hidden absolute inset-0 w-full h-full border-0 bg-[#050811]"></iframe>
               </div>
             </div>
 
@@ -991,7 +1002,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <h3 class="text-sm font-bold">同步实时四维一题多解工作台</h3>
-                  <span id="aq-4d-source-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-500">等待拍题</span>
+                  <span id="aq-4d-source-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-500 whitespace-nowrap shrink-0">等待拍题</span>
                 </div>
                 <span class="text-[11px] font-mono text-indigo-500 dark:text-indigo-400">直接同步流式写入各栏目 · 切页不丢失</span>
               </div>
@@ -1363,7 +1374,7 @@
             <h3 class="text-sm font-bold">后续自动更新与数据持久化中心</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400">支持配置你的 GitHub Raw JSON 远程更新源一键同步新题库/模型榜，同时支持全量 JSON 备份与桌面 PWA 部署</p>
           </div>
-          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v8.5.0 · 2026.12.11</span>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-lg aq-subpanel">Build v8.6.0 · 2026.12.12</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="md:col-span-2">
@@ -1394,7 +1405,7 @@
   </main>
 
   <!-- 移动端 / iPad 底部独立板块导航栏 -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 aq-glass border-t border-slate-200 dark:border-slate-800 flex justify-around py-1.5 px-1">
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 aq-glass aq-safe-bottom-nav border-t border-slate-200 dark:border-slate-800 flex justify-around pt-1.5 px-1">
     <button type="button" data-mmod="growth" onclick="switchModule('growth')" class="mmod-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold">
       <i data-lucide="line-chart" class="w-4 h-4"></i><span>成长录</span>
     </button>
@@ -2751,13 +2762,13 @@ function toggleAqExpand() {
   const btn = document.getElementById('aq-expand-btn');
   if (aqExpanded) {
     left.classList.add('hidden');
-    main.className = 'lg:col-span-12 space-y-4';
-    vp.className = 'relative w-full min-h-[540px] lg:h-[68vh] rounded-xl overflow-hidden bg-[#050811] border border-slate-800 flex items-center justify-center';
+    main.className = 'lg:col-span-12 space-y-4 min-w-0';
+    vp.className = 'relative w-full h-[70vh] min-h-[500px] lg:h-[72vh] rounded-xl overflow-hidden bg-[#050811] border border-slate-800 flex items-center justify-center';
     btn.textContent = '⤡ 还原布局';
   } else {
     left.classList.remove('hidden');
-    main.className = 'lg:col-span-9 space-y-4';
-    vp.className = 'relative w-full min-h-[440px] lg:h-[52vh] rounded-xl overflow-hidden bg-[#050811] border border-slate-800 flex items-center justify-center';
+    main.className = 'lg:col-span-9 space-y-4 min-w-0';
+    vp.className = 'relative w-full h-[460px] sm:h-[500px] lg:h-[54vh] rounded-xl overflow-hidden bg-[#050811] border border-slate-800 flex items-center justify-center';
     btn.textContent = '⤢ 放大画布';
   }
 }
@@ -4009,9 +4020,9 @@ function saveUpdateUrl() { appState.apiConfig.updateUrl = document.getElementByI
 async function checkRemoteUpdates() {
   const url = (appState.apiConfig.updateUrl || '').trim();
   if (!url) {
-    openModal('版本与自动更新机制（Build v8.5.0）', `
+    openModal('版本与自动更新机制（Build v8.6.0）', `
       <div class="space-y-3">
-        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 font-semibold">✅ 当前 AetherQuant Scholar v8.5.0（成绩一键修改 + GitHub 实时即时云同步版）已是最新内置版本。</div>
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 font-semibold">✅ 当前 AetherQuant Scholar v8.6.0（iPhone/移动端全屏与安全区精修版）已是最新内置版本。</div>
         <p><strong>后续永久自动更新方式：</strong></p>
         <ol class="list-decimal pl-5 space-y-1.5 text-xs">
           <li><strong>界面与新板块更新：</strong>托管于 GitHub Pages（覆盖 <code>index.html</code>），桌面与 iPad PWA 重启即自动拉取新版。</li>
@@ -4109,7 +4120,7 @@ function buildCloudBackupPayload() {
   // Strip local secrets before pushing so GitHub Push Protection never blocks commits
   if (copy.githubSync) copy.githubSync.token = '';
   if (copy.apiConfig) copy.apiConfig.apiKey = '';
-  copy._cloudMeta = { app: 'AetherQuant Scholar', version: 'v8.5.0', syncedAt: new Date().toISOString() };
+  copy._cloudMeta = { app: 'AetherQuant Scholar', version: 'v8.6.0', syncedAt: new Date().toISOString() };
   return copy;
 }
 function setGhSyncLog(msg, show = true) {
